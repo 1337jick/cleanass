@@ -1,0 +1,20 @@
+{% raw %}
+<div data-plugin="mobileScrollable">
+    <ul class="mobile-scrollable">
+        ...
+    </ul>
+
+    {# Links to items #}
+    {{ button({
+        class: 'btn--primary btn--square js-mobile-scrollable-link',
+        text: '1',
+    }) }}
+
+    {{ button({
+        class: 'btn--primary btn--square js-mobile-scrollable-link',
+        text: '2',
+    }) }}
+
+    ...
+</div>
+{% endraw %}

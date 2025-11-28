@@ -1,0 +1,21 @@
+{% raw %}
+{% from 'macros/video-player.twig' import videoPlayer %}
+
+{{ videoPlayer('1084537', {
+    type: 'vimeo',
+    width: 640,
+    height: 360,
+    breakpoints: {
+        xs: {
+            nativeControls: true,
+            autoplay: true,
+            muted: true,
+        },
+        md: {
+            nativeControls: false,
+            autoplay: false,
+            muted: false,
+        }
+    }
+}) }}
+{% endraw %}

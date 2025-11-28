@@ -1,0 +1,182 @@
+/*
+ * Example grid styles
+ */
+
+@import 'imports';
+
+/**
+ * Demo specific code
+ */
+
+.media-preview,
+.col {
+    code {
+        white-space: nowrap;
+        position: relative;
+    }
+}
+
+.media-preview__row {
+    display: flex;
+
+    &__item {
+        $size: 100% / 8;
+        position: relative;
+        flex: 0 0 $size;
+        width: $size;
+        border: 1px solid color-use(line);
+        padding: 4px 10px 6px;
+        border-radius: 4px;
+
+        b {
+            font-weight: inherit;
+        }
+    }
+
+    @for $i from 1 to 9 {
+        &__item--#{ $i } {
+            $size: 100% / 8 * $i;
+            flex: 0 0 $size;
+            width: $size;
+        }
+    }
+}
+
+@mixin highlight-color() {
+    background: color-use(primary);
+    border-color: color-use(line);
+    color: color-use(background);
+}
+@mixin highlight-line() {
+    &:before {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: -10px;
+        bottom: -244px;
+        border-left: 2px dashed #000;
+    }
+}
+
+@each $breakpoint, $valid in $media-breakpoint-list {
+    @if $valid {
+        .media-preview__row__item--#{ $breakpoint } {
+            // Miss
+            color: color-use(text);
+
+            // Match
+            @include media-breakpoint($breakpoint) {
+                @include highlight-color();
+
+                &.media-preview__row__item--main {
+                    @include highlight-line();
+                }
+            }
+        }
+    }
+}
+
+.media-preview__portrait,
+.media-preview__landscape,
+.media-preview__hover,
+.media-preview__touch {
+    position: relative;
+    border: 1px solid color-use(line);
+    padding: 4px 10px 6px;
+    border-radius: 4px;
+
+    b {
+        font-weight: inherit;
+    }
+}
+
+.has-hover .media-preview__hover,
+.no-hover .media-preview__touch {
+    @include highlight-color();
+}
+
+@include media-breakpoint('portrait') {
+    .media-preview__portrait {
+        @include highlight-color();
+    }
+}
+@include media-breakpoint('landscape') {
+    .media-preview__landscape {
+        @include highlight-color();
+    }
+}
+
+@each $breakpoint in $media-breakpoints {
+    @include media-breakpoint('#{$breakpoint}') {
+        .is-visible--#{$breakpoint} {
+            display: block !important;
+        }
+    }
+}
+
+.grid-example {
+    &__row + &__row {
+        margin-top: 5px;
+    }
+    &__col {
+        position: relative;
+        border-radius: 3px;
+        border: 2px dashed color-use(line);
+        overflow: hidden;
+
+        .has-hover &:hover {
+            overflow: visible;
+            z-index: 10;
+            background: color-use(primary, 0.3);
+
+            code {
+                z-index: 11;
+            }
+        }
+    }
+    code {
+        border-radius: 3px;
+        font-size: 10px;
+        margin-top: 2px;
+    }
+}
+
+/**
+ * Highlight grid
+ */
+
+.grid-highlight {
+    position: relative;
+
+    // Outline
+    &:before {
+        content: '';
+        position: absolute;
+        inset: -5px 0px;
+        border: 2px dashed color-use(primary, 0.15);
+        pointer-events: none;
+        border-radius: 3px;
+    }
+
+    &__row {
+        position: absolute;
+        left: 0;
+        top: 0;
+        inset: -5px 0px;
+        pointer-events: none;
+    }
+    &__col {
+        height: 100%;
+        border: 0;
+
+        &:before {
+            content: '';
+            margin-right: 1px;
+            display: block;
+            height: 100%;
+            background: color-use(primary, 0.15);
+            border-radius: 3px;
+        }
+    }
+}

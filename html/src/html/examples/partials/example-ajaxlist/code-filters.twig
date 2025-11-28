@@ -1,0 +1,28 @@
+{% raw %}
+<div
+    data-plugin="ajaxlist"
+    data-ajaxlist-endpoint="/assets/json/ajaxlist-example.json"
+    data-ajaxlist-endpoint-method="GET"
+    data-ajaxlist-remove-siblings="true"
+    data-ajaxlist-reload-on-filter-change="true"
+>
+    <form class="js-ajax-filters">
+        {% include 'partials/form/select.twig' with {
+            input: {
+                name: 'rooms',
+                label: 'Room count',
+                options: [
+                    { id: '0', title: '0' },
+                    { id: '1', title: '1' },
+                    { id: '2', title: '2' },
+                    { id: '4', title: '4' },
+                    { id: '12', title: '12' },
+                    { id: '100', title: '100' },
+                ]
+            }
+        } %}
+    </form>
+
+    ...
+</div>
+{% endraw %}

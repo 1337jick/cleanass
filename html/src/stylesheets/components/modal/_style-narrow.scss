@@ -1,0 +1,9 @@
+/**
+ * Modal with small width.
+ */
+
+.modal--narrow {
+    .modal__content {
+        max-width: 380px;
+    }
+}

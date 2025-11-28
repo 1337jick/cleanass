@@ -1,0 +1,165 @@
+/**
+ * Hide element visually while still being "visible" to the assistive
+ * technologies and keyboard input
+ *
+ * @example
+ *     <select class="is-visually-hidden">...</select>
+ */
+
+.is-visually-hidden,
+.sr-only {
+    border: 0;
+    clip: rect(0 0 0 0);
+    clip-path: inset(100%);
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: absolute !important;
+    white-space: nowrap;
+    width: 1px;
+
+    // Prevent scrollbars if it's last item on the page
+    margin-top: -1px;
+}
+
+// Show visually when item is focused
+.sr-only--focusable {
+    @include link-focus-visible() {
+        z-index: 100;
+        clip: unset;
+        clip-path: none;
+        height: auto;
+        width: auto;
+        background: color-use(background);
+        color: color-use(heading);
+        padding: scaled(10px);
+    }
+}
+
+/**
+ * Invisible content
+ *
+ * Invisible content when JS is enabled
+ * Intended to be used with JS animations, to prevent element from visually flashing during load
+ *
+ * @example
+ *     <div class="is-invisible--js">...</div>
+ */
+
+.is-invisible {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.js .is-invisible--js,
+.no-js .is-invisible--no-js {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/**
+ * Decorative element
+ * User can't interactive with decorative elements
+ *
+ * @example
+ *     <div class="is-decorative--js">...</div>
+ */
+
+.is-decorative {
+    pointer-events: none;
+}
+
+.js .is-decorative--js {
+    pointer-events: none;
+}
+
+/**
+ * Invisible overlay
+ *
+ * Makes element invisible and makes it cover whole container
+ * element
+ *
+ * @example
+ *     <a class="overlay" href="#">Click me</a>
+ */
+
+.overlay {
+    @extend %layout-position-overlay;
+
+    // Make invisible without preventing interaction
+    background: #fff;
+    opacity: 0;
+}
+
+/**
+ * Disable CSS based smooth scrolling
+ *
+ * @example
+ *     <html class="disable-smooth-scrolling">...</html>
+ */
+
+.disable-smooth-scrolling {
+    scroll-behavior: initial;
+}
+
+/**
+ * Fix container overflow background bug
+ *
+ * If in container is element which is moved out of this container using negative margin
+ * then there is an issue where container background is moved too.
+ * Adding "overflow-fix" classname to the container fixes it
+ */
+
+.overflow-fix {
+    @extend %overflow-fix;
+}
+
+/**
+ * SVG and SVG image performance fix for Chrome
+ * Glitch fixes for elements
+ *
+ * WARNING!!! DO NOT overuse it, this code creates a new layer each time it's used, which
+ * uses memory and may result in even worse performance and glitches!!!
+ *
+ * Use ONLY if performance improvement can be measured!!!
+ */
+
+svg.svg-fix,
+img.svg-fix,
+.svg-fix svg,
+.svg-fix img,
+.flicker-fix {
+    // Chrome
+    backface-visibility: hidden;
+
+    // In Safari "backface-visibility" doesn't create a new layer
+    _::-webkit-full-page-media,
+    _:future,
+    & {
+        backface-visibility: unset;
+        will-change: transform;
+    }
+
+    // In Firefox SVG is shaking when scrolling
+    // Layer is forced when using rotation, neither "backface-visibility",
+    // nor "will-change" works in FF
+    @-moz-document url-prefix() {
+        backface-visibility: unset;
+        transform: rotateZ(0.001deg);
+    }
+}
+
+/**
+ * Full width image
+ *
+ * @example
+ *     <img class="img-full" src="..." alt="">
+ */
+
+.img-full,
+.img-full img {
+    width: 100%;
+    height: auto;
+    vertical-align: top;
+}

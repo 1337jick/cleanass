@@ -1,0 +1,62 @@
+/*
+ * Example icons styles
+ */
+
+@import 'imports';
+
+.example-icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-gap: 1em;
+
+    position: relative;
+    // gap: 20px;
+
+    > li {
+        display: flex;
+        flex-direction: column;
+    }
+    &__code[role='button'] {
+        position: relative;
+        cursor: pointer;
+    }
+    &__code-copied {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        background: #000;
+        border-radius: 3px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:empty {
+            display: none;
+        }
+    }
+}
+
+.example-icon {
+    flex-grow: 1;
+
+    position: relative;
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3px;
+    background: color-use(line);
+    margin: 5px 0 0;
+    padding: 10px;
+
+    svg {
+        vertical-align: top;
+    }
+    span {
+        display: block;
+        color: color-use(heading);
+    }
+}

@@ -1,0 +1,124 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Colors',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/configuration/colors': 'Docs / Configuration / Colors',
+    },
+    config: [
+        'stylesheets/settings/_colors.scss',
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <h2 class="h4 mb-example leading-trim">
+            Colors from Figma
+        </h2>
+
+        <p class="my-example leading-trim">
+            These are colors defined in <code class="inline">$color-design-system</code>
+        </p>
+
+        <ol class="example-colors mt-example">
+            {% for color in designSystemColors %}
+                {% set code = 'color-use(' ~ color.name ~ ')' %}
+                <li
+                    style="background: var({{ color.cssVariable }});"
+
+                    role="button"
+                    data-plugin="exampleCodeCopy"
+                    data-example-code-copy-code="{{ code|escape('html') }}"
+                    title="Click to copy SCSS"
+                >
+                    <code class="js-example-code-copy-label">{{ color.name }}</code>
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+
+    <hr>
+
+    <div class="container-h-example container-v-example">
+
+        <h2 class="h4 mb-example leading-trim">Color themes</h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-colors/code-color-use.twig', {}) }}
+            <div class="example-preview example-preview--no-label">
+                <p class="leading-trim">
+                    To get color use SCSS function <code class="inline">color-use(name)</code><br>
+                    It will return CSS variable which changes value automaticaly based on current theme.
+                </p>
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-colors/code-color-use-alpha.twig', {}) }}
+            <div class="example-preview example-preview--no-label">
+                <p class="leading-trim">
+                    To get color with different alpha use SCSS function <code class="inline">color-use(name, alpha)</code><br>
+                    It will return CSS variable which changes value automaticaly based on current theme, but with different alpha value.
+                </p>
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-colors/code-color-use-map.twig', {}) }}
+            <div class="example-preview example-preview--no-label">
+                <p class="leading-trim">
+                    For nested SCSS maps use list as a name <code class="inline">color-use(list, alpha)</code><br>
+                    In SCSS lists can be written in multiple ways:
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% for theme in themes %}
+        <div class="{{ theme.class }} ui-background">
+            <code>class="{{ theme.class }}"</code>
+            <div class="container-h-example container-v-example">
+
+                <p class="my-example leading-trim">
+                    These are colors defined in <code class="inline">$color-themes</code>
+                </p>
+
+                <ol class="example-colors">
+                    {% set group = themeColors[0].group %}
+                    {% for color in themeColors %}
+                        {% if color.group != group %}
+                            {% set group = color.group %}
+                            </ol>
+
+                            <h3 class="h4 example-colors-subgroup-title leading-trim">
+                                {{ color.group }}
+                            </h3>
+
+                            <ol class="example-colors example-colors--subgroup">
+                        {% endif %}
+
+                        {% set code = 'color-use(' ~ color.name ~ ')' %}
+                        <li
+                            style="background: var({{ color.cssVariable }});"
+                            role="button"
+                            data-plugin="exampleCodeCopy"
+                            data-example-code-copy-code="{{ code|escape('html') }}"
+                            title="Click to copy SCSS"
+                        >
+                            <code class="js-example-code-copy-label">{{ color.name }}</code>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-text.css") }}">
+{% endblock %}

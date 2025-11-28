@@ -1,0 +1,74 @@
+/**
+ * Radio button input control styles
+ */
+
+.form-control-radio--checkmark {
+    padding-top: scaled(10px);
+    padding-bottom: adaptive-value((
+        xs: 11px,
+        md: 6px,
+    ));
+    justify-content: space-between;
+
+    .form-control-radio {
+        &__icon,
+        &__label {
+            min-height: 0;
+        }
+        &__label {
+            color: color-use(text);
+        }
+
+        &__label-text {
+            display: block;
+
+            @extend %transition-button;
+            transition-property: color;
+        }
+
+        &__icon {
+            height: auto;
+            width: auto;
+            background: transparent;
+            border: none;
+            margin: -4px 0 -4px scaled(10px);
+            color: color-use(heading);
+
+            @extend %transition-button;
+            transition-property: opacity;
+            opacity: 0;
+
+            &::before {
+                display: none;
+            }
+        }
+    }
+
+    // Disabled state
+    input[disabled] ~ .form-control-radio__icon,
+    input[disabled] ~ .form-control-radio__label {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    // Hover state
+    .has-hover &:hover .form-control-radio__label {
+        color: color-use(heading);
+    }
+
+    // Active state
+    input:checked ~ .form-control-radio__icon {
+        opacity: 1;
+    }
+    input:checked ~ .form-control-radio__label {
+        color: color-use(heading);
+    }
+
+    // Focused
+    input:focus-visible ~ .form-control-radio__icon {
+        box-shadow: none;
+    }
+    input:focus-visible ~ .form-control-radio__label {
+        color: color-use(heading);
+    }
+}

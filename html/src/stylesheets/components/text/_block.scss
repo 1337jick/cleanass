@@ -1,0 +1,66 @@
+/**
+ * Text block
+ *
+ * @example
+ *     <div class="text">
+ *         <p>Lorem ipsum</p>
+ *     </div>
+ */
+
+.text {
+    figure {
+        display: block;
+        position: relative;
+    }
+    picture {
+        display: block;
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+        vertical-align: top;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+        @include margins-top-bottom((
+            xs: var(--spacing),
+        ));
+    }
+
+    hr,
+    p,
+    blockquote,
+    table,
+    iframe,
+    object,
+    pre {
+        @include margins-top-bottom((
+            xs: var(--spacing),
+        ));
+    }
+
+    // Style only links which don't have a .btn classname, using :where for 0 specificity
+    a:where(:not(.btn)) {
+        // Using text decoration for better underlines than when using border
+        text-decoration: underline;
+
+        // Styles for link underline
+        text-decoration-style: solid;
+        text-decoration-thickness: 1px;
+        text-decoration-color: color-use(primary, 0.3);
+        text-underline-offset: scaled(2px);
+
+        @include link-hover-active() {
+            text-decoration: none;
+        }
+    }
+
+    // Button vertical position adjustment
+    .btn {
+        vertical-align: baseline;
+    }
+}

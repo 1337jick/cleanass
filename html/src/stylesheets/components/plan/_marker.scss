@@ -1,0 +1,118 @@
+/**
+ * Marker customizable styles, overwrite as needed
+ *
+ * Styling is done on .plan-marker__content because .plan-marker element
+ * is positioned using JS and doesn't allow custom transform styles.
+ */
+
+.plan-marker--apartment {
+    border-radius: scaled(40px);
+
+    .plan-marker__content {
+        background: color-use(heading);
+        color: color-use(background);
+
+        // Size
+        width: scaled(40px);
+        height: scaled(40px);
+        border-radius: scaled(40px);
+    }
+
+    // Disabled state
+    &.plan-marker--disabled .plan-marker__content {
+        background: color-use(text);
+    }
+    // Hovered state
+    &.plan-marker--hovered .plan-marker__content {
+    }
+    // Active state
+    &.plan-marker--active .plan-marker__content {
+    }
+}
+
+
+/**
+ * Custom style
+ * This is used for an example, replace as needed
+ */
+.plan-marker--apartment-reserved {
+    .plan-marker__content {
+        background: color-use(background);
+        color: color-use(heading);
+    }
+
+    // Hovered state
+    &.plan-marker--hovered .plan-marker__content {
+        background: color-use(small);
+    }
+}
+
+
+/**
+ * Street marker,
+ * This is used for an example, replace as needed
+ */
+.plan-marker--street {
+    .plan-marker__content {
+        color: color-use(small);
+
+        // Size auto
+        width: auto;
+        height: auto;
+        border-radius: 0;
+    }
+
+    // Direction
+    &--east .plan-marker__content {
+        transform: rotate(90deg);
+    }
+    &--west .plan-marker__content {
+        transform: rotate(-90deg);
+    }
+}
+
+
+/**
+ * Marker base styles
+ */
+
+.plan-marker {
+    @extend %transition;
+    transition-property: opacity;
+    cursor: default;
+
+    // Position
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    // Center content
+    &__content {
+        place-content: center;
+        text-align: center;
+
+        // Animation
+        @extend %transition;
+        transition-property: color, background-color;
+    }
+
+    // Focused outline, marker is focusable if it has tooltip, popover or a URL
+    @include link-focus-visible() {
+        // Default Chrome outline
+        // outline: -webkit-focus-ring-color auto 3px;
+        outline: currentColor auto 3px;
+    }
+
+    &--hovered {
+    }
+    &--active {
+    }
+    &--disabled {
+    }
+    &--hidden {
+        opacity: 0;
+    }
+    &--clickable {
+        cursor: pointer;
+    }
+}

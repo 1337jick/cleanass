@@ -1,0 +1,78 @@
+@import 'mixins/helpers/scaled';
+@import 'mixins/lib/is-calc';
+
+/*
+ * Button size
+ *
+ * Sets different size for different breakpoints
+ */
+
+@mixin button-sizes($button, $cssVariableName: '--scale') {
+    $button: scaled($button, $cssVariableName, true);
+
+    @each $breakpoint, $size in $button {
+        @include media-breakpoint('#{$breakpoint}-up') {
+            // Normal styles
+            @each $name, $value in $size {
+                @if $name == 'padding' {
+                    @include paddings($value);
+                } @else if $name == 'border-radius' {
+                    // In SVG if border radius > half the height then that will cause SVG shape to become
+                    // an ellipse, normalizing so that it works like border-radius for regular elements
+                    @if type-of($value) == list {
+                        #{ --btn-rx }: unquote('min(#{ css-nth($value, 1) }, calc(var(--btn-height, 1000px) / 2))');
+                        #{ --btn-ry }: unquote('min(#{ css-nth($value, 2) }, calc(var(--btn-height, 1000px) / 2))');
+                    } @else {
+                        #{ --btn-rx }: unquote('min(#{ $value }, calc(var(--btn-height, 1000px) / 2))');
+                        #{ --btn-ry }: unquote('min(#{ $value }, calc(var(--btn-height, 1000px) / 2))');
+                    }
+
+                    &,
+                    &:before,
+                    &:after {
+                        #{$name}: var(--btn-rx) var(--btn-ry);
+                    }
+                    &.btn--outline {
+                        border-radius: 0;
+                    }
+                    &.btn--outline > svg rect {
+                        rx: var(--btn-rx);
+                        ry: var(--btn-ry);
+                    }
+                } @else if $name == 'line-height' {
+                    #{$name}: #{$value};
+                    --lh: #{$value};
+                } @else if $name == 'height' {
+                    --btn-height: #{map-get($size, height)};
+                    height: var(--btn-height);
+                } @else {
+                    #{$name}: #{$value};
+                }
+            }
+
+            // Adjust <button> element content if top padding was applied
+            > .btn__content {
+                @if map-has-key($size, 'padding') {
+                    $padding-top: css-nth(map-get($size, padding), 1);
+                    $padding-bottom: css-nth(map-get($size, padding), 3);
+                    padding-top: $padding-top;
+                    padding-bottom: $padding-bottom;
+
+                    @if is-calc($padding-top) {
+                        margin-top: calc(#{ $padding-top } * -1);
+                    } @else {
+                        margin-top: -$padding-top;
+                    }
+                    @if is-calc($padding-bottom) {
+                        margin-bottom: calc(#{ $padding-bottom } * -1);
+                    } @else {
+                        margin-bottom: -$padding-bottom;
+                    }
+                }
+                @if map-has-key($size, 'height') {
+                    height: var(--btn-height);
+                }
+            }
+        }
+    }
+}

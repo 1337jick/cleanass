@@ -1,0 +1,10 @@
+{% raw %}
+<div class="form-group">
+    {% include 'partials/form/text.twig' with {
+        input: {
+            ...
+            error: 'Error message from backend',
+        }
+    } only %}
+</div>
+{% endraw %}

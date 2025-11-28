@@ -1,0 +1,50 @@
+/*
+ * Example demo styles
+ */
+
+@import 'imports';
+@import 'mixins/components/container';
+
+.demo-card,
+.demo-card-alt {
+    border: 2px dashed color-use(primary);
+    border-radius: 4px;
+
+    &:not(.container):not(.container-h):not(.container-v) {
+        padding: 1px;
+    }
+}
+
+.demo-card-alt {
+    border-color: color-use(secondary, 0.5);
+}
+
+/**
+ * Group
+ */
+
+.group--none {
+    gap: 0;
+}
+.group--small {
+    gap: adaptive-value(
+        (
+            xs: 5px,
+        )
+    );
+}
+.group--medium {
+    gap: adaptive-value(
+        (
+            xs: 5px 10px,
+        )
+    );
+}
+.group--responsive {
+    gap: adaptive-value(
+        (
+            xs: 5px 25px,
+            md: 10px 50px,
+        )
+    );
+}

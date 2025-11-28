@@ -1,0 +1,81 @@
+{% from 'macros/image.twig' import picture, lazyPicture %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Images example',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/images/sizes': 'Docs / Components and plugins / Images / Sizes',
+        'https://website-starter-docs.ab.videinfra.net/docs/components/images/picture': 'Docs / Components and plugins / Images / Picture macro',
+        'https://website-starter-docs.ab.videinfra.net/docs/components/images/image': 'Docs / Components and plugins / Images / Image macro',
+    },
+    dependencies: [
+        'html/macros/image.twig',
+        'javascripts/util/lazy.js'
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <p class="leading-trim">
+            <code>lazyPicture()</code> and <code>lazyImage()</code> twig macros are the same as <code>picture()</code> and <code>images()</code> macros, but with lazy loading
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-images/code-main.twig') }}
+            <div class="example-preview">
+                {{ lazyPicture(generateExampleImage(), {
+                    'class': 'img-full',
+                    'alt': 'Responsive image',
+                }) }}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Full size images
+        </h2>
+
+        <p class="leading-trim">
+            Add <code>"img-full"</code> classname to the image
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-images/code-image-lazy.twig') }}
+            <div class="example-preview">
+                {{ lazyPicture(generateExampleImage(), {
+                    'class': 'img-full',
+                    'alt': 'Responsive image taking full size of the viewport'
+                }) }}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Image without lazy loading, but with animation
+        </h2>
+
+        <p class="leading-trim">
+            Use <code>{% raw %}{{ picture() }}{% endraw %}</code> macro to create an image without lazy loading
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-images/code-image.twig') }}
+            <div class="example-preview">
+                {{ picture(generateExampleImage(), {
+                    'class': 'img-full',
+                    'alt': 'Responsive image taking full size of the viewport, without lazy loading'
+                }) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-images.css") }}">
+{% endblock %}

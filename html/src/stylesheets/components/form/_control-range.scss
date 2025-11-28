@@ -1,0 +1,109 @@
+/**
+ * Range main label
+ */
+.form-control-range-label {
+    // Space so that main label is not under floating label of the input
+    padding-bottom: 1em;
+}
+
+/**
+ * Range input
+ */
+.form-control-range {
+    --range-line-height: 1px;
+    --range-size: #{ scaled(20px) };
+    --range-size-width: #{ scaled(24px) };
+    --range-size-height: #{ scaled(16px) };
+    --range-color: #{ color-use(text) };
+    --range-color-focused: #{ color-use(primary) };
+
+    position: relative;
+    margin-left: 0;
+    margin-top: scaled(10px);
+    margin-right: var(--range-size-width);
+    user-select: none;
+    height: var(--range-size-height);
+
+    // Background line
+    &:before {
+        content: "";
+        position: absolute;
+        top: calc(50% - var(--range-line-height) / 2);
+        left: 1px;
+        right: calc(1px - var(--range-size-width));
+        height: var(--range-line-height);
+        background: var(--range-color);
+        opacity: 0.3;
+    }
+
+    &__connector,
+    &__handle {
+        height: 100%;
+    }
+
+    // Line between the start of the slider and the first pin
+    &__connector {
+        position: absolute;
+        left: 0;
+        top: calc(50% - var(--range-line-height) / 2);
+        width: 100%;
+        height: var(--range-line-height);
+        background: var(--range-color);
+        opacity: 0.2;
+        transform-origin: left top;
+    }
+
+    // Line between two pins
+    &__connector ~ &__connector {
+        top: calc(50% - var(--range-line-height));
+        background: var(--range-color);
+        opacity: 1;
+        height: calc(var(--range-line-height) * 2);
+    }
+
+    // Pin container that can be moved
+    &__handle {
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        outline: none;
+        pointer-events: none;
+
+        // Pin that can be moved
+        &__pin {
+            display: block;
+            position: relative;
+            pointer-events: all;
+            cursor: pointer;
+            background: var(--range-color);
+            width: var(--range-size-width);
+            height: var(--range-size-height);
+            border: 1px solid var(--range-color);
+            border-radius: scaled(10px);
+            @extend %transition;
+            transition-property: transform, border-color;
+
+            .has-hover &:hover {
+                transform: scale(1.2);
+            }
+        }
+
+        &.is-focused &__pin {
+            border-color: var(--range-color-focused);
+        }
+    }
+}
+
+/**
+ * Range input with single connector
+ */
+.form-control-range--single {
+    .form-control-range__connector {
+        top: calc(50% - var(--range-line-height));
+        background: var(--range-color);
+        opacity: 1;
+        height: calc(var(--range-line-height) * 2);
+    }
+}

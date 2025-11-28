@@ -1,0 +1,62 @@
+{% from 'macros/button.twig' import button %}
+
+<div data-plugin="tabs">
+    {# Headings / links require aria-controls, id or data-tabs-heading-id attributes #}
+    <div role="tablist" aria-labelledby="b-foo" class="my-example">
+        {{ button({
+            class: 'btn--primary is-active',
+            text: 'Tab 1',
+            role: 'tab',
+            'aria-controls': 'b-foo',
+            'aria-selected': true
+        }) }}
+        {{ button({
+            class: 'btn--primary',
+            text: 'Tab 2',
+            role: 'tab',
+            'aria-controls': 'b-bar',
+            'aria-selected': false
+        }) }}
+    </div>
+
+    <div class="tabs-contents">
+        <div
+            class="tabs-contents__content ui-background"
+            id="b-foo" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="false"
+        >
+
+            <p class="leading-trim">
+                Fugiat id mollit excepteur deserunt voluptate. Minim laboris adipisicing labore velit ad sint. Velit proident dolore ad aliqua officia sint.
+            </p>
+
+            {% include 'partials/form/checkbox.twig' with {
+                input: {
+                    label: 'Checkbox',
+                }
+            } %}
+
+        </div>
+        <div
+            class="tabs-contents__content ui-background"
+            id="b-bar" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="true"
+        >
+
+            <p class="leading-trim">
+                Excepteur duis sunt occaecat do excepteur. Do eiusmod consequat exercitation voluptate pariatur. Pariatur anim nulla magna sunt nisi
+                officia voluptate dolor cillum deserunt. Tempor enim et quis aute proident aliquip fugiat dolor ex. Laborum est excepteur consequat
+                fugiat dolore commodo excepteur minim ullamco ullamco aliquip. Id ut officia non eu anim sunt reprehenderit quis ea dolor dolor ullamco.
+            </p>
+
+            {% include 'partials/form/checkbox.twig' with {
+                input: {
+                    label: 'Checkbox',
+                }
+            } %}
+
+        </div>
+    </div>
+</div>

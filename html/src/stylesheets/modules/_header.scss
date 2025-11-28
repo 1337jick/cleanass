@@ -1,0 +1,108 @@
+/**
+ * @name Page Header
+ */
+
+.header {
+    position: relative;
+    z-index: $z-index-header;
+
+    // Animation
+    &,
+    &__background {
+        @extend %transition-slow;
+        transition-property: background-color, box-shadow;
+    }
+
+    &__background {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    &__content {
+        position: relative;
+
+        // Vertical padding
+        padding-top: scaled(20px);
+        padding-bottom: scaled(20px);
+    }
+}
+
+/*
+ * Sticky header modifier
+ */
+
+.header--sticky {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+
+    // Sticky header collapsed state animation
+    .header__background,
+    .header__content {
+        @extend %transition-slow;
+        transition-property: background-color, box-shadow, transform;
+    }
+
+    .header__background {
+        // Background not visible by default in  the intro, background becomes visible
+        // when it's sticky and user has scrolled some amount
+        // @TODO Change if needed
+        transform: translateY(-102%);
+    }
+}
+
+/*
+ * Header styles while collapsed
+ */
+
+.header--sticky.header--collapsed {
+    .header__background {
+        background: color-use(background);
+
+        // Line using box-shadow
+        box-shadow: 0 0 0 1px color-use(line);
+
+        // Move into viewport
+        transform: translateY(0%);
+    }
+
+    // Header forcibly hidden by "hideHeader" JS plugin
+    &.header--hidden {
+        pointer-events: none;
+
+        .header__content,
+        .header__background {
+            transform: translateY(-102%);
+        }
+    }
+}
+
+/*
+ * Header placeholder, space reservation for sticky header
+ * because it has position: fixed
+ *
+ * Most websites don't need this
+ */
+
+.header-sticky-placeholder {
+    // @TODO Overwrite, this maybe will be `calc(var(--spacing) * 2 + scaled(...))`
+    height: 62px;
+}
+
+
+/*
+ * Fixed header modifier
+ * Alternative version to sticky header
+ */
+
+.header--fixed {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: $z-index-header;
+}

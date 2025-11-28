@@ -1,0 +1,32 @@
+{% from 'macros/image.twig' import lazyPicture %}
+
+<div
+    data-plugin="contentAnimation mobileScrollable"
+    data-content-animation-enable-mq="md-up"
+    data-content-animation-animations='{
+        "changeShow": {"name": "imageClipIn"}
+    }'
+    data-content-animation-plugins="controller events counter height"
+>
+    <div class="content-animation content-animation--no-overflow mobile-scrollable">
+        {% for item in items %}
+            <div
+                {# ID of the item #}
+                data-content-animation-item="{{ loop.index0 }}"
+
+                {# Classname, only first item visible #}
+                class="{{ loop.first ? '' : 'is-hidden' }} mobile-scrollable__item"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                {{ lazyPicture(item.image, {
+                    class: 'img-full',
+                }) }}
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include 'examples/partials/example-content-animation/navigation.twig' with {
+        items: items,
+        withMobileScrollable: true
+    } %}
+</div>

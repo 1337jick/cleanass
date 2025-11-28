@@ -1,0 +1,46 @@
+/**
+ * Mobile table layout
+ */
+
+.mobile-table {
+    @include media-breakpoint(sm-down) {
+        // Overwrite attributes
+        width: 100% !important;
+        border-collapse: collapse;
+        border: none;
+
+        &__hide {
+            display: none !important;
+        }
+
+        table,
+        thead,
+        tbody,
+        tr,
+        td {
+            display: block;
+        }
+        td,
+        th {
+            // Overwrite attributes
+            border: 0;
+        }
+
+        // Heading + content row
+        td[data-th] {
+            display: flex;
+            flex-wrap: nowrap;
+        }
+
+        // Heading cell
+        td[data-th]:before {
+            content: attr(data-th);
+            flex: 0 0 12em;
+        }
+
+        // Content cell
+        .mobile-table__content {
+            flex: 1 1 auto;
+        }
+    }
+}

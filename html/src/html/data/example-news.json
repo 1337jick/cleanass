@@ -1,0 +1,55 @@
+{
+    "exampleNews": {
+        "hasMore": true,
+        "list": [
+            {
+                "image": {
+                    "xs": { "src": "/assets/images/media/example-images/stock-landscape@xs.webp", "width": 720, "height": 1200 },
+                    "md": { "src": "/assets/images/media/example-images/stock-landscape@md.webp", "width": 1080, "height": 675 },
+                    "lg": { "src": "/assets/images/media/example-images/stock-landscape@lg.webp", "width": 1440, "height": 900 },
+                    "xxl": { "src": "/assets/images/media/example-images/stock-landscape@xxl.webp", "width": 1920, "height": 1200 },
+                    "xxxl": { "src": "/assets/images/media/example-images/stock-landscape@xxxl.webp", "width": 2400, "height": 1500 }
+                },
+
+                "title": "Ad ea dolor exercitation dolore fugiat dolor",
+                "description": "Excepteur tempor nisi ipsum excepteur sunt. Enim aliquip laboris nulla est voluptate est dolore duis ex proident quis non sunt ad.",
+                "url": "/examples/example-news-item",
+                "date": "2021-02-22",
+                "dateDate": "February 22",
+                "dateYear": "2021"
+            },
+            {
+                "image": {
+                    "xs": { "src": "/assets/images/media/example-images/stock-landscape@xs.webp", "width": 720, "height": 1200 },
+                    "md": { "src": "/assets/images/media/example-images/stock-landscape@md.webp", "width": 1080, "height": 675 },
+                    "lg": { "src": "/assets/images/media/example-images/stock-landscape@lg.webp", "width": 1440, "height": 900 },
+                    "xxl": { "src": "/assets/images/media/example-images/stock-landscape@xxl.webp", "width": 1920, "height": 1200 },
+                    "xxxl": { "src": "/assets/images/media/example-images/stock-landscape@xxxl.webp", "width": 2400, "height": 1500 }
+                },
+
+                "title": "Ex laboris exercitation laborum nulla",
+                "description": "Incididunt voluptate in minim sint fugiat Lorem voluptate adipisicing. Ipsum est nostrud sit aliqua ea voluptate elit ipsum nostrud voluptate.",
+                "url": "/examples/example-news-item",
+                "date": "2021-02-20",
+                "dateDate": "February 20",
+                "dateYear": "2021"
+            },
+            {
+                "image": {
+                    "xs": { "src": "/assets/images/media/example-images/stock-landscape@xs.webp", "width": 720, "height": 1200 },
+                    "md": { "src": "/assets/images/media/example-images/stock-landscape@md.webp", "width": 1080, "height": 675 },
+                    "lg": { "src": "/assets/images/media/example-images/stock-landscape@lg.webp", "width": 1440, "height": 900 },
+                    "xxl": { "src": "/assets/images/media/example-images/stock-landscape@xxl.webp", "width": 1920, "height": 1200 },
+                    "xxxl": { "src": "/assets/images/media/example-images/stock-landscape@xxxl.webp", "width": 2400, "height": 1500 }
+                },
+
+                "title": "Culpa nostrud duis culpa nostrud deserunt eu et ullamco amet",
+                "description": "Eiusmod sit culpa irure minim labore. Ut in nisi ad nostrud eiusmod. Eiusmod veniam laboris nulla proident sint nisi tempor non enim officia.",
+                "url": "/examples/example-news-item",
+                "date": "2021-02-16",
+                "dateDate": "February 16",
+                "dateYear": "2021"
+            }
+        ]
+    }
+}

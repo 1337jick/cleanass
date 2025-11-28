@@ -1,0 +1,208 @@
+@import 'mixins/lib/list-to-string';
+@import 'mixins/lib/str-replace';
+
+// When browser message test is enabled we disable use of CSS variables
+// instead returning 'inherit' value
+$browser-message-test: false !default;
+
+/**
+ * Returns CSS variable name for a color
+ *
+ * @param {string} $name Name from $color-design-system or $color-themes
+ * @param {number} $alpha [1] Alpha value
+ * @returns {string} CSS variable name
+ */
+@function color-variable($name, $alpha: 1) {
+    $var-name: $name;
+
+    @if type-of($var-name) == 'list' {
+        $var-name: to-string($var-name, '-');
+    }
+
+    $var-name: str-replace($var-name, ' ', '-');
+    $var-name: str-replace($var-name, '+', '-');
+
+    @if map-has-key($color-design-system, $name) {
+        // From design system
+        @if $alpha == 1 {
+            @return '--c-#{ $var-name }';
+        } @else {
+            @return '--c-#{ $var-name }-rgb';
+        }
+    } @else {
+        // From theme
+        @if $alpha == 1 {
+            @return '--t-#{ $var-name }';
+        } @else {
+            @return '--t-#{ $var-name }-rgb';
+        }
+    }
+}
+
+/**
+ * Outputs CSS variables with values
+ *
+ * @param {map} $colors List of colors
+ * @private
+ */
+@mixin color-theme-output($colors, $names: ()) {
+    @each $name, $color in $colors {
+        $full-name: append($names, $name);
+
+        @if type-of($color) == 'map' {
+            // Nested, eg. (button: (primary: (bg: #fff)))
+            @include color-theme-output($color, $full-name);
+        } @else {
+            // Define --t-...: var(...);
+            #{ color-variable($full-name) }: $color;
+
+            @if type-of($color) == 'string' {
+                @if str-index($color, 'rgba(') == null {
+                    // Define --t-...-rgb: var(...);
+                    // This is hacky, but works
+                    #{ color-variable($full-name) }-rgb: str-replace($color, ')', '-rgb)');
+                } @else if str-index($color, 'rgba(var(') != null {
+                    // Color is rgba(var(...), ...) value, leaving only var() part
+                    $color-parts: str-slice($color, str-index($color, 'rgba(var(') + 5);
+                    $color-parts: str-split($color-parts, ')');
+                    $color-parts: nth($color-parts, 1) + ')';
+
+                    #{ color-variable($full-name) }-rgb: $color-parts;
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Output CSS variables for colors for specific theme
+ *
+ * @param {string} $name Theme name
+ */
+@mixin color-theme($name) {
+    @if $browser-message-test {
+        // Nothing
+    } @else if map-has-key($color-themes, $name) {
+        $colors: map-get($color-themes, $name);
+
+        @include color-theme-output($colors);
+        // Apply text color immediatelly
+        color: color-use(text);
+    } @else {
+        @error 'Missing color theme "#{ $name }"';
+    }
+}
+
+/**
+ * Output CSS variables for colors and theme classnames
+ */
+@mixin color-base() {
+    @if $browser-message-test {
+        // Nothing
+    } @else {
+        $selector: (':root');
+
+        :root {
+            @each $name, $color in $color-design-system {
+                #{ color-variable($name) }: $color;
+
+                @if type-of($color) == 'color' {
+                    #{ color-variable($name, 0) }: #{red($color)}, #{green($color)}, #{blue($color)};
+                }
+            }
+        }
+
+        // Create selector which applies to all themes
+        @each $themeName, $colors in $color-themes {
+            @if $themeName != 'print' {
+                $selector: append($selector, '.ui-#{ $themeName }');
+            }
+        }
+
+        // Dedfault theme colors, applied to :root and all .ui-... classnames
+        #{ to-string($selector, ',') } {
+            $default-theme-set: false;
+            @each $themeName, $colors in $color-themes {
+                @if not $default-theme-set {
+                    $default-theme-set: true;
+                    @include color-theme-output($colors);
+                }
+            }
+        }
+
+        // .ui- classnames
+        $printClassNames: ();
+        $printClassNamesBackground: ();
+
+        @each $themeName, $colors in $color-themes {
+            @if $themeName != 'print' {
+                .ui-#{ $themeName } {
+                    @include color-theme($themeName);
+                }
+                .ui-#{ $themeName }-background {
+                    background: map-get($colors, background);
+                }
+
+                // Save classnames for print
+                $printClassNames: append($printClassNames, '.ui-#{ $themeName }');
+                $printClassNamesBackground: append($printClassNamesBackground, '.ui-#{ $themeName }-background');
+            }
+        }
+
+        // Overwrite with print styles
+        @if map-has-key($color-themes, print) {
+            @include media-breakpoint(print) {
+                // Classnames
+                #{ to-string(append((':root'), $printClassNames), ',') } {
+                    @include color-theme-output(map-get($color-themes, print));
+                }
+                #{ to-string(append(('body'), $printClassNames), ',') } {
+                    background: map-get-deep($color-themes, print, text);
+                }
+                #{ to-string(append(('body'), $printClassNamesBackground), ',') } {
+                    background: map-get-deep($color-themes, print, background);
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Returns CSS value for a color
+ * Returns value is a CSS variable including `var()`
+ *
+ * @param {string} $name Name from $color-design-system or $color-themes
+ * @param {number} $alpha [1] Alpha value
+ * @returns {string} CSS value
+ */
+@function color-use($name, $alpha: 1) {
+    @if $browser-message-test {
+        @return unquote(' ');
+    } @else {
+        @if $alpha == 1 {
+            @return var(#{color-variable($name)});
+        } @else {
+            @return rgba(var(#{color-variable($name, $alpha)}), #{$alpha});
+        }
+    }
+}
+
+/**
+ * Returns whether or not $color is a color, including color defined using var()
+ *
+ * @param {string} $color Color
+ * @returns {boolean} True if color, otherwise false
+ */
+@function color-is($color) {
+    @if (type-of($color) == 'color' or $color == currentColor) {
+        @return true;
+    } @else if (type-of($color) == 'string') {
+        @if str-index($color, 'var(--t') != null or str-index($color, 'var(--c') != null {
+            @return true;
+        } @else {
+            @return false;
+        }
+    } @else {
+        @return false;
+    }
+}

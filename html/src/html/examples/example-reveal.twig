@@ -1,0 +1,126 @@
+{% extends 'examples/layouts/example.twig' %}
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+
+{% set examplePageConfig = {
+    title: 'Reveal example',
+    themed: false,
+    config: [
+        'stylesheets/components/_import-animations.scss',
+    ],
+    dependencies: [
+        'stylesheets/components/_import-animations.scss',
+        'javascripts/util/animation/reveal.js',
+    ],
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/utilities-js/animations/reveal/overview': 'Docs / Utilities JS / Animations / Reveal / Overview',
+    },
+} %}
+
+{% block examplePageContent %}
+    <div
+        class="container-h-example container-v-example"
+        data-plugin="reveal"
+
+        {# In the example page we want to show how it looks on mobile too #}
+        data-reveal-enable-mq="null"
+    >
+
+        <p class="leading-trim">
+            Animations are written in CSS and can be found in <code>/stylesheets/components/animations</code> folder
+        </p>
+
+        {# Title #}
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-reveal/code-title.twig') }}
+            <div class="example-preview">
+                <span class="example-reveal-reset" data-plugin="exampleRevealReset"></span>
+                {% include 'examples/partials/example-reveal/preview-title.twig' %}
+            </div>
+        </div>
+
+
+        {# Text #}
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-reveal/code-text.twig') }}
+
+            <div class="example-preview">
+                <span class="example-reveal-reset" data-plugin="exampleRevealReset"></span>
+                {% include 'examples/partials/example-reveal/preview-text.twig' %}
+            </div>
+        </div>
+
+
+        {# Complex text #}
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-reveal/code-text-complex.twig') }}
+
+            <div class="example-preview">
+                <span class="example-reveal-reset" data-plugin="exampleRevealReset"></span>
+                {% include 'examples/partials/example-reveal/preview-text-complex.twig' %}
+            </div>
+        </div>
+
+
+        {# Slide in bottom #}
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-reveal/code-slide-in-bottom.twig', {
+                highlight: [[1, 1]],
+            }) }}
+
+            <div class="example-preview">
+                <span class="example-reveal-reset" data-plugin="exampleRevealReset"></span>
+                {% include 'examples/partials/example-reveal/preview-slide-in-bottom.twig' %}
+            </div>
+        </div>
+
+
+        {# Slide in top #}
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-reveal/code-slide-in-top.twig', {
+                highlight: [[1, 1]],
+            }) }}
+
+            <div class="example-preview">
+                <span class="example-reveal-reset" data-plugin="exampleRevealReset"></span>
+                {% include 'examples/partials/example-reveal/preview-slide-in-top.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-reveal/code-reveal-delay.twig', {
+                highlight: [[8, 13]],
+            }) }}
+            <div class="example-preview">
+                <span class="example-reveal-reset" data-plugin="exampleRevealReset"></span>
+                {% include 'examples/partials/example-reveal/preview-reveal-delay.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-reveal/code-reveal-stagger.twig', {
+                highlight: [[2, 2], [8, 13]],
+            }) }}
+            <div class="example-preview">
+                <span class="example-reveal-reset" data-plugin="exampleRevealReset"></span>
+                {% include 'examples/partials/example-reveal/preview-reveal-stagger.twig' %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-reveal.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-reveal.js") }}"></script>
+    <script>
+        $.fn.exampleRevealReset = function () {
+            this.click(function () {
+                $(this).parent().revealReset();
+            });
+        };
+    </script>
+{% endblock %}

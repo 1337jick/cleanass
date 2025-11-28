@@ -1,0 +1,155 @@
+.carousel {
+    position: relative;
+    --item-spacing: var(--spacing);
+
+    &__list {
+        &__inner {
+            position: relative;
+            display: flex;
+            user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: pan-y;
+            -webkit-tap-highlight-color: transparent;
+
+            cursor: grab;
+
+            // Fixed for carousel drag not properly working
+            // if carousel items go outside the carousel list
+            &:before {
+                content: '';
+                position: absolute;
+                left: -1000px;
+                right: -1000px;
+                height: 100%;
+            }
+
+            &[data-keen-slider-moves] {
+                cursor: grabbing;
+
+                * {
+                    pointer-events: none;
+                }
+            }
+        }
+
+        &__item {
+            position: relative;
+            width: 100%;
+            min-width: 100%;
+            max-width: 100%;
+        }
+    }
+
+    // Navigation arrows
+    &__nav {
+        .no-js & {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    // Counter
+    &__counter {
+        position: absolute;
+        left: 50%;
+        bottom: var(--spacing);
+        transform: translateX(-50%);
+    }
+}
+
+/**
+ * Instead of margins use paddings for carousel item spacing
+ */
+
+.carousel:not(.carousel--md-up) {
+    .carousel__list {
+        &__inner {
+            margin-left: calc(var(--item-spacing) * -1);
+        }
+        &__item {
+            margin-left: 0;
+            padding-left: var(--item-spacing);
+        }
+    }
+}
+
+.carousel--md-up {
+    @include media-breakpoint(sm-down) {
+        // Scrollable
+        .carousel__list {
+            &__inner {
+                touch-action: auto;
+
+                &:before {
+                    display: none;
+                }
+            }
+            &__item {
+                min-width: 0;
+            }
+        }
+    }
+    @include media-breakpoint(md-up) {
+        .carousel__list {
+            &__inner {
+                margin-left: calc(var(--item-spacing) * -1);
+            }
+            &__item {
+                margin-left: 0;
+                padding-left: var(--item-spacing);
+            }
+        }
+    }
+}
+
+/**
+ * Carousel which uses JS spacings instead of CSS
+ */
+
+.carousel--no-spacing:not(.carousel--md-up) {
+    .carousel__list {
+        &__inner {
+            margin-left: 0;
+        }
+        &__item {
+            padding-left: 0;
+        }
+    }
+}
+
+.carousel--no-spacing.carousel--md-up {
+    @include media-breakpoint(md-up) {
+        .carousel__list {
+            &__inner {
+                margin-left: 0;
+            }
+            &__item {
+                padding-left: 0;
+            }
+        }
+    }
+}
+
+.carousel--no-overflow.carousel--md-up {
+    @include media-breakpoint(md-up) {
+        .carousel__list {
+            overflow: hidden;
+        }
+    }
+}
+
+/**
+ * Classnames for carousel items while carousel is loading
+ */
+
+.carousel--not-ready:not(.carousel--md-up) .is-hidden--not-ready {
+    display: none !important;
+}
+
+.carousel--not-ready.carousel--md-up {
+    @include media-breakpoint(md-up) {
+        .is-hidden--not-ready {
+            display: none !important;
+        }
+    }
+}

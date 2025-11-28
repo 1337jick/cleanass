@@ -1,0 +1,31 @@
+/**
+ * Draw text outline instead of default filled text
+ *
+ * @code
+ *     .my-text {
+ *         @include text--outline($color-primary);
+ *     }
+ */
+
+@mixin text--outline($stroke-color, $stroke-width: 1px) {
+    // Fallback
+    color: transparent;
+
+    -webkit-text-stroke-width: $stroke-width;
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke-color: $stroke-color;
+}
+
+/**
+ * Reset text outline
+ *
+ * @code
+ *     .my-text {
+ *         @include text--outline-unset($color-primary);
+ *     }
+ */
+
+@mixin text--outline-unset($color: unset) {
+    color: $color;
+    -webkit-text-stroke-color: transparent;
+}

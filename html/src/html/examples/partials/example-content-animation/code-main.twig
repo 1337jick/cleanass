@@ -1,0 +1,27 @@
+{% raw %}
+<div
+    data-plugin="contentAnimation"
+
+    {# Animation names #}
+    data-content-animation-animations='{
+        "changeShow": {"name": "fadeIn"},
+        "changeHide": {"name": "fadeOut"}
+    }'
+
+    {# Content animation plugins, which add additional functionality #}
+    data-content-animation-plugins="controller events height counter"
+>
+    <div class="content-animation">
+        {% for item in items %}
+            {# First item visible, all other are hidden #}
+            <div
+                data-content-animation-item="{{ loop.index0 }}"
+                class="ui-background {{ loop.first ? '' : 'is-hidden' }}"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                ...
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endraw %}

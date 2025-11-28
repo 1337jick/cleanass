@@ -1,0 +1,129 @@
+@import 'mixins/components/grid';
+
+/**
+ * Grid system
+ * Based on http://flexboxgrid.com/
+ */
+
+/**
+ * Grid row
+ *
+ * @example
+ *     <div class="row">
+ *         <div class="col--xs-3"></div>
+ *         <div class="col--xs-3"></div>
+ *     </div>
+ *
+ *     <div class="row row--pad">
+ *         <div class="col">Left side</div>
+ *         <div class="col end-xs">Right side</div>
+ *     </div>
+ *
+ *     <div class="row row--pad">
+ *         <div class="col--xs-6 col--md-6 col--xl-4"></div>
+ *         <div class="col--xs-6 col--md-6 col--xl-4"></div>
+ *         <div class="col--xs-6 col--md-6 col--xl-4"></div>
+ *     </div>
+ */
+
+.row {
+    @include grid-row();
+}
+
+.row--pad {
+    // Doesn't work if grid columns are using "vw" unit for width
+    @if (unit(map-get-deep($grid-columns, 'xs', 'unit')) != 'vw') {
+        @include grid-row-pad($grid-columns);
+    }
+}
+
+/**
+ * Grid columns
+ *
+ * @example
+ *     <div class="row row--pad">
+ *         <div class="col">Left side</div>
+ *         <div class="col">Right side</div>
+ *     </div>
+ */
+
+@include grid-columns($grid-columns);
+
+.col {
+    // Alias
+    @extend .col--xs !optional;
+}
+
+/**
+ * Grid row and column alignment
+ *
+ * Creates alignment / order classnames:
+ *   .row--start-BREAKPOINT
+ *   .row--center-BREAKPOINT
+ *   .row--end-BREAKPOINT
+ *   .row--top-BREAKPOINT
+ *   .row--middle-BREAKPOINT
+ *   .row--bottom-BREAKPOINT
+ *   .row--around-BREAKPOINT
+ *   .row--between-BREAKPOINT
+ *
+ * @example
+ *     <div class="row row--start-xs"></div>
+ *     <div class="row row--center-xs around-xs"></div>
+ *     <div class="row row--end-xs"></div>
+ */
+
+// .row {
+//     @include grid-alignment ($grid-columns);
+// }
+
+/**
+ * Grid column size and gutter size SASS maps and CSS variables
+ * Used to generate CSS variables
+ *
+ * See base/_spacing.scss
+ */
+
+$grid-column-widths: ();
+$grid-gutter-widths: ();
+$_last-columns: 0;
+$_last-gutter: null;
+
+@each $breakpoint, $value in $grid-columns {
+    $gutter: map-get($value, gutter);
+    $columns: map-get($value, columns);
+
+    @if not $columns {
+        @error "$grid-columns column count for '#{ $breakpoint }' can't be 0";
+    }
+
+    @if $_last-columns != $columns {
+        $_last-columns: $columns;
+
+        $col-width: #{'calc((var(--container-content-width) - var(--grid-gutter) * #{ $columns - 1 }) / #{ $columns })'};
+        $grid-column-widths: map-merge(
+            $grid-column-widths,
+            (
+                $breakpoint: $col-width,
+            )
+        );
+    }
+    @if $_last-gutter != $gutter {
+        $_last-gutter: $gutter;
+        $grid-gutter-widths: map-merge(
+            $grid-gutter-widths,
+            (
+                $breakpoint: $gutter,
+            )
+        );
+    }
+}
+
+%grid-set-col-size {
+    #{ --grid-col }: adaptive-value($grid-column-widths);
+}
+
+:root {
+    #{ --grid-gutter }: adaptive-value($grid-gutter-widths);
+    @extend %grid-set-col-size;
+}

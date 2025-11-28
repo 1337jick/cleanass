@@ -1,0 +1,11 @@
+<a class="example-card js-favourite-wrapper" href="#">
+    <span class="example-card__title">Example</span>
+
+    {% include 'partials/favourite-button.twig' with {
+        favourite: {
+            id: 3,
+            wrapperActiveClass: 'example-card--active',
+            wrapperInactiveClass: 'is-hidden',
+        }
+    } %}
+</a>

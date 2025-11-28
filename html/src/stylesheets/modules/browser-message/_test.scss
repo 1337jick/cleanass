@@ -1,0 +1,33 @@
+/*
+ * Development mode test
+ * Simulate lack of features as in IE11
+ */
+
+@if $browser-message-test {
+    // Simulate missing SVG icon sprite support
+    svg.icon {
+        --icon-width: unset !important;
+        --icon-height: unset !important;
+
+        use {
+            display: none;
+        }
+    }
+
+    // Simulate missing aspect-ratio support
+    *, *:before, *:after {
+        aspect-ratio: unset !important;
+    }
+
+    // Simulate missing CSS variables support
+    :root {
+        --container-max-width: unset !important;
+        --container-h-padding-left: unset !important;
+        --container-h-padding-right: unset !important;
+    }
+
+    // Set CSS variables for JS to be able to detect test mode
+    body {
+        --test-mode: 1;
+    }
+}

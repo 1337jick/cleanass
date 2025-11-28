@@ -1,0 +1,43 @@
+/*
+ * Allows disabling scaling
+ * Used for PDFs where scaling may not work
+ */
+
+$with-scaled: true !default;
+
+/*
+ * Settings how CSS properties `--scale-px`, `--scale-rem`, `--scale-em` values are scaled
+ *
+ * Regular `--scale` scales proportionally to viewport width, 720 is min viewport width on md, 1440 is max viewport width on xl
+ * Text `--scale-text` scales less so that text would be larger on tablet, that's why we multiplty by 1.4
+ * See $responsive-design-breakpoints in mixins/helpers/_media.scss for viewport sizes.
+ */
+
+$scaled: (
+    (
+        // --scale for element scaling
+        breakpointFrom: md,
+        breakpointTo: xl,
+        scaleFrom: 720 / 1440, // == 0.5
+        scaleTo: 1,
+        cssVariableName: '--scale'
+    ),
+    (
+        // --scale-text for text scaling
+        breakpointFrom: md,
+        breakpointTo: xl,
+        scaleFrom: 720 / 1440 * 1.4, // == 0.7
+        scaleTo: 1,
+        cssVariableName: '--scale-text'
+    ),
+
+    // To enable repsonsive scaling of text font-size, line-height, etc. between 1440 and 2400
+    // uncomment following, it will scale text if in text size for "xxxxl" breakpoint is defined
+    // in settings/_text.scss
+    // (
+    //     // --scale-text for text scaling
+    //     breakpointFrom: xxl,
+    //     breakpointTo: xxxl,
+    //     cssVariableName: '--scale-text'
+    // )
+);

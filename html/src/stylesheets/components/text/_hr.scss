@@ -1,0 +1,11 @@
+/**
+ * Horizontal ruler
+ *
+ * @example
+ *     <hr>
+ */
+
+hr {
+    border: 0;
+    border-bottom: 1px solid color-use(line);
+}

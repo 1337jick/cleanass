@@ -1,0 +1,29 @@
+{% raw %}
+{# IMPORTANT, this element must not be data-scroll-section #}
+<div
+    class="sticky  sticky--full-height"
+    id="sticky"
+>
+    <div
+        class="sticky__layer  sticky__layer--sticky  sticky__layer--top"
+        data-scroll
+        data-scroll-sticky
+        data-scroll-target="#sticky"
+    >
+        Sticky layer, above all other layers
+    </div>
+    <div
+        class="sticky__layer  sticky__layer--sticky"
+        data-scroll
+        data-scroll-sticky
+        data-scroll-target="#sticky"
+    >
+        Sticky layer
+    </div>
+    <div
+        class="sticky__layer"
+    >
+        This element is not sticky, but its height will determine whole sticky height.
+    </div>
+</div>
+{% endraw %}

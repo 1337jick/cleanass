@@ -1,0 +1,28 @@
+/*
+ * Example news styles
+ */
+
+@import 'imports';
+
+@import 'components/breadcrumbs';
+@import 'components/ajaxlist';
+
+.example-news-list {
+    li + li {
+        border-top: 1px solid color-use(line);
+        padding-top: var(--spacing);
+        margin-top: var(--spacing);
+    }
+}
+
+.example-news-item {
+    display: block;
+
+    &__image {
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    }
+}

@@ -1,0 +1,159 @@
+{#
+    Button macro
+
+    Example:
+        {{ button({
+            class: 'btn--primary btn--xl',
+            text: 'Click me',
+            href: '#',
+        }) }}
+
+        Square button with icon
+        {{ button({
+            class: 'btn--primary btn--xl btn--square',
+            icon: {id: 'arrow-down', width: 20, height: 20},
+            label: 'Invisible label',
+        }) }}
+#}
+{% macro button(attrs) %}
+    {% from 'macros/icon.twig' import icon %}
+    {% from 'macros/html-attributes.twig' import htmlAttributes %}
+
+    {% set class = attrs.class|default('') %}
+    {% set classParts = class|split(' ')%}
+
+    {% set text = attrs.text|default('') %} {# text content #}
+    {% set textClass = attrs.textClass|default('') %}
+    {% set content = attrs.content|default('') %} {# raw HTML which will be inserted inside the button #}
+    {% set href = attrs.href|default('') %}
+    {% set label = attrs.label|default('') %}
+    {% set iconObject = attrs.icon|default(false) %}
+    {% set element = attrs.element|default('a')|trim %}
+    {% set target = attrs.target|default(false) %}
+    {% set download = attrs.download|default(false) %}
+    {% set type = attrs.type|default(false) %}
+    {% set tabindex = attrs.tabindex|default(null) %}
+    {% set role = attrs.role|default(null) %}
+    {% set safe = attrs.safe|default(false) %}
+    {% set itemprop = attrs.itemprop|default(false) %}
+    {% set additionalAttrs = attrs|omit(['class', 'content', 'text', 'textClass', 'href', 'label', 'icon', 'element', 'target', 'download', 'type', 'plugin', 'data-plugin', 'tabindex', 'role', 'safe']) %}
+    {% set cloneContent = false %}
+
+    {# data-plugin and plugin are aliases#}
+    {% set plugin = attrs.plugin|default('') %}
+    {% if attrs['data-plugin']|default(false) %}
+        {% set plugin = (attrs.plugin|default('') ~ attrs['data-plugin'])|trim %}
+    {% endif %}
+
+
+    {# Rules depending on which we should clone content #}
+    {% if 'btn--clone' in classParts %}
+        {% set cloneContent = true %}
+    {% endif %}
+
+    {# Add plugin if button content should be cloned #}
+    {% if cloneContent %}
+        {% set plugin = plugin ~ ' button' %}
+    {% endif %}
+
+    {# Rules depending on which we should add outline #}
+    {% set isOutline = 'btn--outline' in classParts %}
+
+    {# Rules depending on which we should add underline #}
+    {% set isUnderline = 'btn--underline' in classParts %}
+
+    <{{ element }}
+        class="btn {{ class }}"
+        {% if element == 'a' %}
+            {% if target == 'blank' or target == '_blank' %}
+                target="_blank" {% if not attrs.rel|default(null) %}rel="noopener"{% endif %}
+            {% endif %}
+            {% if href %}
+                href="{{ safe ? href|raw : href|e }}"
+                {% if download %}download{% endif %}
+            {% else %}
+                {% if tabindex is same as(null) %}
+                    {% set tabindex = '0' %}
+                {% endif %}
+                {% set role = role|default('button') %}
+            {% endif %}
+        {% elseif element == 'button' %}
+            {% if type %}
+                type="{{ safe ? type|raw : type|e }}"
+            {% endif %}
+        {% endif %}
+        {% if label %}
+            {# Remove HTML entities #}
+            aria-label="{{ safe ? label|raw : label|replace({'&nbsp;': ' '})|striptags|e }}"
+        {% endif %}
+        {% if plugin %}
+            data-plugin="{{ safe ? plugin|raw : plugin|e }}"
+        {% endif %}
+        {% if cloneContent %}
+            data-button-clone-content="true"
+        {% endif %}
+        {% if additionalAttrs %}
+            {{ htmlAttributes(additionalAttrs, {safe: safe}) }}
+        {% endif %}
+        {% if tabindex or tabindex is same as(0) or tabindex is same as('0') %}
+            tabindex="{{ safe ? ('' ~ tabindex)|raw : tabindex|e }}"
+        {% endif %}
+        {% if role %}
+            role="{{ safe ? role|raw : role|e }}"
+        {% endif %}
+    >
+        {% if isOutline %}
+            <svg aria-hidden="true" class="btn__outline">
+                <rect x="0.75" y="0.75" rx="1" width="2" height="2" pathLength="1" data-plugin="svgLength"></rect>
+                <rect x="0.75" y="0.75" rx="1" width="2" height="2" pathLength="1" data-plugin="svgLength"></rect>
+            </svg>
+        {% endif %}
+
+        <span class="btn__content">
+            {% if iconObject and iconObject.align|default('right') == 'left' %}
+                {% if iconObject.id|default(null) %}
+                    {# Separate SPAN element because of Safari bug when using animated clip-path with SVG #}
+                    <span class="btn__icon {{ iconObject.class|default('') }}">
+                        {{ icon(iconObject.id, {
+                            width: iconObject.width,
+                            height: iconObject.height,
+                            safe: safe,
+                        }) }}
+                    </span>
+                {% elseif iconObject.content|default(null) %}
+                    {{ iconObject.content|raw }}
+                {% endif %}
+            {% endif %}
+
+            {% set hasText = text or text is same as(0) or text is same as('0') %}
+            {% set hasContent = content or content is same as(0) or content is same as('0') %}
+            {% if hasText or hasContent %}
+                <span
+                    class="btn__text {{ safe ? textClass|raw : textClass|e }}"
+                    {% if itemprop == 'item' %}itemprop="name"{% endif %} {# For breadcrumbs we need to set itemprop #}
+                >
+                    {{ safe ? text|raw : text|e }}{{ content|raw }}
+
+                    {% if isUnderline %}
+                        <span class="btn__underline"></span>
+                    {% endif %}
+                </span>
+            {% endif %}
+
+            {% if iconObject and iconObject.align|default('right') == 'right' %}
+                {% if iconObject.id|default(null) %}
+                    {# Separate SPAN element because of Safari bug when using animated clip-path with SVG #}
+                    <span class="btn__icon {{ iconObject.class|default('') }}">
+                        {{ icon(iconObject.id, {
+                            width: iconObject.width,
+                            height: iconObject.height,
+                            safe: safe,
+                        }) }}
+                    </span>
+                {% elseif iconObject.content|default(null) %}
+                    {{ iconObject.content|raw }}
+                {% endif %}
+            {% endif %}
+        </span>
+    </{{ element }}>
+{%- endmacro %}

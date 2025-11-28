@@ -1,0 +1,76 @@
+.map {
+    position: relative;
+
+    // Google chrome flickering fix
+    will-change: transform;
+
+    &__nav {
+        // Zoom buttons
+        position: absolute;
+        right: var(--spacing);
+        bottom: var(--spacing);
+    }
+
+    &__route {
+        // Create route button
+        position: absolute;
+        left: var(--spacing);
+        bottom: var(--spacing);
+    }
+
+    &__content {
+        // Map size
+        position: relative;
+        height: 100svh;
+
+        // @TODO Remove if not needed
+        max-height: 720px;
+    }
+}
+
+/**
+ * Marker label styles if label is used
+ */
+
+.map__marker-label {
+    // Text styles
+    @extend %text--size-small;
+
+    // Colors
+    color: color-use(background);
+    background: color-use(primary);
+
+    // Position marker on top center relative to marker
+    $padding-x: 10px;
+    $padding-y: 10px;
+    $marker-margin: 10px;
+
+    position: absolute;
+    padding: $padding-x $padding-y;
+    bottom: 100%;
+    transform: translateX(-50%);
+    margin-left: $padding-x * -1;
+    margin-bottom: $marker-margin;
+
+    // Arrow
+    &:after {
+        content: '';
+        position: absolute;
+        // @TODO Arrow styles
+    }
+}
+
+/**
+ * Hide google map logos, links
+ * WARNING: This violates google maps terms of use !!!
+ */
+
+/*
+.gmnoprint,
+.gmnoprint + .gm-style-cc,
+img[src="https://maps.gstatic.com/mapfiles/api-3/images/google_white5.png"],
+img[alt="Google"] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+*/

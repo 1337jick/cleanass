@@ -1,0 +1,25 @@
+<div
+    class="example-content-animation-large example-content-animation-large--bottom example-preview-highlight"
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "fadeIn"},
+        "changeHide": {"name": "fadeOut"}
+    }'
+    data-content-animation-plugins="controller events counter height"
+>
+    <div class="content-animation content-animation--bottom">
+        {% for item in items %}
+            <div
+                data-content-animation-item="{{ loop.index0 }}"
+                class="ui-background {{ loop.first ? '' : 'is-hidden' }}"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                <p>
+                    {{ item.text|raw }}
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include 'examples/partials/example-content-animation/navigation.twig' with { items: items } %}
+</div>

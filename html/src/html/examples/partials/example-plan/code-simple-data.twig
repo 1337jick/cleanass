@@ -1,0 +1,117 @@
+{% raw %}
+{% set plans = [
+    {
+        svg: '/assets/images/media/example-images/example-plan-large.svg',
+
+        // or
+        // svg: {
+        //     xs: '/path-to-svg-file-for-mobile.svg',
+        //     md: '/path-to-svg-file-for-dekstop.svg',
+        // }
+
+        config: {
+            markers: {
+                class: 'plan-marker--apartment',
+            },
+            popovers: {
+                template: 'apartment-popover',
+                placement: 'right',
+            },
+        },
+
+        items: [
+            {
+                markers: [
+                    {
+                        anchor: 'street-north',
+                        template: 'street-marker',
+                        title: 'Bakersfield St',
+                        direction: 'north'
+                    },
+                    {
+                        anchor: 'street-east',
+                        template: 'street-marker',
+                        title: 'Roadhouse St',
+                        direction: 'east'
+                    }
+                ]
+            },
+
+            {
+                data: {
+                    ref: '1',
+                    title: '101',
+                    href: '#link-to-page-101',
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '2',
+                    title: '102',
+                    href: '#link-to-page-102',
+                },
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '3',
+                    title: '103',
+                    href: '#link-to-page-103',
+                },
+                markers: [
+                    {
+                        class: 'plan-marker--apartment plan-marker--apartment-reserved',
+                    },
+                ],
+                tooltips: [
+                    {
+                        title: 'Reserved',
+                        class: 'ui-light',
+                    },
+                ],
+            },
+            {
+                data: {
+                    ref: '4',
+                    title: '104'
+                },
+                state: {
+                    disabled: true
+                },
+                markers: [
+                    {}
+                ],
+                tooltips: [
+                    {
+                        title: 'Sold'
+                    },
+                ],
+            },
+
+            {
+                data: {
+                    ref: '9',
+                },
+                markers: [
+                    {}
+                ],
+                tooltips: [
+                    {
+                        title: 'Storage',
+                        template: 'storage',
+                        visible: true,
+                    },
+                ],
+            },
+        ],
+    }
+] %}
+{% endraw %}

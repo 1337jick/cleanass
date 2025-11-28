@@ -1,0 +1,14 @@
+{% raw %}
+<div class="form-group">
+    {% include 'partials/form/text.twig' with {
+        input: {
+            name: 'url',
+            label: 'URL',
+            required: true,
+            type: 'url',
+            maxlength: 150,
+        },
+        value: '',
+    } only %}
+</div>
+{% endraw %}

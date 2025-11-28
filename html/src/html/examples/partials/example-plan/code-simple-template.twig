@@ -1,0 +1,46 @@
+{% raw %}
+<div
+    class="plan"
+    data-plugin="plan"
+    data-plan-plans="{{ plans|json_encode|escape('html_attr') }}"
+>
+    {# Popover JS template #}
+    <script type="text/template" data-template-name="apartment-popover" data-template-variable="item">
+        <div class="tooltip tooltip--popover <%- item.class %> <%- item.stateClass %>" role="tooltip">
+            <div class="tooltip__animation">
+                <span class="tooltip__triangle"></span>
+                <div class="tooltip__content">
+                    <h2 class="leading-trim">Apartment Nr. <%- item.title %></h2>
+                </div>
+            </div>
+        </div>
+    </script>
+
+    {# Street marker JS template #}
+    <script type="text/template" data-template-name="street-marker" data-template-variable="item">
+        <div class="plan-marker plan-marker--street plan-marker--street--<%- item.direction %> <%- item.stateClass %>">
+            <div class="plan-marker__content">
+                <div class="plan-marker__text leading-trim"><%- item.title %></div>
+            </div>
+        </div>
+    </script>
+
+    {# Storage tooltip #}
+    <script type="text/template" data-template-name="storage" data-template-variable="item">
+        <div class="tooltip <%- item.class %> <%- item.stateClass %>" role="tooltip">
+            <div class="tooltip__animation">
+                <span class="tooltip__triangle"></span>
+                <div class="tooltip__content">
+                    <h3 class="leading-trim"><%- item.title %></h3>
+                </div>
+            </div>
+        </div>
+    </script>
+
+    {# Output invisible links for SEO #}
+    {% include 'partials/plan/seo-links.twig' with {
+        plans: plans,
+        prefix: 'Apartment №',
+    } %}
+</div>
+{% endraw %}

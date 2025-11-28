@@ -1,0 +1,10 @@
+#!/bin/bash
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    # Mac OSX
+    sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain config/ssl/website-starter-localhost.crt
+else
+    # Linux
+    sudo apt-get install -y ca-certificates
+    sudo cp config/ssl/website-starter-localhost.crt /usr/local/share/ca-certificates
+    sudo update-ca-certificates
+fi

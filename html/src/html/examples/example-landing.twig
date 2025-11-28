@@ -1,0 +1,168 @@
+{# @TODO Remove this include from real landing page #}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+
+{# SEO / Meta title and description #}
+{% set title = 'Page with preloader' %}
+{% set description = 'Example description' %}
+
+{# Current page path, used for canonical. Remove this line if Symfony is used #}
+{% set currentPagePath = '/examples/example-landing' %}
+
+{# Breadcrumbs #}
+{% set breadcrumbs = [
+    { title: 'Homepage', url: '/' },
+] %}
+
+
+{% from 'macros/icon.twig' import icon %}
+{% extends 'layouts/base.twig' %}
+
+
+{# Since we are using preloader use header animation #}
+{% set headerAttrs = {
+    class: 'ui-light',
+    isLandingPage: true,
+    animated: true,
+    sticky: true,
+} %}
+
+{# Use preloader for page transitions and on page load #}
+{% block preloader %}
+    {{ parent() }}
+    {% include "partials/preloader-landing.twig"  %}
+{% endblock %}
+
+
+{% block body %}
+    <section
+        class="section section--full-height section--no-overflow ui-background"
+        data-scroll-section
+        data-plugin="reveal"
+        data-themed-class="ui-light"
+    >
+        {# First section may need to reserve space for sticky header #}
+        {# @TODO Remove if not needed #}
+        <div class="header-sticky-placeholder is-hidden--print"></div>
+
+        <div class="container-h container-v">
+            <h1
+                class="leading-trim"
+                data-reveal="title"
+            >
+                Landing page
+            </h1>
+            <p
+                class="mt-1 leading-trim"
+                data-reveal="text"
+            >
+                with preloader and reveal animation<br>
+                In this example intro section takes full screen height<br>
+                <br>
+                On this page preloader is shown on page load using:
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-landing/code-preloader.twig', {}) }}
+
+            <p
+                class="mt-1 leading-trim"
+                data-reveal="text"
+            >
+                Header animation is enabled by using:
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-landing/code-header-attrs.twig', {}) }}
+
+        </div>
+    </section>
+
+    <section
+        class="section section--no-overflow ui-dark ui-background"
+        data-scroll-section
+        data-plugin="reveal"
+        data-themed-class="ui-dark"
+    >
+        <div class="container-h container-v">
+            <h2
+                class="my-1 leading-trim"
+                data-reveal="title"
+            >
+                Page transition using preloader
+            </h2>
+
+            <p class="leading-trim">
+                <a href="/examples/example-page-transition" data-reveal="text">
+                    See "Page transition example" page
+                </a>
+            </p>
+
+            <p
+                data-reveal="text"
+                class="mt-1 leading-trim"
+            >
+                Preloader is used if page transition <code>loader</code> is used (it's default transition).<br>
+                See <code>javascripts/components/ajax-page-loader/ajax-page-loader.js</code>
+            </p>
+        </div>
+    </section>
+
+    <section
+        class="section section--no-overflow ui-background"
+        data-scroll-section
+        data-plugin="reveal"
+        data-themed-class="ui-light"
+    >
+        <div class="container-h container-v">
+            <h2
+                class="my-1 leading-trim"
+                data-reveal="title"
+            >
+                Modal with preloader
+            </h2>
+
+            <p class="leading-trim">
+                <a href="/examples/example-page-transition" data-reveal="text">
+                    See "Modal example" page
+                </a>
+            </p>
+
+            <p
+                class="mt-1 leading-trim"
+                data-reveal="text"
+            >
+                To add preloader functionality to the modal add folowing code to the <code>modal__content</code> element:
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-landing/code-preloader-modal.twig', {}) }}
+        </div>
+    </section>
+
+
+    <section
+        class="section section--no-overflow ui-background"
+        data-scroll-section
+        data-plugin="reveal"
+        data-themed-class="ui-light"
+    >
+        <div style="height: 200svh;">
+            <div class="container-h container-v">
+                <h2 class="leading-trim">
+                    Empty section to demonstrate footer "Back to top" button effect.
+                </h2>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-landing.css") }}">
+{% endblock %}
+
+{# Scripts #}
+{% block javascriptsShared %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/shared.js") }}"></script>
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-landing.js") }}"></script>
+{% endblock %}

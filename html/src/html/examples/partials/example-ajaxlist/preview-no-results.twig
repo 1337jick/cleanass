@@ -1,0 +1,46 @@
+<div data-plugin="ajaxlist"
+    data-ajaxlist-endpoint="/assets/json/ajaxlist-empty-example.json"
+    data-ajaxlist-endpoint-method="GET"
+    data-ajaxlist-remove-siblings="true"
+    data-ajaxlist-reload-on-filter-change="true"
+>
+
+    <form class="my-example js-ajax-filters">
+        <div class="row row--pad">
+            <div class="col col--xs-auto">
+
+                {% include 'partials/form/select.twig' with {
+                    input: {
+                        name: 'rooms',
+                        label: 'Room count',
+                        options: [
+                            { id: '0', title: '0' },
+                            { id: '1', title: '1' },
+                            { id: '2', title: '2' },
+                            { id: '4', title: '4' },
+                            { id: '12', title: '12' },
+                            { id: '100', title: '100' },
+                        ]
+                    }
+                } %}
+
+            </div>
+        </div>
+    </form>
+
+    <ol class="ajaxlist-list js-ajax-list">
+        {# Server-side template #}
+        <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+
+        {# Client-side template #}
+        <script type="text/template">
+            <li><a href="mailto:<%- email %>"><%- name %></a></li>
+        </script>
+    </ol>
+
+    <div class="ajaxlist-empty js-ajax-empty is-hidden">
+        <p class="js-ajax-empty-message">
+            There are no results matching the filters
+        </p>
+    </div>
+</div>

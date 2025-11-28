@@ -1,0 +1,117 @@
+/**
+ * Checkbox button input control styles
+ */
+
+.form-control-checkbox {
+    #{ --checkbox-height }: scaled(20px);
+
+    display: flex;
+    align-items: center;
+
+    // padding-top: ...;
+    // padding-bottom: ...;
+
+    // Hide input out of view
+    input {
+        position: absolute;
+        clip-path: polygon(0px 0px, 0px 0px, 0px 0px, 0px 0px);
+    }
+
+    &__icon,
+    &__label {
+        position: relative;
+        min-height: var(--checkbox-height);
+        cursor: pointer;
+
+        // Extended hover area
+        &::after {
+            content: '';
+            @include layout-position-overlay(-10px -5px);
+        }
+    }
+
+    &__label-text {
+        display: inline-block;
+    }
+
+    &__icon {
+        height: var(--checkbox-height);
+        width: var(--checkbox-height);
+        background: transparent;
+        border: 1px solid color-use(primary);
+        border-radius: scaled(2px); // Ued for focus shadow
+        flex-shrink: 0;
+
+        @extend %transition;
+        transition-property: border-color;
+
+        // Checkmark icon, visible when checkbox is checked
+        &::before {
+            content: '';
+            display: block;
+            position: absolute;
+            width: var(--checkbox-height);
+            height: var(--checkbox-height);
+            left: -1px;
+            top: -1px;
+
+            background: url(#{ $path-images }/common/checkbox.svg); // @TODO
+            background-size: cover;
+
+            @extend %transition;
+            transition-property: opacity;
+            opacity: 0;
+        }
+    }
+
+    &__label {
+        flex-grow: 1;
+
+        // Layout
+        padding: 0 0 0 scaled(10px);
+
+        // Text styles
+        // @extend %text--size-small;
+        // color: color-use(heading);
+    }
+
+    // Disabled state
+    input[disabled] ~ &__icon,
+    input[disabled] ~ &__label {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    // Active state
+    input:checked ~ &__icon::before {
+        opacity: 1;
+    }
+
+    // Focused
+    input:focus-visible ~ &__icon {
+        box-shadow: 0 0 0 2px color-use(text);
+    }
+}
+
+/**
+ * Link inside the label should be above the checkbox
+ * and clickable
+ */
+
+.form-control-checkbox a {
+    // @extend %link--style-...;
+    position: relative;
+    z-index: 1;
+}
+
+/**
+ * Error styles
+ */
+
+.has-error .form-control-checkbox__icon {
+    border-color: color-use(error);
+}
+
+.has-error .form-control-checkbox__label {
+    color: color-use(error);
+}

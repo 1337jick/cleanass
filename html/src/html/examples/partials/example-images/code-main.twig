@@ -1,0 +1,33 @@
+{% raw %}
+{{ lazyPicture({
+    xs: {
+        // image source, use `asset('/assets/images/...')`
+        src: asset('...image source...'),
+
+        // original image width & height, used to preserve space until image is loaded
+        width: 0,
+        height: 0
+    },
+
+    // It's possible to define different images for different resolutions if needed,
+    // all of these are optional
+    sm: { ... },
+    md: { ... },
+    lg: { ... },
+    xl: { ... },
+    xxl: { ... },
+    xxxl: { ... }
+}, {
+    // Optional additional attributes
+    // Class is added to the <picture> element
+    class: 'lorem-ipsum',
+
+    // Alt attribute is added to the <img> element
+    alt: 'Lorem ipsum',
+
+    // Attributes for <img> element
+    img: {
+        ...
+    }
+}) }}
+{% endraw %}

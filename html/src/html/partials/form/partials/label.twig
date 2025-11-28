@@ -1,0 +1,12 @@
+{# Label output #}
+{% set attrs = attrs|default({
+    label: '',
+    labelFloat: false,
+}) %}
+
+{% if attrs.label|default('') %}
+    <label for="{{ attrs.id }}" class="form-label {% if not attrs.labelFloat %}leading-trim{% endif %}">
+        {{ attrs.label }}
+        {%- if attrs.required and attrs.requiredIndicator %}<small>*</small>{% endif %}
+    </label>
+{% endif %}

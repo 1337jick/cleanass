@@ -1,0 +1,353 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Content animation example',
+    themed: false,
+    links: [
+        { href: '#next-prev', title: 'Next/Prev' },
+        { href: '#counter', title: 'Counter' },
+        { href: '#links', title: 'Links' },
+        { href: '#links-aria', title: 'Links Aria' },
+        { href: '#controller', title: 'Controller' },
+        { href: '#next-prev-outside', title: 'Next / Prev outside' },
+        { href: '#align-bottom', title: 'Align bottom' },
+        { href: '#align-center', title: 'Align center' },
+        { href: '#title', title: 'Title animation' },
+        { href: '#text', title: 'Text animation' },
+        { href: '#hover', title: 'Hover animation' },
+        { href: '#generate', title: 'Generate items' },
+        { href: '#mobile-scrollable', title: 'Mobile scrollable' },
+    ],
+    dependencies: [
+        'stylesheets/components/_content-animation.scss',
+        'javascripts/components/content-animation/index.js',
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    {% set items = [
+        {
+            id: 'a',
+            title: 'Laborum quis consectetur qui ad.',
+            text: 'Elit excepteur nisi tempor enim ullamco ad. Dolor cillum irure non incididunt duis veniam. Voluptate proident minim sint anim. Ut est culpa aliquip consectetur reprehenderit officia ullamco ea excepteur pariatur voluptate aliqua excepteur nisi. Deserunt reprehenderit voluptate deserunt aliqua.',
+            textShort: 'Elit excepteur nisi tempor enim ullamco ad. Dolor cillum irure non incididunt',
+            image: {
+                src: {
+                    xs: '/assets/images/media/example-images/stock-landscape@xs.webp',
+                    md: '/assets/images/media/example-images/stock-landscape@md.webp',
+                    xxl: '/assets/images/media/example-images/stock-landscape@xxl.webp',
+                    xxxl: '/assets/images/media/example-images/stock-landscape@xxxl.webp',
+                },
+                width: 720,
+                height: 450,
+            },
+        },
+        {
+            id: 'b',
+            title: 'Est dolor voluptate do occaecat in',
+            text: 'Esse irure eu amet culpa occaecat quis. Ea labore magna reprehenderit ut amet<br> ut incididunt magna tempor adipisicing eiusmod cillum ullamco dolore. Incididunt<br> eu ex et eiusmod est sunt aliqua consectetur proident aliquip elit. Eu occaecat dolor<br> aliquip magna excepteur voluptate adipisicing mollit tempor dolor amet laboris cillum. Nisi<br> anim non sit amet ea pariatur.',
+            textShort: 'Esse irure eu amet culpa occaecat quis. Ea labore magna reprehenderit ut amet',
+            image: {
+                src: {
+                    xs: '/assets/images/media/example-images/stock-landscape@xs.webp',
+                    md: '/assets/images/media/example-images/stock-landscape@md.webp',
+                    xxl: '/assets/images/media/example-images/stock-landscape@xxl.webp',
+                    xxxl: '/assets/images/media/example-images/stock-landscape@xxxl.webp',
+                },
+                width: 720,
+                height: 450,
+            },
+        },
+        {
+            id: 'c',
+            title: 'Proident dolore fugiat aliqua irure duis',
+            text: 'Velit nisi do ad nulla aliquip enim cupidatat ullamco. Anim fugiat id do cillum elit id nulla<br> upidatat duis fugiat consectetur sint magna. Consectetur minim voluptate anim nulla. Eiusmod<br> fugiat Lorem deserunt quis laborum sit ut laboris fugiat tempor est non irure ea.',
+            textShort: 'Velit nisi do ad nulla aliquip enim cupidatat ullamco. Anim fugiat id do cillum',
+            image: {
+                src: {
+                    xs: '/assets/images/media/example-images/stock-landscape@xs.webp',
+                    md: '/assets/images/media/example-images/stock-landscape@md.webp',
+                    xxl: '/assets/images/media/example-images/stock-landscape@xxl.webp',
+                    xxxl: '/assets/images/media/example-images/stock-landscape@xxxl.webp',
+                },
+                width: 720,
+                height: 450,
+            },
+        },
+    ] %}
+
+    <div class="container-h-example container-v-example">
+        <p class="leading-trim">
+            Animations use <a href="https://motion.dev/" target="_blank" rel="noopener noreferrer">Motion library</a><br>
+            Animations are written in JS (unlike <a href="/examples/example-reveal">reveal</a> which are written in CSS) and can be found in <code>/javascripts/components/animations</code> folder
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-content-animation/code-main.twig') }}
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="next-prev">
+            Next / previous buttons and links
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-next-prev.twig', {
+                highlight: [[6, 9], [11, 14]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-next-prev.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="counter">
+            Counter
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-counter.twig', {
+                highlight: [[5, 7]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-counter.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="links">
+            Links
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-links-id.twig', {
+                highlight: [[6, 15]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-links-id.twig' with { items: items } %}
+            </div>
+        </div>
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-links-index.twig', {
+                highlight: [[6, 15]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-links-index.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="links-aria">
+            Links ARIA
+        </h2>
+
+        <p class="mt-example">
+            Links which use <code>aria-controls</code> attribute instead of <code>js-content-animation-link</code> with <code>data-content-animation-...</code>.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-links-aria.twig', {
+                highlight: [[8, 8], [20, 34]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-links-aria.twig' with { items: items } %}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="controller">
+            Two contentAnimation plugins where <i>"Additional"</i> is controlled by <i>"Main"</i>
+        </h2>
+
+        <p class="mb-example">
+            Additional content animation, uses controller CSS selector <code>data-content-animation-controller-selector</code> to find main
+            contentAnimation which has next / previous buttons.<br>
+            When main contentAnimation changes then this contentAnimation is automatically
+            updated to change to the same item.<br>
+            Next / previous and other links must be part of the <b>Main</b> contentAnimation
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-additional.twig', {
+                highlight: [[8, 9], [22, 22]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-additional.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="next-prev-outside">
+            Next / previous links outside the content animation
+        </h2>
+
+        <p class="mb-example">
+            To allow placing links outside the contnet-animation element CSS selector must be overwritten. Using <code>:root</code> prefix
+            elements will be searched in whole document instead of inside the content animation.<br>
+            <b>IMPORTANT:</b> Make sure selectors are matching only elements you need, not all next / prev buttons on the page.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-next-prev-outside.twig', {
+                highlight: [[8, 10], [16, 19], [22, 25], [28, 31]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-next-prev-outside.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="align-bottom">
+            Content aligned to the bottom
+        </h2>
+
+        <p class="mb-example">
+            Content can be aligned to the bottom using <code>content-animation--bottom</code>, <code>content-animation--bottom:md</code> (for md+ breakpoints) or <code>content-animation--bottom:xs</code> (for mobile only).
+            This is needed if content is inside the larger container element and aligned to the bottom.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-bottom.twig', {
+                highlight: [[6, 6]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-bottom.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="align-center">
+            Content aligned to the center
+        </h2>
+
+        <p class="mb-example">
+            Content can be aligned to the center using <code>content-animation--center</code>, <code>content-animation--center:md</code> (for md+ breakpoints) or <code>content-animation--center:xs</code> (for mobile only).
+            This is needed if content should be centered and preventy jumpint to the top of the relative while animated
+            Note that plugin height must be off
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-center.twig', {
+                highlight: [[6, 6]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-center.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="title">
+            Title animation
+        </h2>
+
+        <p class="leading-trim">
+            Don't use <code>ui-background</code> for content animation items when using <code>title</code> animation.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-title.twig', {
+                highlight: [[3, 6]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-title.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="text">
+            Text animation
+        </h2>
+
+        <p class="leading-trim">
+            Don't use <code>ui-background</code> for content animation items when using <code>text</code> animation.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-text.twig', {
+                highlight: [[3, 6]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-text.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="hover">
+            Animation on link hover
+        </h2>
+
+        <p class="leading-trim">
+            Property <code>data-content-animation-link-hover-default</code> is optional, if not specified then all items
+            will be hidden when items are unhovered.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-link-hover.twig', {
+                highlight: [[6, 7]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-link-hover.twig' with { items: items } %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="generate">
+            Dynamically generate new items in JS
+        </h2>
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-content-animation/preview-generated.twig' with { items: items } %}
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="mobile-scrollable">
+            Mobile scrollable on mobile
+        </h2>
+
+        {{ dependencies([
+            'stylesheets/components/_mobile-scrollable.scss',
+            'javascripts/components/mobile-scrollable.js',
+        ], getSourcePath()) }}
+
+        <p class="leading-trim">
+            On mobile <code>mobileScrollable</code> plugin is used and on desktop <code>contentAnimation</code>.
+        </p>
+
+        <div class="example-preview">
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-content-animation/code-mobile-scrollable.twig', {
+                highlight: [[2, 3], [9, 9], [12, 12], [21, 21], [27, 27], [33, 33]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-content-animation/preview-mobile-scrollable.twig' with { items: items } %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-content-animation.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-mobile-scrollable.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-content-animation.js") }}"></script>
+{% endblock %}

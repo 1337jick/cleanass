@@ -1,0 +1,163 @@
+{#
+    Browser message when some CSS/JS functionality is not supporte attribute.
+    Browser message is standalone page which is loaded through AJAX when it's needed
+
+    To enable browser message test mode change parameter in html/src/stylesheets/mixins/helpers/_browser-message.scss
+    JS is in html/src/static/assets/javascripts/browser-message/browser-message.js
+#}
+{% from 'macros/image.twig' import picture %}
+
+<div
+    class="browser-message"
+    id="browser-message"
+>
+
+    {# Header with logo #}
+    <header class="browser-message__header">
+        LOGO
+    </header>
+
+    {# Centered content #}
+    <div class="browser-message__content">
+        <div class="row">
+            <div class="col col--xs-6 col--md-6">
+
+                {# Text #}
+                <div class="browser-message__text">
+                    <p class="browser-message__text-title">
+                        You are using an<br>
+                        <span>outdated browser</span>
+                    </p>
+                    <p class="browser-message__text-text">
+                        The website may perform incorrectly. For better experience we recommend updating your browser or using another.
+                    </p>
+
+                    {# Desktop proceed button #}
+                    <span class="browser-message__button is-hidden--sm-down js-browser-message-close" role="button" tabindex="0">
+                        Proceed
+                    </span>
+                </div>
+
+            </div>
+            <div class="col col--xs-6 col--md-6">
+
+                {# Desktop browsers #}
+                <div class="browser-message__browsers browser-message__browsers--desktop">
+                    <div class="group group--center">
+                        <a href="https://www.google.com/chrome/browser/desktop/" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Chrome</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/chrome.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                        <a href="https://www.mozilla.org/firefox/new/" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Firefox</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/firefox.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                        <a href="https://www.apple.com/osx/" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Safari</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/safari.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                        <a href="https://www.microsoft.com/en-us/edge" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Edge</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/edge.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                    </div>
+                </div>
+
+                {# iOS browsers #}
+                <div class="browser-message__browsers browser-message__browsers--ios">
+                    <div class="group group--center">
+                        <a href="https://apps.apple.com/us/app/google-chrome/id535886823" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Chrome</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/chrome.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                        <a href="https://apps.apple.com/us/app/firefox-private-safe-browser/id989804926" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Firefox</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/firefox.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                        <a href="https://apps.apple.com/us/app/microsoft-edge/id1288723196" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Edge</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/edge.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                    </div>
+                </div>
+
+                {# Android browsers #}
+                <div class="browser-message__browsers browser-message__browsers--android">
+                    <div class="group group--center">
+                        <a href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Chrome</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/chrome.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Firefox</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/firefox.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.microsoft.emmx" target="_blank" rel="noopener" class="browser-message__link">
+                            <span>Edge</span>
+                            {{ picture({
+                                xs: asset('/assets/images/media/browser-message/edge.svg'),
+                            }, {
+                                width: 20,
+                                height: 20
+                            }) }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {# Mobile proceed button #}
+            <span class="browser-message__button is-hidden--md-up js-browser-message-close" role="button" tabindex="0">
+                Proceed
+            </span>
+
+        </div>
+    </div>
+
+    {# Footer placeholder #}
+    <div></div>
+</div>

@@ -1,0 +1,30 @@
+/**
+ * List styles for documentation
+ */
+ul.example-list,
+ol.example-list {
+    > li {
+        position: relative;
+        padding-left: var(--spacing-example);
+
+        // Reset marker style if it's overwritten in WYSIWYG editor
+        list-style-type: none !important;
+
+        // Line
+        &:before {
+            position: absolute;
+            left: scaled(4px);
+            top: 0.8em;
+            margin-top: scaled(-3px);
+
+            content: '';
+            width: scaled(6px);
+            height: scaled(6px);
+            border-radius: 6px;
+            background: currentColor;
+        }
+    }
+    > li + li {
+        margin-top: 2px;
+    }
+}

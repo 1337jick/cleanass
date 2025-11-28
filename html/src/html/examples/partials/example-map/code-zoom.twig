@@ -1,0 +1,23 @@
+{% raw %}
+...
+
+<div
+    ...
+>
+    ...
+
+    {# Zoom in / out buttons #}
+    <div class="map__nav group">
+        {{ button({
+            class: 'btn--primary btn--square js-map-zoom-out',
+            label: 'Zoom-out',
+            icon: { id: 'example-zoom-out', width: 24, height: 24 },
+        }) }}
+        {{ button({
+            class: 'btn--primary btn--square js-map-zoom-in',
+            label: 'Zoom-in',
+            icon: { id: 'example-zoom-in', width: 24, height: 24 },
+        }) }}
+    </div>
+</div>
+{% endraw %}

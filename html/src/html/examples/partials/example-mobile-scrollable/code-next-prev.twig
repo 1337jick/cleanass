@@ -1,0 +1,25 @@
+{% raw %}
+<div data-plugin="mobileScrollable">
+    <ul class="mobile-scrollable">
+        ...
+    </ul>
+
+    {# Previous item button #}
+    {{ button({
+        class: 'btn--primary js-mobile-scrollable-prev ',
+        text: 'Previous item',
+    }) }}
+
+    {# Counter #}
+    <p class="leading-trim">
+        <span class="js-mobile-scrollable-counter">1</span>
+        <span>/ 4</span>
+    </p>
+
+    {# Next item button #}
+    {{ button({
+        class: 'btn--primary js-mobile-scrollable-next',
+        text: 'Next item',
+    }) }}
+</div>
+{% endraw %}

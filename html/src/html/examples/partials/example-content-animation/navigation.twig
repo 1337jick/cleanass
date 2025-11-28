@@ -1,0 +1,28 @@
+{% from 'macros/button.twig' import button %}
+
+{% set withCounter = withCounter is defined ? withCounter : true %}
+{% set withMobileScrollable = withMobileScrollable|default(false) %}
+
+<div class="group group--middle mt-example">
+    {# Previous item button #}
+    {{ button({
+        class: 'btn--primary js-content-animation-prev' ~ (withMobileScrollable ? ' js-mobile-scrollable-prev' : ''),
+        text: 'Previous item',
+    }) }}
+
+    {# Counter #}
+    {% if withCounter %}
+        {% if items is defined and items|length %}
+            <p class="leading-trim">
+                <span class="js-content-animation-counter {% if withMobileScrollable %}js-mobile-scrollable-counter{% endif %}">1</span>
+                <span>/ {{ items|length }}</span>
+            </p>
+        {% endif %}
+    {% endif %}
+
+    {# Next item button #}
+    {{ button({
+        class: 'btn--primary js-content-animation-next' ~ (withMobileScrollable ? ' js-mobile-scrollable-next' : ''),
+        text: 'Next item',
+    }) }}
+</div>

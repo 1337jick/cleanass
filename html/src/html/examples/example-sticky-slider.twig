@@ -1,0 +1,166 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/image.twig' import lazyPicture %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Sticky content example',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/_sticky-slider.scss',
+        'javascripts/components/sticky-slider.js',
+    ],
+} %}
+
+{% block examplePageContent %}
+    {# Space before sticky slider for demo #}
+    <div class="container-h-example container-v-example" style="min-height: 100svh;">
+
+        {# Warning that example can be seen only on tablet and desktop #}
+        <p class="my-example is-hidden--md-up example-error leading-trim">
+            Example can be seen only on tablet and desktop<br >
+            On mobile sticky slider is disabled.
+        </p>
+
+        {# Code preview #}
+        {{ includeCodeFile('examples/partials/example-sticky-slider/code-main.twig') }}
+
+        <p>Hide header while it's over sticky slider when scrolling up</p>
+
+        {# Code preview #}
+        {{ includeCodeFile('examples/partials/example-sticky-slider/code-hide-header.twig', {
+            highlight: [[3, 3], [5, 5]]
+        }) }}
+
+        {# Some content to visually better see where previous section ends and next starts #}
+        <div class="pt-example-2">
+            <div class="row row--pad">
+                <div class="col col--xs-6 col--md-6">
+                    <h2 class="leading-trim my-example">
+                        Test test test test test test test test test
+                    </h2>
+                    <p class="leading-trim my-example">
+                        Esse dolor Lorem occaecat nisi exercitation ea sit enim excepteur ipsum qui officia reprehenderit. Deserunt ullamco deserunt elit excepteur duis ad ut magna aliquip aliquip officia. Amet magna aliquip deserunt exercitation fugiat nulla sit magna do esse elit incididunt amet anim.
+                    </p>
+                    <p class="leading-trim my-example">
+                        Ex mollit est cillum est qui in. Sunt voluptate esse consectetur labore voluptate sunt in. Labore laborum consequat esse consequat aliquip elit. Non mollit do ipsum elit adipisicing officia tempor qui consectetur incididunt voluptate ullamco sit. Consequat sunt eiusmod nulla aliquip aliqua incididunt amet sunt officia excepteur esse.
+                    </p>
+                    <p class="leading-trim my-example">
+                        Adipisicing proident aute incididunt occaecat. Nisi esse occaecat ipsum commodo esse ad qui officia laborum adipisicing. Exercitation veniam dolore qui eiusmod officia. Tempor nulla do cillum commodo ut proident irure pariatur occaecat occaecat minim dolore. Eu mollit fugiat adipisicing magna nostrud Lorem ex anim incididunt dolor quis veniam culpa. Id quis Lorem pariatur eu aute commodo proident ullamco pariatur est laboris eu ut.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ui-dark ui-background">
+        <div
+            class="sticky-slider sticky-slider--full-screen"
+            data-plugin="stickySlider hideHeader"
+            data-sticky-slider-enable-mq="md-up"
+            data-hide-header-enable-mq="md-up"
+
+            {# For sticky content when sticky starts we slow down scroll so that content moves slower #}
+            {# to prevent suddent content movement #}
+            data-scroll-gravity-well='[
+                { "viewport": 0, "element": 0 },
+                { "viewport": 100, "element": 100 }
+            ]'
+        >
+            {# Element which is sticky #}
+            <div class="sticky-slider__sticky"
+                data-scroll
+                data-scroll-sticky
+            >
+
+                <div
+                    class="row"
+                    data-sticky-slider-content
+                >
+                    <div class="col col--xs-6 col--md-5 offset--md-1 py-example-2">
+                        {{ lazyPicture(generateExampleImage(), {
+                            'class': 'img-full',
+                            'alt': 'Responsive image',
+                        }) }}
+                    </div>
+                    <div class="col col--xs-6 col--md-3 offset--md-2 col--bottom-md py-example-2">
+                        <p class="leading-trim text-color-heading">
+                            Duis labore consequat commodo occaecat. Anim duis reprehenderit minim id in Lorem laboris. Consectetur aliqua nisi do proident quis esse do reprehenderit aliquip sint.
+                        </p>
+                    </div>
+                    <div class="col col--xs-6 col--md-5 offset--md-3 py-example-2">
+                        {{ lazyPicture(generateExampleImage(), {
+                            'class': 'img-full',
+                            'alt': 'Responsive image',
+                        }) }}
+                    </div>
+                    <div class="col col--xs-6 col--md-3 offset--md-2 py-example-2">
+                        <p class="leading-trim text-color-heading">
+                            Excepteur id anim consectetur ipsum laboris. Est tempor dolor aliqua consequat sint aliquip quis amet eiusmod adipisicing adipisicing nisi cillum et. Incididunt adipisicing laborum nisi nulla pariatur eiusmod voluptate tempor ipsum labore ullamco.
+                        </p>
+                    </div>
+                    <div class="col col--xs-6 col--md-5 offset--md-3 py-example-2">
+                        {{ lazyPicture(generateExampleImage(), {
+                            'class': 'img-full',
+                            'alt': 'Responsive image',
+                        }) }}
+                    </div>
+                    <div class="col col--xs-6 col--md-3 offset--md-2 col--bottom-md py-example-2">
+                        <p class="leading-trim text-color-heading">
+                            In ut elit Lorem nulla duis ut commodo aliquip fugiat fugiat non amet. Qui cupidatat est sunt magna ipsum duis elit eu laboris reprehenderit id anim. Et ad ut et et ex excepteur amet fugiat sint enim dolor dolore occaecat. Culpa non voluptate in occaecat in eu eiusmod voluptate et non commodo dolor incididunt. Irure mollit laborum minim voluptate Lorem labore nulla enim duis ipsum labore. Ex adipisicing adipisicing aute eiusmod aliqua aliquip reprehenderit pariatur tempor culpa. Excepteur cillum cillum deserunt mollit voluptate fugiat nisi.
+                        </p>
+                    </div>
+                    <div class="col col--xs-6 col--md-5 offset--md-3 py-example-2">
+                        {{ lazyPicture(generateExampleImage(), {
+                            'class': 'img-full',
+                            'alt': 'Responsive image',
+                        }) }}
+                    </div>
+                    <div class="col col--xs-6 col--md-3 offset--md-2 py-example-2">
+                        <p class="leading-trim text-color-heading">
+                            Sint sunt pariatur est irure excepteur anim aliqua deserunt tempor cillum sint voluptate anim deserunt. Ullamco magna consectetur et ad aliquip ut occaecat deserunt incididunt. Incididunt eu ea adipisicing ex incididunt laboris exercitation in non sit id. Ut commodo veniam qui mollit est deserunt quis quis eu aliqua anim fugiat. Lorem ipsum ea id et deserunt dolor nisi exercitation anim Lorem dolor. Eiusmod exercitation nisi mollit cupidatat cupidatat cupidatat sit tempor ea. Dolor magna do commodo nulla nisi Lorem nostrud.
+                        </p>
+                    </div>
+                    <div class="col col--md-3 is-hidden--sm-down">
+                        {# Empty for space #}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    {# Space after sticky slider for demo #}
+    <div class="container-h-example container-v-example" style="min-height: 150svh;">
+
+        {# Some content to visually better see where previous section ends and next starts #}
+        <div class="row row--pad">
+            <div class="col col--xs-6 col--md-6">
+                <h2 class="leading-trim">
+                    Officia nulla ipsum eiusmod cupidatat
+                </h2>
+                <p class="leading-trim my-example">
+                    Duis Lorem aliquip anim aliquip do dolor do consectetur labore ex. Cupidatat labore esse incididunt tempor. Voluptate minim amet fugiat tempor exercitation nisi consequat consequat aliquip in quis magna esse.
+                </p>
+                <p class="leading-trim my-example">
+                    Enim aute quis Lorem laboris sint veniam non deserunt. Do sint fugiat voluptate Lorem minim et tempor duis id qui. Pariatur anim fugiat aliquip esse ad aliquip ipsum. Consequat duis ut quis non sit dolore esse consectetur fugiat cupidatat est. Velit ex sit do quis voluptate non duis nulla. Tempor ad proident qui id ut ut culpa esse laborum amet ipsum exercitation do.
+                </p>
+                <p class="leading-trim my-example">
+                    Aliqua excepteur sint eu reprehenderit dolor magna. Cupidatat est ut consectetur consectetur consectetur eu sint eu proident eiusmod. Mollit consequat commodo non ea do ullamco amet sit laboris. Sit voluptate est excepteur in occaecat irure ipsum. Cupidatat esse eu Lorem nostrud ut elit minim dolor ea ad. Tempor aute consequat sunt fugiat ullamco amet nostrud ad Lorem Lorem fugiat. Eu non ipsum est culpa dolor eu et qui est aute commodo nostrud consectetur.
+                </p>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-sticky-slider.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-sticky-slider.js") }}"></script>
+{% endblock %}

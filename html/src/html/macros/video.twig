@@ -1,0 +1,61 @@
+{#
+    Macro to output a video
+
+    Example:
+        {{ video({
+            'mp4': '/assets/....mp4',
+            'webm': '/assets/....webm',
+            'ogv': '/assets/....ogv',
+            'poster': '/assets/....webp'
+        }, {
+            'width': 640,
+            'height': 480
+        }) }}
+#}
+
+{% macro video(url, attrs) %}
+    {%- import _self as helpers %}
+    {%- from 'macros/html-attributes.twig' import htmlAttributes %}
+    {%- set lazy = attrs.lazy|default(false) %}
+    {%- set class = attrs.class|default('') %}
+    {%- set controls = attrs.controls|default(false) %}
+    {%- set width = attrs.width|default(0) %}
+    {%- set height = attrs.height|default(0) %}
+
+    <video
+        {{ htmlAttributes(attrs|omit(['inview', 'lazy', 'class'])) }}
+        class="{{ class }} {% if lazy and not controls %}is-invisible--no-js{% endif %}"
+        {% if url.poster is defined and url.poster %}poster="{{ url.poster }}"{% endif %}
+        {% if width and height %}style="--ratio: {{ width / height }}; --aspect-ratio: {{ width }} / {{ height }}"{% endif %}
+    >
+        {% if url.mov|default(false) %}<source {% if lazy %}data-{% endif %}src="{{ url.mov }}" type='video/quicktime'>{% endif %}
+        {% if url.mp4|default(false) %}<source {% if lazy %}data-{% endif %}src="{{ url.mp4 }}" type='video/mp4'>{% endif %}
+        {% if url.webm|default(false) %}<source {% if lazy %}data-{% endif %}src="{{ url.webm }}" type='video/webm'>{% endif %}
+        {% if url.ogv|default(false) %}<source {% if lazy %}data-{% endif %}src="{{ url.ogv }}" type='video/ogg'>{% endif %}
+    </video>
+{% endmacro %}
+
+{% macro backgroundVideo(url, attrs) %}
+    {% import _self as helpers %}
+
+    {%- set attrs = {
+        'class': 'background background--cover',
+        'muted': true,
+        'playsinline': true,
+        'loop': true,
+        'disablePictureInPicture': true,
+        'controls': false,
+        'data-plugin': '',
+        'autoplay': true,
+        'inview': false,
+        'lazy': false,
+    }|merge(attrs|default({})) %}
+
+    {%- set attrs = attrs|merge({
+        'data-plugin': (attrs.autoplay ? 'videoAutoPlay ' : '') ~ attrs['data-plugin'],
+        'data-video-auto-play-inview': attrs.inview,
+        'lazy': (attrs.lazy or attrs.autoplay) ? true : false,
+    }) %}
+
+    {{- helpers.video(url, attrs|omit(['inview', 'autoplay'])) -}}
+{% endmacro %}

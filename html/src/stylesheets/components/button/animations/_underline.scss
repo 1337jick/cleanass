@@ -1,0 +1,45 @@
+/**
+ * Animation where underline line is filled
+ */
+
+@mixin buttonUnderline() {
+    border-radius: 0 !important;
+    will-change: initial;
+
+    .btn__underline {
+        &:before,
+        &:after {
+            content: '';
+            position: absolute;
+            display: block;
+            width: 100%;
+            left: 0;
+            bottom: -0.307em;
+
+            border-bottom: 1px solid var(--border);
+            transform-origin: 100% 0;
+
+            @extend %transition-button;
+            transition-property: transform, opacity;
+        }
+        &:before {
+            transform: scaleX(0);
+            transform-origin: 0 0;
+            border-bottom: 1px solid var(--hover-border);
+            opacity: 0;
+        }
+    }
+
+    @include button-state('hover down') {
+        .btn__underline:before,
+        .btn__underline:after {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+    }
+    @include button-state('disabled') {
+        .btn__underline:before {
+            display: none;
+        }
+    }
+}

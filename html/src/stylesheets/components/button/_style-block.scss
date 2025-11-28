@@ -1,0 +1,21 @@
+/*
+ * Output button styles for button to be `flex` element instead of `inline-flex`
+ *
+ * @group package-component-button
+ * @name button.style-block
+ * @example
+ *     @use '~/assets/scss/packages/button';
+ *
+ *     .btn--block {
+ *         @include button.style-block();
+ *     }
+ */
+
+.btn--block {
+    display: flex;
+
+    // Change to auto width if link shouldn't take full width anyway
+    &:where(:not(.btn--full, .btn--square)) {
+        width: fit-content;
+    }
+}

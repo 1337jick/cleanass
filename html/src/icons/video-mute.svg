@@ -1,0 +1,4 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path display="var(--is-visible--md-up)" d="M7 6.92308L15 2L15 18L7 13.0769M7 6.92308L7 13.0769M7 6.92308L4 6.92308L4 13.0769L7 13.0769" fill="none" stroke="currentColor"/>
+<path display="var(--is-visible--sm-down)" d="M7.45455 7.69231L14 4L14 16L7.45455 12.3077M7.45455 7.69231L7.45455 12.3077M7.45455 7.69231L5 7.69231L5 12.3077L7.45455 12.3077" fill="none" stroke="currentColor"/>
+</svg>

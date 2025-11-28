@@ -1,0 +1,17 @@
+{% raw %}
+<div
+    data-plugin="ajaxlist"
+    data-ajaxlist-endpoint="/assets/json/ajaxlist-example.json"
+    data-ajaxlist-endpoint-method="GET"
+    data-ajaxlist-remove-siblings="true"
+    data-ajaxlist-reload-on-filter-change="true"
+>
+    ...
+
+    <div class="ajaxlist-empty js-ajax-empty is-hidden">
+        <p class="js-ajax-empty-message">
+            There are no results matching the filters
+        </p>
+    </div>
+</div>
+{% endraw %}

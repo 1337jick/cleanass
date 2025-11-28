@@ -1,0 +1,413 @@
+{% from 'macros/button.twig' import button %}
+{% from 'macros/modal.twig' import modal, endModal %}
+{% from 'macros/video-player.twig' import videoPlayer %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Video player example',
+    themed: false,
+    dependencies: [
+        'html/macros/video-player.twig',
+        'javascripts/components/carousel.js',
+        'javascripts/components/video-player/video-player.js',
+        'stylesheets/components/video-player/_base.scss',
+        'stylesheets/components/video-player/_default.scss',
+        'stylesheets/components/_background.scss',
+        'stylesheets/components/_carousel.scss',
+    ],
+    links: [
+        { href: '#native-video', title: 'Native video' },
+        { href: '#vimeo-video', title: 'Vimeo video' },
+        { href: '#kinescope-video', title: 'Kinescope video' },
+        { href: '#size-cover', title: 'Size cover' },
+        { href: '#preview-image', title: 'Preview image' },
+        { href: '#native-controls', title: 'Native controls' },
+        { href: '#breapoints', title: 'Breapoints' },
+        { href: '#fullscreen', title: 'Fullscreen' },
+        { href: '#in-carousel', title: 'In carousel' },
+        { href: '#in-modal', title: 'In modal' },
+        { href: '#theme', title: 'Theme' },
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example pb-example">
+        <p>
+            The <code class="simple">videoPlayer</code> component is designed to insert video with custom controls into a website.<br><br>
+        </p>
+        <h1 class="h2 mb-example leading-trim" id="native-video">
+            Native video
+        </h1>
+        <p>
+            An example with a <code class="simple">videoPlayer</code> in a video format supported by the browser natively, for example <code class="simple">mp4</code>
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-native.twig') }}
+            <div class="example-preview ui-dark ui-background">
+                {{ videoPlayer('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', {
+                    width: 640,
+                    height: 360,
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="vimeo-video">
+            Vimeo video
+        </h2>
+
+        <p>
+            As the first parameter, you need to specify the ID of the Vimeo video and specify <code class="simple">type: 'vimeo'</code>
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-vimeo.twig', {
+                highlight: [[3, 4]],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {{ videoPlayer('1084537', {
+                    type: 'vimeo',
+                    width: 640,
+                    height: 360,
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="kinescope-video">
+            Kinescope video
+        </h2>
+
+        <p>
+            As the first parameter, you need to specify the ID of the Kinescope video and specify <code class="simple">type: 'kinescope'</code>
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-kinescope.twig', {
+                highlight: [[3, 4]],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {{ videoPlayer('rcHo97aWwKXK3GKz2YeYRm', {
+                    type: 'kinescope',
+                    width: 640,
+                    height: 360,
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="size-cover">
+            Size cover
+        </h2>
+
+        <p>
+            By default, the <code class="simple">size</code> works as <code class="simple">object-fit: contain</code>, and specifying <code class="simple">size: 'cover'</code> will work as <code class="simple">object-fit: cover</code>, which will help to get rid of the sides if the player size differs from the video size, for example in full-screen mode.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-size-cover.twig', {
+                highlight: [7],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+                    type: 'vimeo',
+                    width: 640,
+                    height: 280,
+                    size: 'cover',
+                }) }}
+            </div>
+        </div>
+
+        <p>
+            This is what the video will look like without specifying the <code class="simple">size</code> parameter.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-size-contain.twig', {}) }}
+            <div class="example-preview ui-dark ui-background">
+                {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+                    type: 'vimeo',
+                    width: 640,
+                    height: 280,
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="preview-image">
+            Preview image
+        </h2>
+
+        <p>
+            Show an image before starting the video. This will help to achieve a more beautiful look.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-preview-image.twig', {
+                highlight: [[7, 28]],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+                    type: 'vimeo',
+                    width: 640,
+                    height: 360,
+                    placeholder: {
+                        xs: {
+                            src: '/assets/images/media/example-images/stock-landscape@xs.webp',
+                            width: 720,
+                            height: 1200
+                        },
+                        md: {
+                            src: '/assets/images/media/example-images/stock-landscape@md.webp',
+                            width: 1080,
+                            height: 675
+                        },
+                        xxl: {
+                            src: '/assets/images/media/example-images/stock-landscape@xxl.webp',
+                            width: 1920,
+                            height: 1200
+                        },
+                        xxxl: {
+                            src: '/assets/images/media/example-images/stock-landscape@xxxl.webp',
+                            width: 2400,
+                            height: 1500
+                        }
+                    },
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="native-controls">
+            Native controls
+        </h2>
+
+        <p>
+            Use <code class="simple">nativeControls</code> property to disable custom controls and use native video or Vimeo controls instead.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-native-controls.twig', {
+                highlight: [7],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+                    type: 'vimeo',
+                    width: 640,
+                    height: 360,
+                    nativeControls: true,
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="breapoints">
+            Breakpoints options
+        </h2>
+
+        <p>
+            The <code class="simple">breakpoints</code> parameter is specified if you need to apply a different set of options for different types of devices. <br><br>
+            In the example, it is specified that <code class="simple">nativeControls</code>, <code class="simple">autoplay</code>, and <code class="simple">muted</code> will be applied on a mobile device, while this will not be the case on a desktop.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-breakpoints.twig', {
+                highlight: [[7, 18]],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+                    type: 'vimeo',
+                    width: 640,
+                    height: 360,
+                    breakpoints: {
+                        xs: {
+                            nativeControls: true,
+                            autoplay: true,
+                            muted: true,
+                        },
+                        md: {
+                            nativeControls: false,
+                            autoplay: false,
+                            muted: false,
+                        }
+                    }
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="fullscreen">
+            Fullscreen video
+        </h2>
+
+        <p>
+            Video fits screen dimensions.
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-video-player/code-fullscreen.twig', {
+            highlight: [7],
+        }) }}
+    </div>
+
+    <div class="ui-dark ui-background">
+        {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+            type: 'vimeo',
+            width: 640,
+            height: 360,
+            fullscreen: true,
+            size: 'cover',
+        }) }}
+    </div>
+
+    <div class="container-h-example pt-example-2 pb-example">
+
+        <h2 class="h2 mt-example-2 mb-example" id="in-carousel">
+            In carousel
+        </h2>
+
+        <p>
+            When switching carousel, video in previous slide stops
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-carousel.twig', {}) }}
+            <div class="example-preview">
+                <div
+                    class="carousel carousel--not-ready"
+                    data-plugin="carousel"
+                    data-carousel-enable-mq="null"
+                    data-carousel-effects="fade"
+                >
+                    <div class="carousel__list">
+                        <ul class="carousel__list__inner js-carousel-list">
+                            {% for i in 0..3 %}
+                                <li class="carousel__list__item js-carousel-item {% if not loop.first %}is-hidden--not-ready{% endif %}">
+                                    {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+                                        type: 'vimeo',
+                                        width: 640,
+                                        height: 360,
+                                        placeholder: {
+                                            xs: {
+                                                src: '/assets/images/media/example-images/stock-landscape@xs.webp',
+                                                width: 720,
+                                                height: 1200
+                                            },
+                                            md: {
+                                                src: '/assets/images/media/example-images/stock-landscape@md.webp',
+                                                width: 1080,
+                                                height: 675
+                                            },
+                                            xxl: {
+                                                src: '/assets/images/media/example-images/stock-landscape@xxl.webp',
+                                                width: 1920,
+                                                height: 1200
+                                            },
+                                            xxxl: {
+                                                src: '/assets/images/media/example-images/stock-landscape@xxxl.webp',
+                                                width: 2400,
+                                                height: 1500
+                                            }
+                                        },
+                                    }) }}
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </div>
+                    <br>
+                    <div class="is-hidden--no-js">
+                        {{ button({
+                            class: 'btn--primary js-carousel-prev',
+                            text: 'Previous video',
+                            element: 'span',
+                            tabindex: false,
+                        }) }}
+                        {{ button({
+                            class: 'btn--primary js-carousel-next',
+                            text: 'Next video',
+                            element: 'span',
+                            tabindex: false,
+                        }) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="h2 mt-example-2 mb-example" id="in-modal">
+            In modal
+        </h2>
+
+        <p>
+            Example of video in a modal window. <code class="simple">fullscreen</code> and <code class="simple">autoplay</code> options are set here.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-modal.twig', {
+                highlight: [[14, 16]],
+            }) }}
+            <div class="example-preview">
+                {{ button({
+                    class: 'btn--primary',
+                    href: '#video-modal',
+                    text: 'Open video',
+                }) }}
+            </div>
+        </div>
+
+        <h2 class="h2 mt-example-2 mb-example" id="theme">
+            Theme
+        </h2>
+
+        <p>
+            If you need to stylize the <code class="simple">videoPlayer</code> by design, you can apply the <code class="simple">theme</code> property. After specifying the <code class="simple">theme</code> parameter for the player, the <code class="simple">.video-player--{theme}</code> class is added and you can write your styles for it. <br>
+            If you do not specify this parameter, the default theme is applied. It is written in a separate style file <code class="simple">/html/src/stylesheets/components/video-player/_default.scss</code>. This is how the <code class="simple">videoPlayer</code> will look if you specify that the default theme is not applied.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-video-player/code-theme.twig', {
+                highlight: [7],
+            }) }}
+            <div class="example-preview">
+                {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+                    type: 'vimeo',
+                    width: 640,
+                    height: 360,
+                    theme: '',
+                }) }}
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{# Modal content inside the modal block #}
+{% block modal %}
+    {{ modal({
+        id: 'video-modal',
+        label: 'videoPlayer in modal',
+        class: 'modal--full ui-dark ui-background',
+    }) }}
+
+        {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+            type: 'vimeo',
+            width: 640,
+            height: 360,
+            fullscreen: true,
+            size: 'cover',
+            autoplay: true,
+        }) }}
+
+    {{ endModal() }}
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-video-player.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-video-player.js") }}"></script>
+{% endblock %}

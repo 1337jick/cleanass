@@ -1,0 +1,211 @@
+.example-code {
+    position: relative;
+    counter-reset: line;
+
+    &__title {
+        display: block;
+        width: fit-content;
+        border-radius: 5px 5px 0 0;
+        border-bottom: 1px solid #333;
+        height: 22px;
+    }
+    &__line {
+        position: relative;
+        display: block;
+        width: calc(100% + #{1em / 12 * 20});
+        margin: 0 #{1em / 12 * -10};
+        padding: 0 #{1em / 12 * 10} 0 #{1em / 12 * 40};
+        border-radius: 0;
+        counter-increment: line;
+
+        &:before {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1em / 12 * 28;
+
+            content: counter(line);
+            color: #666;
+            text-align: right;
+        }
+    }
+    &__line--highlight {
+        background: #333;
+    }
+
+    &__links,
+    &__block {
+        background: #000;
+    }
+    &__link,
+    &__block {
+        padding: #{1em / 12 * 10};
+    }
+    &__block {
+        overflow-x: auto;
+        border-radius: 5px;
+        background: #000;
+        position: relative;
+
+        code {
+            width: 100%;
+        }
+    }
+
+    &__links {
+        position: absolute;
+        z-index: 1;
+        right: 0;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.65);
+        border-radius: 6px;
+    }
+    &__link {
+        display: flex;
+        flex-direction: column; // for leading-trim
+        align-items: center;
+        justify-content: center;
+
+        color: #fff;
+        text-decoration: underline;
+        text-decoration-color: #666;
+        text-underline-offset: 0.33em;
+        @include text--size(code);
+
+        @extend %transition;
+        transition-property: text-decoration-color, opacity;
+
+        .has-hover &:hover,
+        .has-hover &:active,
+        &:active {
+            color: #fff !important;
+            text-decoration-color: #000;
+        }
+        .has-hover &:active,
+        &:active {
+            opacity: 0.75;
+        }
+    }
+    &__link + &__link {
+        margin-left: #{1em / 12 * -10};
+    }
+
+    &__link-title {
+        display: block;
+    }
+
+    &__link--toggle {
+        .example-code__link-title {
+            display: none;
+        }
+        .example-code__link-title + .example-code__link-title {
+            display: block;
+        }
+    }
+
+
+    &__title ~ .example-code__block {
+        border-radius: 0 5px 5px 5px;
+    }
+    &__title ~ .example-code__links {
+        top: 22px;
+    }
+
+    &__tooltip {
+        --padding-x: 0.3em;
+        --padding-y: 0.15em;
+        top: calc(var(--top) - 0.55em - var(--padding-y));
+        left: calc(var(--left) + 3.33333em - var(--padding-x));
+        height: calc(var(--height) + var(--padding-y) * 2);
+        width: calc(var(--width) + var(--padding-x) * 2);
+        background: rgba(#fff, 0.25);
+        border: 1px dashed rgba(#fff, 0.5);
+        border-radius: 3px;
+
+        &,
+        &.example-tooltip {
+            position: absolute;
+        }
+    }
+}
+
+// When outputing multiple codes they should be wrapped into one DIV
+.example-code > .example-code {
+    margin: 0;
+
+    &:not(:first-child) {
+        margin-top: var(--spacing-example-small);
+    }
+    &:not(:last-child) {
+        margin-bottom: var(--spacing-example-small);
+    }
+}
+
+.example-code--collapsed {
+    .example-code__links {
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .example-code__title ~ .example-code__links {
+        height: calc(100% - 22px);
+    }
+
+    .example-code__link--toggle {
+        width: 100%;
+
+        .example-code__link-title {
+            display: block;
+        }
+        .example-code__link-title + .example-code__link-title {
+            display: none;
+        }
+    }
+
+    .example-code__block {
+        height: 40px;
+    }
+
+    // Show copy only when code is expanded
+    .example-code__link--copy {
+        display: none;
+    }
+}
+
+/**
+ * Preview on the left side, code on the right side
+ */
+.example-code-preview {
+    @include media-breakpoint(md-up) {
+        display: flex;
+        align-items: flex-start;
+        margin: var(--spacing-example) 0;
+        gap: var(--grid-gutter);
+
+        .example-preview,
+        .example-code {
+            flex: 0 0 calc(50% - var(--grid-gutter) / 2);
+            margin: 0;
+
+            &:before,
+            &:after {
+                display: none;
+            }
+        }
+        .example-code + .example-preview {
+            margin-top: 0;
+        }
+        .example-code {
+            // After preview on right side
+            order: 1;
+            overflow: hidden;
+        }
+
+        & + & {
+            margin-top: -10px;
+        }
+    }
+}

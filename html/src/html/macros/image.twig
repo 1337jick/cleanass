@@ -1,0 +1,501 @@
+{#
+    Macro for lazy loaded image
+    Lazy loading requires "appear" plugin
+
+    Inserts SVG data uri as 'src' if 'width' and 'height' attributes are provided,
+    this is needed to preserve <image> element aspect ratio before image is loaded
+
+    Additional options which can be passed to HTML_ATTRIBUTES argument:
+        lazy (true | false) - enable lazy loading using 'appear' plugin, default is true
+
+    Usage:
+        {{ lazyImage(IMAGE_SOURCE, HTML_ATTRIBUTES) }}
+
+    Basic:
+        {{ lazyImage('...webp', {
+            'width': 200,
+            'height': 100,
+            'alt': 'Simple image'
+        }) }}
+#}
+
+{% macro lazyImage (src, attrs) %}
+    {%- from 'macros/html-attributes.twig' import htmlAttributes %}
+
+    {# Lazy loading #}
+    {%- set lazy = false %}
+    {%- if attrs.lazy is not defined or attrs.lazy %}
+        {% set lazy = attrs.lazy|default(true) %}
+    {% endif %}
+
+    {# Plugins #}
+    {%- set plugins = 'lazy' %}
+    {%- if attrs['data-plugin']|default('') %}
+        {%- set plugins = plugins ~ ' ' ~ attrs['data-plugin'] %}
+    {%- endif %}
+
+    <img class="{{ attrs.class|default('') }}"
+        {%- if attrs.alt is not defined %} alt=""{% endif %}
+
+        draggable="false"
+        data-plugin="{{ plugins }}"
+        {%- if lazy %} loading="lazy"{% endif %}
+
+        {{ htmlAttributes( attrs|omit(['class', 'lazy', 'data-plugin']) ) }}
+
+
+        {%- if attrs.width|default(false) and attrs.height|default(false) %}
+            style="--aspect-ratio: auto {{ attrs.width }} / {{ attrs.height }}; --ratio: {{ attrs.width / attrs.height }};"
+        {%- endif %}
+
+        {%- if src is iterable %}
+            {%- set srcsetURL = _self.imageURIString(src) %}
+            {%- set srcFallbackURL = _self.imageURIStringFallback(src) %}
+
+            srcset="{{ srcsetURL }}"
+            src="{{ srcFallbackURL }}"
+        {%- else %}
+            {%- set srcsetURL = _self.imageURIString(src) %}
+
+            src="{{ srcsetURL }}"
+        {%- endif %}
+    >
+{% endmacro %}
+
+
+{#
+    Macro for lazy loaded picture element
+    Lazy loading requires "appear" plugin
+
+    Inserts SVG data uri as 'src' if 'width' and 'height' attributes are provided,
+    this is needed to preserve <image> element aspect ratio before image is loaded
+
+    Additional options which can be passed to HTML_ATTRIBUTES argument:
+        lazy (true | false) - enable lazy loading using 'appear' plugin, default is true
+
+    Usage:
+        {{ lazyPicture(IMAGE_DEFINITIONS, HTML_ATTRIBUTES) }}
+
+    Basic example:
+        {{ lazyPicture({
+            'xs': '...webp',
+            'sm': '...webp',
+            'md': '...webp'
+        }) }}
+
+    Example with the same width / height ratio for all images:
+        {{ lazyPicture({
+            'xs': '...webp',
+            'sm': '...webp',
+            'md': '...webp'
+        }, {
+            'width': 400,
+            'height': 300,
+            'alt': 'Image with same w/h ratio for all images'
+        }) }}
+
+    Example with the different width / height ratio for all images:
+        {{ lazyPicture({
+            'xs': {'src': '...webp', 'width': 400, 'height': 300},
+            'sm': {'src': '...webp', 'width': 500, 'height': 300},
+            'md': {'src': '...webp', 'width': 600, 'height': 300}
+        }, {
+            'alt': 'Image with different w/h ratio per image'
+        }) }}
+
+    Retina example:
+        {{ lazyPicture({
+            'xs': '...@2x.webp 2x, ...webp 1x',
+            'fallback': '...webp',
+        }) }}
+#}
+
+
+{% macro lazyPicture (src, attrs) %}
+    {%- from 'macros/html-attributes.twig' import htmlAttributes %}
+    {%- set attrs = attrs|default({}) %}
+
+    {# "src" with src and attributes #}
+    {%- if src.src is defined %}
+        {%- set attrs = attrs|merge(src|omit(['src'])) %}
+        {%- set src = src.src %}
+    {%- endif %}
+
+    {# Lazy loading #}
+    {%- set lazy = false %}
+    {%- if attrs.lazy is not defined or attrs.lazy %}
+        {% set lazy = attrs.lazy|default(true) %}
+    {% endif %}
+
+    {# Plugins #}
+    {%- set plugins = 'lazy' %}
+    {%- if attrs['data-plugin']|default('') %}
+        {%- set plugins = plugins ~ ' ' ~ attrs['data-plugin'] %}
+    {%- endif %}
+
+    {# Width / height #}
+    {%- set width = attrs.width|default(false) %}
+    {%- set height = attrs.height|default(false) %}
+
+    <picture class="{{ attrs.class|default('') }}"
+        {{ htmlAttributes( attrs|omit(['class', 'img', 'alt', 'lazy', 'width', 'height', 'data-plugin']) ) }}
+        data-plugin="{{ plugins }}"
+        draggable="false"
+    >
+
+        {%- set queries = ['xxxxl', 'xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs'] %}
+        {%- set queriesReverse = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'xxxl', 'xxxxl'] %}
+        {%- set types = ['webp', 'avif', 'apng', 'jpg', 'png', 'gif', 'svg'] %}
+
+        {#- Check if src has any queries, if not then wrap it in "xs" #}
+        {%- set withQueries = false %}
+        {%- for query in queries -%}
+            {%- if src[query] is defined and src[query] %}
+                {%- set withQueries = true %}
+            {%- endif %}
+        {%- endfor %}
+
+        {%- if not withQueries %}
+            {%- set src = { xs: src } %}
+        {%- endif %}
+
+        {#- Find <img> tag src #}
+        {%- set baseSrc = src -%}
+        {%- set baseSrcURI = baseSrc %}
+        {%- set aspectRatio = '' %}
+        {%- set ratio = '' %}
+
+        {%- if src.fallback|default(false) or src.xs|default(false) or src.sm|default(false) or src.md|default(false) or src.lg|default(false) or src.xl|default(false) or src.xxl|default(false) or src.xxxl|default(false) or src.xxxxl|default(false) -%}
+            {#- Responsive images #}
+            {%- set baseSrc = src.fallback|default(src.xs|default(src.sm|default(src.md|default(src.lg|default(src.xl|default(src.xxl|default(src.xxxl|default(src.xxxxl|default(false))))))))) -%}
+            {%- set baseSrcURI = baseSrc %}
+
+            {%- for type in types %}
+                {%- if baseSrc[type] is defined and baseSrc[type] %}
+                    {%- set baseSrcURI = baseSrc[type] %}
+                {%- elseif baseSrc.src is defined and baseSrc.src[type] is defined and baseSrc.src[type] %}
+                    {#- twigJS doesn't detect iterable if variable comes from data #}
+                    {%- set baseSrcURI = {
+                        width: baseSrc.width|default(null),
+                        height: baseSrc.height|default(null),
+                        src: baseSrc.src[type]
+                    } %}
+                {%- endif %}
+            {%- endfor %}
+        {%- endif %}
+
+        {%- for query in queriesReverse -%}
+            {#- Find width / height -#}
+            {%- if src[query] is defined and src[query] %}
+                {%- if src[query].width|default(false) and src[query].height|default(false) %}
+                    {%- set width = src[query].width %}
+                    {%- set height = src[query].height %}
+
+                    {# Aspect ratio #}
+                    {%- if aspectRatio %}
+                        {%- set aspectRatio = 'var(--' ~ query ~ ', auto ' ~ width ~ ' / ' ~ height ~ ') var(--n-' ~ query ~ ', ' ~ aspectRatio ~ ')' %}
+                        {%- set ratio = 'var(--' ~ query ~ ', ' ~ (width / height) ~ ') var(--n-' ~ query ~ ', ' ~ ratio ~ ')' %}
+                    {%- else %}
+                        {%- set aspectRatio = 'auto ' ~ width ~ ' / ' ~ height %}
+                        {%- set ratio = width / height %}
+                    {%- endif %}
+                {%- endif %}
+            {%- endif %}
+        {%- endfor %}
+
+        {%- for query in queries -%}
+            {#- Output source -#}
+            {%- if src[query] is defined and src[query] and src[query] != baseSrcURI -%}
+                {%- set withTypes = false %}
+                {%- set withSrcTypeObject = false %}
+
+                {%- for type in types %}
+                    {%- if src[query][type] is defined and src[query][type] %}
+                        {%- set withTypes = true %}
+                    {%- elseif src[query].src is defined and src[query].src[type] is defined and src[query].src[type] %}
+                        {%- set withTypes = true %}
+                        {%- set withSrcTypeObject = true %}
+                    {%- endif %}
+                {%- endfor %}
+
+                {%- if withTypes %}
+                    {%- if withSrcTypeObject %}
+                        {#- src == { xs: { src: { webp: '...', jpg: '...' }, width: ..., height: ... }} #}
+                        {%- for type in types %}
+                            {%- if src[query].src[type] is defined and src[query].src[type] %}
+                                {%- set srcTypeObject = {
+                                    src: src[query].src[type]
+                                } %}
+
+                                {%- set sourceMedia = _self.imagePictureMediaQuery(query) %}
+                                {%- set sourceType = _self.imagePictureType(type) %}
+                                {%- set sourceResult = _self.lazyPictureSource(srcTypeObject, sourceMedia, sourceType) %}
+                                {{ sourceResult }}
+                            {%- endif %}
+                        {%- endfor %}
+                    {%- else %}
+                        {#- src == { xs: { webp: '...', jpg: '...' }} #}
+                        {%- for type in types %}
+                            {%- if src[query][type] is defined and src[query][type] %}
+                                {%- set sourceMedia = _self.imagePictureMediaQuery(query) %}
+                                {%- set sourceType = _self.imagePictureType(type) %}
+                                {%- set sourceResult = _self.lazyPictureSource(src[query][type], sourceMedia, sourceType) %}
+                                {{ sourceResult }}
+                            {%- endif %}
+                        {%- endfor %}
+                    {%- endif %}
+                {%- else %}
+                    {%- set sourceMedia = _self.imagePictureMediaQuery(query) %}
+                    {%- set sourceResult = _self.lazyPictureSource(src[query], sourceMedia, null) %}
+                    {{ sourceResult }}
+                {%- endif %}
+            {%- endif %}
+        {%- endfor %}
+
+        <img
+            draggable="false"
+            {%- if lazy %} loading="lazy" {% endif %}
+
+            {%- set imgAttrs = attrs.img|default(false) %}
+            {%- set srcAttr = _self.imageSrcSrcsetAttr(baseSrcURI) %}
+
+            {%- if imgAttrs and imgAttrs.sizes is defined and imgAttrs.sizes %}
+                {%- set srcAttr = 'srcset' %}
+            {%- endif %}
+
+            {%- if srcAttr == 'srcset' %}
+                {#- Fallback "src" attribute for HTML validation #}
+                {%- set srcFallbackURL = _self.imageURIStringFallback(baseSrcURI) %}
+                {%- set srcsetUrl = _self.imageURIString(baseSrcURI, true) %}
+
+                src="{{ srcFallbackURL }}"
+                srcset="{{ srcsetUrl }}"
+            {%- else %}
+                {%- set srcsetUrl = _self.imageURIString(baseSrcURI) %}
+
+                src="{{ srcsetUrl }}"
+            {%- endif %}
+
+            {%- if not attrs.img|default(false) or not attrs.img.alt|default(false) %}
+                {%- if attrs.alt|default(false) %}
+                    alt="{{ attrs.alt|escape('html_attr') }}"
+                {%- else %}
+                    alt=""
+                {%- endif %}
+            {% endif %}
+
+            {%- if aspectRatio %}
+                style="--aspect-ratio: {{ aspectRatio }}; --ratio: {{ ratio }};"
+            {%- elseif attrs.width|default(false) and attrs.height|default(false) %}
+                style="--aspect-ratio: auto {{ attrs.width }} / {{ attrs.height }}; --ratio: {{ attrs.width / attrs.height }};"
+            {%- endif %}
+
+            {%- if imgAttrs %}
+                {{ htmlAttributes(imgAttrs) }}
+            {%- endif %}
+        >
+    </picture>
+{% endmacro %}
+
+
+{#
+    Macro for image element
+#}
+{% macro image(src, attrs) %}
+    {%- set attrs = {}|merge(attrs|default({}))|merge({
+        'lazy': false
+    }) %}
+
+    {{- _self.lazyImage(src, attrs) -}}
+{% endmacro %}
+
+
+{#
+    Macro for picture element
+#}
+{% macro picture(src, attrs) %}
+    {%- set attrs = {}|merge(attrs|default({}))|merge({
+        'lazy': false
+    }) %}
+
+    {{- _self.lazyPicture(src, attrs) -}}
+{% endmacro %}
+
+
+{#
+    Output image media query
+#}
+{% macro imagePictureMediaQuery (query) %}
+    {# Keep this file in sync with html/src/stylesheets/mixins/helpers/_media.scss and html/src/stylesheets/settings/_breakpoints.scss #}
+    {%- set breakpointXxxxl =       '2400px' %}
+    {%- set breakpointXxxl =        '1920px' %}
+    {%- set breakpointXxl =         '1440px' %}
+    {%- set breakpointXl =          '1200px' %}
+    {%- set breakpointLg =          '980px' %}
+    {%- set breakpointMd =          '668px' %}
+    {%- set breakpointSm =          '568px' %}
+
+    {%- set breakpointMdMinHeight = '416px' %}
+    {%- set breakpointXlMinHeight = '500px' %}
+    {%- set breakpointXXlMinHeight = '700px' %}
+
+    {%- set breakpointLandscape =   'min-aspect-ratio: 13 / 9' %}
+    {%- set breakpointPortrait =    'max-aspect-ratio: 13 / 9' %}
+
+    {%- if query == 'xxxxl' -%}
+        (min-width: {{ breakpointXxxxl }}) and (min-height: {{ breakpointXXlMinHeight }})
+    {%- elseif query == 'xxxl' -%}
+        (min-width: {{ breakpointXxxl }}) and (min-height: {{ breakpointXXlMinHeight }})
+    {%- elseif query == 'xxl' -%}
+        (min-width: {{ breakpointXxl }}) and (min-height: {{ breakpointXXlMinHeight }})
+    {%- elseif query == 'xl' -%}
+        (min-width: {{ breakpointXl }}) and (min-height: {{ breakpointXlMinHeight }})
+    {%- elseif query == 'lg' -%}
+        (min-width: {{ breakpointLg }})
+    {%- elseif query == 'md' -%}
+        (min-width: {{ breakpointSm }}) and ({{ breakpointPortrait }}), (min-width: {{ breakpointMd }}) and (min-height: {{ breakpointMdMinHeight }}), (min-width: {{ breakpointLg }})
+    {%- elseif query == 'sm' -%}
+        (min-width: {{ breakpointSm }}), ({{ breakpointLandscape }})
+    {%- endif %}
+{% endmacro %}
+
+
+{#
+    Output image source
+#}
+{% macro lazyPictureSource (source, media, type) -%}
+    <source
+        srcset="{{ _self.imageURIString(source) }}"
+        {%- if media|trim %} media="{{ media|trim }}"{% endif -%}
+        {%- if type %} type="{{ type }}"{% endif -%}
+    >
+{%- endmacro %}
+
+
+{#
+    Output type
+#}
+{% macro imagePictureType (type) %}
+    {%- if type == 'jpg' -%}
+        image/jpeg
+    {%- elseif type == 'svg' -%}
+        image/svg+xml
+    {%- else -%}
+        image/{{ type }}
+    {%- endif -%}
+{% endmacro %}
+
+
+{#
+    Output image url
+#}
+{% macro imageURIString (source, forSrcset) -%}
+    {#- '...url...' #}
+    {%- set src = source -%}
+
+    {#- {'src': '...url...', 'width': ..., 'height': ...} #}
+    {%- if src.src is defined and src.src %}
+        {%- set src = src.src %}
+    {%- endif -%}
+
+    {%- if src is iterable %}
+        {%- set multiResolutionSrc = '' %}
+        {%- for srcResolution, srcUrl in src %}
+            {%- set srcUrlAsset = srcUrl %}
+
+            {%- if '?v=' not in srcUrlAsset %}
+                {%- set srcUrlAsset = asset(srcUrlAsset) %}
+            {%- endif %}
+
+            {%- if src|length == 1 %}
+                {#- Single image, don't add resolution #}
+                {%- set multiResolutionSrc = srcUrlAsset %}
+
+                {%- if forSrcset|default(false) %}
+                    {%- set multiResolutionSrc = multiResolutionSrc ~ ' 1w' %}
+                {%- endif %}
+            {%- else %}
+                {%- if loop.first %}
+                    {%- set multiResolutionSrc = srcUrlAsset ~ ' ' ~ srcResolution %}
+                {%- else %}
+                    {%- set multiResolutionSrc = multiResolutionSrc ~ ', ' ~ srcUrlAsset ~ ' ' ~ srcResolution %}
+                {%- endif %}
+            {%- endif %}
+        {%- endfor %}
+
+        {%- set src = multiResolutionSrc %}
+    {%- else %}
+        {%- if '?v=' not in src %}
+            {%- set src = asset(src) %}
+        {%- endif %}
+
+        {%- if forSrcset|default(false) %}
+            {%- set src = src ~ ' 1w' %}
+        {%- endif %}
+    {%- endif %}
+
+    {{- src -}}
+{%- endmacro %}
+
+{#
+    Output image url for fallback "src", ignore multi resolution src
+#}
+{% macro imageURIStringFallback (source) -%}
+    {#- '...url...' #}
+    {%- set src = source -%}
+
+    {#- {'src': '...url...', 'width': ..., 'height': ...} #}
+    {%- if src.src is defined and src.src %}
+        {%- set src = src.src %}
+    {%- endif -%}
+
+    {%- if src is iterable %}
+        {%- set multiResolutionSrc = '' %}
+        {%- for srcResolution, srcUrl in src %}
+            {%- if srcResolution == '1x' or multiResolutionSrc is empty %}
+                {%- set multiResolutionSrc = srcUrl %}
+
+                {%- if '?v=' not in multiResolutionSrc %}
+                    {%- set multiResolutionSrc = asset(multiResolutionSrc) %}
+                {%- endif %}
+            {%- endif %}
+        {%- endfor %}
+
+        {%- set src = multiResolutionSrc -%}
+    {%- else %}
+        {%- if '?v=' not in src %}
+            {%- set src = asset(src) %}
+        {%- endif %}
+    {%- endif -%}
+
+    {{ src }}
+{%- endmacro %}
+
+{#
+    Outputs "src" for single source image and srcset for multisource image
+#}
+{% macro imageSrcSrcsetAttr (source) -%}
+    {#- '...url...' -#}
+    {%- set src = source -%}
+
+    {#- {'src': '...url...', 'width': ..., 'height': ...} -#}
+    {%- if src.src is defined and src.src %}
+        {%- set src = src.src %}
+    {%- endif -%}
+
+    {#- {'src': {'2x': '...url...', '1x': '...url...'} -#}
+    {%- set isMultiAttr = false %}
+
+    {%- if src is iterable %}
+        {%- set multiResolutionSrc = '' %}
+        {%- if src|length > 1 %}
+            {%- set isMultiAttr = true %}
+        {%- endif %}
+    {%- endif -%}
+
+    {%- if isMultiAttr -%}
+        srcset
+    {%- else -%}
+        src
+    {%- endif -%}
+{%- endmacro %}

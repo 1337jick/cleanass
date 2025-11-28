@@ -1,0 +1,16 @@
+{% raw %}
+<div
+    class="carousel carousel--md-up carousel--not-ready"
+    data-plugin="carousel"
+    data-carousel-enable-mq="md-up"
+    data-carousel-slides-per-view="1"
+>
+    ...
+
+    {# If there is no JS, then counter is useless #}
+    <div class="is-hidden--no-js">
+        {# To counter text element add "js-carousel-counter" #}
+        <span class="js-carousel-counter">1</span> / 4
+    </div>
+</div>
+{% endraw %}

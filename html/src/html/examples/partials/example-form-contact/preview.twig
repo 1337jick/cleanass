@@ -1,0 +1,96 @@
+<form
+    {# @TODO Change to POST once backend is implemented #}
+    method="GET"
+    action="/assets/json/form-success.json"
+    data-plugin="ajaxForm {% if recaptcha_source %}recaptcha{% endif %}"
+
+    {# Captcha type and keys are defined in env.local #}
+    data-recaptcha-type="{{ recaptcha_source }}"
+    {% if recaptcha_source == 'google' %}
+        data-recaptcha2-key="{{ google_captcha2_site_key }}"
+        data-recaptcha3-key="{{ google_captcha3_site_key }}"
+    {% elseif recaptcha_source == 'yandex' %}
+        data-recaptcha-yandex-key="{{ yandex_smart_captcha_client_key }}"
+    {% elseif recaptcha_source == 'cloudflare' or recaptcha_source == 'turnstile' %}
+        data-recaptcha-cloudflare-key="{{ turnstile_site_key }}"
+    {% endif %}
+>
+
+    {# Placeholder for generic error message, eg. connection issues #}
+    <div class="error-message js-form-error-message is-hidden" role="alert" aria-live="assertive"></div>
+
+    {# Form controls #}
+    <div class="js-form-content">
+        {# Field for sending UTM tags #}
+        {% include 'partials/form/utm.twig' with {} only %}
+
+        {# Field for sending address from where the form was sent #}
+        {% include 'partials/form/pathname.twig' with {} only %}
+
+        {# Honeypot control #}
+        {% include 'partials/form/honeypot.twig' with {} only %}
+
+        {# Name input #}
+        <div class="form-group">
+            {% include 'partials/form/text.twig' with {
+                input: {
+                    name: 'name',
+                    label: 'Name',
+                    required: true,
+                    maxlength: 50,
+                }
+            } only %}
+        </div>
+
+        {# Email input #}
+        <div class="form-group">
+            {% include 'partials/form/text.twig' with {
+                input: {
+                    name: 'email',
+                    label: 'E-mail',
+                    required: true,
+                    type: 'email',
+                    maxlength: 50,
+                }
+            } only %}
+        </div>
+
+        {# Phone number input #}
+        <div class="form-group">
+            {% include 'partials/form/text.twig' with {
+                input: {
+                    name: 'phone',
+                    label: 'Phone',
+                    required: true,
+                    type: 'tel',
+                    maxlength: 20,
+                }
+            } only %}
+        </div>
+
+        {# Terms and conditions input #}
+        <div class="form-group-large">
+            {% include 'partials/form/checkbox.twig' with {
+                input: {
+                    name: 'agreement',
+                    required: true,
+                    label: 'I agree <a href="#" target="_blank">to terms and conditions</a>',
+                }
+            } %}
+        </div>
+
+        <div class="form-footer">
+            {{ button({
+                element: 'button',
+                type: 'submit',
+                class: 'btn--primary',
+                text: 'Submit',
+            }) }}
+        </div>
+    </div>
+
+    <div class="is-hidden js-form-success">
+        <h2 class="leading-trim">Success message title</h2>
+        <p class="leading-trim">Sucess message text</p>
+    </div>
+</form>

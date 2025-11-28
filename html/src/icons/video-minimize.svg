@@ -1,0 +1,15 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g display="var(--is-visible--md-up)">
+        <path d="M12.5 2V7.5H18" stroke="currentColor" stroke-width="1"/>
+        <path d="M7.5 2V7.5H2" stroke="currentColor" stroke-width="1"/>
+        <path d="M18 12.5H12.5V18" stroke="currentColor" stroke-width="1"/>
+        <path d="M7.5 18V12.5H2" stroke="currentColor" stroke-width="1"/>
+    </g>
+
+    <g display="var(--is-visible--sm-down)">
+        <path d="M11.875 4V8.125H16" stroke="currentColor" stroke-width="1"/>
+        <path d="M8.125 4V8.125H4" stroke="currentColor" stroke-width="1"/>
+        <path d="M16 11.875H11.875V16" stroke="currentColor" stroke-width="1"/>
+        <path d="M8.125 16V11.875H4" stroke="currentColor" stroke-width="1"/>
+    </g>
+</svg>

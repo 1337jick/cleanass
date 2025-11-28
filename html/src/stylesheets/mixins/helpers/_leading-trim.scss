@@ -1,0 +1,221 @@
+// CSS variable names
+$leading-trim-font-offset-start-name: '--fos' !default;
+$leading-trim-font-offset-end-name: '--foe' !default;
+
+/*
+ * Calculate start offset
+ */
+@function leading-trim-font-offset-start($fontMetrics) {
+    $unitsPerEm: map-get($fontMetrics, unitsPerEm);
+    $ascent: map-get($fontMetrics, ascent);
+    $descent: map-get($fontMetrics, descent) * -1;
+    $capHeight: map-get($fontMetrics, capHeight);
+    $diff: ($ascent - $descent - $unitsPerEm) / 2;
+
+    @return ($ascent - $capHeight - $diff) / -$unitsPerEm * 1em;
+}
+
+/*
+ * Calculate end offset
+ */
+@function leading-trim-font-offset-end($fontMetrics) {
+    $unitsPerEm: map-get($fontMetrics, unitsPerEm);
+    $ascent: map-get($fontMetrics, ascent);
+    $descent: map-get($fontMetrics, descent) * -1;
+    $diff: ($ascent - $descent - $unitsPerEm) / 2;
+
+    @return ($diff + $descent) / $unitsPerEm * 1em;
+}
+
+/**
+ * Leading trim
+ *
+ * Crop top and bottom of the text so that letters are aligned with container element
+ * boundaries
+ *
+ * Font metrics depend on the font, tool to calculate font metrics: https://seek-oss.github.io/capsize/
+ * Source: https://github.com/MathGeniusJodie/tailwindcss-leading-trim
+ *
+ * @code
+ *     .my-heading {
+ *         @include leading-trim-base();
+ *         @include leading-trim($text-heading-font-metrics);
+ *     }
+ *     .my-text {
+ *         @include leading-trim-base();
+ *         @include leading-trim($text-default-font-metrics);
+ *     }
+ *
+ * @code
+ *     <h1 class="leading-trim"></h1>
+ */
+
+@mixin leading-trim($fontMetrics) {
+    @if $fontMetrics {
+        @if map-has-key($fontMetrics, xs) {
+            // Object with "xs", "md", etc.
+            $propMap: ();
+            $propMapWin: ();
+            $textBoxEdge: ();
+            $baselineSize: ();
+
+            @each $breakpoint, $metrics in $fontMetrics {
+                @if map-has-key($metrics, win) {
+                    $other: map-get($metrics, other);
+                    $win: map-get($metrics, win);
+
+                    $propMap: map-set-deep($propMap, $leading-trim-font-offset-start-name $breakpoint, leading-trim-font-offset-start($other));
+                    $propMap: map-set-deep($propMap, $leading-trim-font-offset-end-name $breakpoint, leading-trim-font-offset-end($other));
+
+                    $propMapWin: map-set-deep($propMapWin, $leading-trim-font-offset-start-name $breakpoint, leading-trim-font-offset-start($win));
+                    $propMapWin: map-set-deep($propMapWin, $leading-trim-font-offset-end-name $breakpoint, leading-trim-font-offset-end($win));
+                } @else {
+                    $propMap: map-set-deep($propMap, $leading-trim-font-offset-start-name $breakpoint, leading-trim-font-offset-start($metrics));
+                    $propMap: map-set-deep($propMap, $leading-trim-font-offset-end-name $breakpoint, leading-trim-font-offset-end($metrics));
+                }
+
+                @if map-has-key($metrics, text-box-edge) {
+                    $edge: map-get($metrics, text-box-edge);
+                    $textBoxEdge: map-set-deep($textBoxEdge, $breakpoint, $edge);
+                    $baselineSize: map-set-deep($baselineSize, $breakpoint, unquote('1#{$edge}'));
+                } @else {
+                    // Default to 'cap' (capital letters)
+                    $edge: cap;
+                    $textBoxEdge: map-set-deep($textBoxEdge, $breakpoint, $edge);
+                    $baselineSize: map-set-deep($baselineSize, $breakpoint, unquote('1#{$edge}'));
+                }
+            }
+
+            // Text box edge for native implementation
+            #{ --text-box-edge }: adaptive-value($textBoxEdge);
+            #{ --baseline-size }: adaptive-value($baselineSize);
+
+            // For custom implementation
+            @each $propName, $propValue in $propMap {
+                #{ $propName }: adaptive-value($propValue);
+            }
+
+            .is-win & {
+                @each $propName, $propValue in $propMapWin {
+                    #{ $propName }: adaptive-value($propValue);
+                }
+            }
+        } @else {
+            // Text box edge for native implementation, default to 'cap' (capital letters)
+            @if map-has-key($fontMetrics, text-box-edge) {
+                $edge: map-get($fontMetrics, text-box-edge);
+                #{ --text-box-edge }: $edge;
+                #{ --baseline-size }: unquote('1#{$edge}');
+            } @else {
+                #{ --text-box-edge }: cap;
+                #{ --baseline-size }: 1cap;
+            }
+
+            // For custom implementation
+            @if map-has-key($fontMetrics, win) {
+                $other: map-get($fontMetrics, other);
+                $win: map-get($fontMetrics, win);
+
+                #{ $leading-trim-font-offset-start-name }: #{leading-trim-font-offset-start($other)};
+                #{ $leading-trim-font-offset-end-name }: #{leading-trim-font-offset-end($other)};
+
+                .is-win & {
+                    #{ $leading-trim-font-offset-start-name }: #{leading-trim-font-offset-start($win)};
+                    #{ $leading-trim-font-offset-end-name }: #{leading-trim-font-offset-end($win)};
+                }
+            } @else {
+                #{ $leading-trim-font-offset-start-name }: #{leading-trim-font-offset-start($fontMetrics)};
+                #{ $leading-trim-font-offset-end-name }: #{leading-trim-font-offset-end($fontMetrics)};
+            }
+        }
+    }
+}
+
+/**
+ * Apply base leading-trim styles
+ */
+
+@mixin leading-trim-base-fallback($top: true, $bottom: true) {
+    &:before,
+    &:after {
+        content: '';
+        display: block;
+        height: 0;
+        overflow: hidden;
+        position: relative;
+    }
+    @if $top {
+        &:before {
+            margin-bottom: calc((var(--lh) - 1em) / -2 + var(#{$leading-trim-font-offset-start-name}, 0em));
+        }
+    }
+    @if $bottom {
+        &:after {
+            margin-top: calc((var(--lh) - 1em) / -2 + var(#{$leading-trim-font-offset-end-name}, 0em));
+        }
+    }
+}
+
+@mixin leading-trim-base() {
+    @if not $custom-leading-trim-test and not $browser-message-test {
+        @supports (not (text-box: trim-both cap alphabetic)) {
+            // Custom implementation
+            @include leading-trim-base-fallback(true, true);
+        }
+
+        // Native support
+        @supports (text-box: trim-both cap alphabetic) {
+            text-box: trim-both var(--text-box-edge) alphabetic;
+        }
+    } @else {
+        // Custom implementation
+        @include leading-trim-base-fallback(true, true);
+    }
+}
+@mixin leading-trim-base-top() {
+    @if not $custom-leading-trim-test and not $browser-message-test {
+        @supports (not (text-box: trim-start cap alphabetic)) {
+            // Custom implementation
+            @include leading-trim-base-fallback(true, false);
+        }
+
+        // Native support
+        @supports (text-box: trim-start cap alphabetic) {
+            text-box: trim-start var(--text-box-edge) alphabetic;
+        }
+    } @else {
+        // Custom implementation
+        @include leading-trim-base-fallback(true, false);
+    }
+}
+
+
+/**
+ * Unset leading trim
+ */
+
+@mixin leading-trim-unset-fallback() {
+    &:before,
+    &:after {
+        display: none;
+    }
+    &:before {
+        margin-top: 0;
+    }
+    &:after {
+        margin-bottom: 0;
+    }
+}
+
+@mixin leading-trim-unset() {
+    @if not $custom-leading-trim-test and not $browser-message-test {
+        @supports (not (text-box: trim-both cap alphabetic)) {
+            @include leading-trim-unset-fallback();
+        }
+        @supports (text-box: trim-both cap alphabetic) {
+            text-box: unset;
+        }
+    } @else {
+        @include leading-trim-unset-fallback();
+    }
+}

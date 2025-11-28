@@ -1,0 +1,31 @@
+{% raw %}
+<section
+    class="section ui-background"
+    data-scroll-section
+>
+    <div class="sticky sticky--full-height">
+        <div
+            class="sticky__layer sticky__layer--sticky"
+            data-scroll
+            data-scroll-sticky
+        >
+            <div
+                data-plugin="parallax"
+                data-parallax-clamp="true"
+                data-parallax-measure-selector=".sticky"
+
+                data-parallax-20-0='{"transform": "translateY(-10svh)", "easing": "easeSectionInverse"}'
+                data-parallax-0-0='{"transform": "translateY(0svh)"}'
+
+                data-parallax-100-100='{"transform": "translateY(0svh)", "easing": "easeSection"}'
+                data-parallax-80-100='{"transform": "translateY(10svh)"}'
+            >
+                ... image ...
+            </div>
+        </div>
+        <div class="sticky__layer">
+            ... content ...
+        </div>
+    </div>
+</section>
+{% endraw %}

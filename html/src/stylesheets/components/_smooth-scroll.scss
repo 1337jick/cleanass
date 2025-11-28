@@ -1,0 +1,129 @@
+@import 'locomotive-scroll/src/locomotive-scroll';
+
+.has-scroll-smooth {
+    // Disable native smooth scrolling
+    scroll-behavior: initial;
+}
+
+.c-scrollbar {
+    z-index: $z-index-modal;
+}
+
+// Hide scrollbar when it's disabled
+.c-scrollbar--disabled {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+/**
+ * Move out of viewport to prevent IntersectionObserver from detecting section
+ * as inview because section has translateY reset to 0 and it could be in viewport
+ *
+ * data-scroll-section-id and data-scroll-section-inview attributes are added when smooth scroll has initialized
+ *
+ * Previously we were using 3d transform to prevent layers from being added / removed from the main document which
+ * causes bugs in Chrome, because smooth scroll uses translate3d, but that caused "Slow rect" layer in some cases which
+ * degraded scroll performance significantly
+ */
+
+.has-scroll-smooth [data-scroll-section][data-scroll-section-id]:not([data-scroll-section-inview]) {
+    transform: translate(-200vw, 0) !important;
+}
+
+/**
+ * Chrome disapearing content fix
+ * There's a commit in locomotive-scroll, but it's not merged yet https://github.com/locomotivemtl/locomotive-scroll/pull/366
+ * https://github.com/locomotivemtl/locomotive-scroll/issues/353
+ *
+ * @TODO Check if it's merged and update dependency + remove this if it is
+ */
+
+html.has-scroll-smooth {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    // Prevent excessive memory usage by limiting element height to viewport.
+    // In "Layers" tab in Chrome DevTools we can see that new layer was created for the element,
+    // which was taking whole page height, which was causing excessive memory usage (most like only GPU memory).
+    contain: strict;
+}
+
+/**
+ * Hide scrollbars until we know they are needed or not
+ */
+
+html.js.has-hover:not(.no-scroll-smooth),
+html.js.has-hover:not(.no-scroll-smooth) body {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/**
+ * Hide custom scrollbar when opening modal, page smooth scroll is disabled
+ * when modal is open
+ */
+
+.with-modal .c-scrollbar {
+    opacity: 0;
+}
+
+/**
+ * Reset smooth scroll, make it look like it's disabled
+ */
+
+@include media-breakpoint(print) {
+    html.has-scroll-smooth {
+        // Revert: Chrome disapearing content fix
+        position: static;
+    }
+
+    html.js.has-hover:not(.no-scroll-smooth),
+    html.js.has-hover:not(.no-scroll-smooth) body {
+        overflow: visible;
+        contain: unset;
+    }
+
+    .has-scroll-smooth .page-content-wrapper,
+    .has-scroll-smooth [data-scroll-section],
+    .has-scroll-smooth [data-scroll-section][data-scroll-section-id]:not([data-scroll-section-inview]) {
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: all !important;
+    }
+
+    [data-scroll-container] {
+        .has-scroll-smooth & {
+            min-height: 0;
+        }
+    }
+
+    /**
+     * Hide custom scrollbar
+     */
+    .c-scrollbar {
+        display: none !important;
+    }
+}
+
+/**
+ * Page overlay
+ * Used how hash links to cover the viewport so that there are
+ * no large movement of content
+ */
+
+.page-overlay {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: $z-index-ajax-loader;
+    background: color-use(black);
+}

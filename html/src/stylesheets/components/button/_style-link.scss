@@ -1,0 +1,79 @@
+/**
+ * Button style, which makes it look like a regular link
+ *
+ * @example
+ *     <a class="btn btn--link"><span class="btn__content">Normal state</span></a>
+ *     <a class="btn btn--link is-active"><span class="btn__content">Active state</span></a>
+ *     <a class="btn btn--link is-disabled"><span class="btn__content">Disabled state</span></a>
+ */
+
+.btn--link {
+    // Reset button styles
+    padding-left: 0;
+    padding-right: 0;
+    height: auto;
+    border-radius: 0;
+
+    // Change to auto width if link shouldn't take full width anyway
+    &:where(:not(.btn--full)) {
+        width: auto;
+    }
+
+    // Comment out if needed
+    overflow: visible;
+
+    // Hide background / hover overlay
+    &:before {
+        display: none;
+    }
+
+    // Adjust text to left side
+    > .btn__content {
+        justify-content: flex-start;
+        text-align: left;
+        height: auto;
+
+        // Fix Safari text alignment
+        padding: 0;
+        margin: 0;
+    }
+
+    // Focused state
+    @include link-focus-visible() {
+        box-shadow: none;
+
+        &:not(.btn-container) {
+            // Initial browser styles
+            outline-width: 1px;
+            outline-style: auto;
+            outline-color: currentColor;
+            outline-offset: 1px;
+        }
+    }
+
+    // By default button looks like a link, that's why isn't anything style related
+    // here at the moment
+}
+
+/*
+ * Extended hover area
+ */
+
+.btn--link {
+    &:after {
+        display: block;
+        transition: none;
+        pointer-events: inherit;
+        left: scaled(-15px);
+        top: scaled(-15px);
+        right: scaled(-15px);
+        bottom: scaled(-15px);
+    }
+
+    // Disabled state
+    @include button-disabled() {
+        &:after {
+            display: none;
+        }
+    }
+}

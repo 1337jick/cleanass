@@ -1,0 +1,46 @@
+{% from 'macros/button.twig' import button %}
+{% from 'macros/modal.twig' import modal, endModal %}
+
+{% set id = id|default('') %}
+{% set navigation = navigation|default([]) %}
+
+
+{{ modal({
+    id: 'example-menu',
+    label: 'Example menu',
+    class: 'modal--full ui-light',
+}) }}
+
+    <ul class="container-h-example py-example example-nav-list">
+        {% for group in examplePageList %}
+            <li class="mb-example">
+                <p class="h3 leading-trim" aria-level="2">{{ group.title }}</p>
+
+                <div class="text mt-example">
+                    <ol>
+                        {% for link in group.links %}
+                            <li>
+                                {% if link.title|default(false) %}
+                                    <a href="{{ link.href }}" {% if link['data-ajax-page-ignore'] %}data-ajax-page-ignore{% endif %}>
+                                        {{ link.title }}
+                                    </a>
+                                {% endif %}
+
+                                {% if link.links|default(false) %}
+                                    {% for sublink in link.links %}
+                                        {% if sublink.title|default(false) %}
+                                            <a href="{{ sublink.href }}" {% if sublink['data-ajax-page-ignore'] %}data-ajax-page-ignore{% endif %}>
+                                                {{ sublink.title }}
+                                            </a>{% if not loop.last%},{% endif %}
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+
+{{ endModal() }}

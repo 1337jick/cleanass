@@ -1,0 +1,33 @@
+/**
+ * Preview highlighting
+ */
+
+.example-preview-highlight {
+    position: relative;
+
+    &:before {
+        content: '';
+        position: absolute;
+        left: -10px;
+        top: -10px;
+        right: -10px;
+        bottom: -10px;
+        border: 2px dashed color-use(primary);
+        border-radius: 4px;
+        pointer-events: none;
+    }
+
+    &__title {
+        color: color-use(primary);
+    }
+}
+
+.example-preview-highlight--additional {
+    &:before {
+        border-color: color-use(secondary);
+    }
+
+    .example-preview-highlight__title {
+        color: color-use(secondary);
+    }
+}

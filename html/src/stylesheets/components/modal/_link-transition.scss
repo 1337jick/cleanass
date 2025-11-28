@@ -1,0 +1,20 @@
+/**
+ * When user clicks on hash link background becomes non-transparent / opaque
+ * before scroll animation happens instantly.
+ */
+
+.animation--modal-link-transition-in,
+.animation--modal-link-transition-out {
+    &,
+    .modal__background {
+        @extend %transition;
+        transition-property: opacity;
+    }
+
+    transition-property: border-color;
+}
+
+.animation--modal-link-transition-in--active .modal__background,
+.animation--modal-link-transition-out--inactive .modal__background {
+    opacity: 1;
+}

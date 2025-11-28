@@ -1,0 +1,274 @@
+@import 'mixins/helpers/browsers';
+
+/**
+ * Sticky
+ */
+.sticky {
+    // We use grid so that sticky and regular are on top of each
+    // other, this is needed to implement sticky and regular content
+    // on the screen while one becomes sticky and another
+    // movese when content is scrolled
+    display: grid;
+    grid-auto-rows: 1fr;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: 'sticky_content';
+
+    // CSS variables for how much sitcky will go under previous / next elements
+    // These can be used in custom classnames to adjust distance
+    --sticky-under-previous-distance: 100svh;
+    --sticky-under-next-distance: 100svh;
+
+    // CSS variable to control minimal size of the sticky element
+    // Can be used to increase scroll-through area from 100svh to something more
+    --sticky-min-height: 100svh;
+
+    &__layer {
+        grid-area: sticky_content;
+        align-self: start;
+        position: relative;
+
+        // Prevent grow
+        min-width: 0;
+
+        // If sticky layer has only 1 child, then to prevent in other layers not being clickable
+        // we change pointer-events
+        &:has(> .row:only-child) {
+            pointer-events: none;
+
+            > .row > .col {
+                pointer-events: all;
+            }
+        }
+    }
+
+    // Layer which is on top of other layers
+    &__layer--top {
+        position: relative;
+        z-index: 1;
+    }
+
+    // Element which becomes sticky
+    &__layer--sticky {
+        top: 0;
+        position: sticky;
+
+        // Performance optimization
+        contain: content;
+
+        .has-scroll-smooth & {
+            // When there is smooth scroll 'sticky' behaviour is controlled by JS
+            // and we reset position to prevent double movement in Safari
+            position: relative;
+
+            // Reset
+            contain: unset;
+        }
+    }
+
+    // Empty space with size of the viewport
+    &__spacer {
+        height: 100svh;
+    }
+}
+
+/**
+ * Sticky which is under previous section and is sticky until
+ * it's fully visible
+ */
+
+.sticky--under-previous {
+    position: relative;
+    margin-top: calc(var(--sticky-under-previous-distance) * -1); // -100svh
+
+    // Move non-sticky layer down so that it's not under previous section
+    // Because we are increasing height we need to offset that with negative margin
+    .sticky__layer:where(:not(.sticky__layer--sticky)) {
+        padding-top: var(--sticky-under-previous-distance);
+        margin-bottom: calc(var(--sticky-under-previous-distance) * -1);
+    }
+
+    // Empty space with size of the viewport
+    &:after {
+        content: '';
+        display: block;
+        height: calc(var(--sticky-min-height) - 100svh + var(--sticky-under-previous-distance)); // 100svh
+    }
+}
+
+/**
+ * Sticky which is under next section and becomes sticky
+ * when going under next section
+ */
+
+.sticky--under-next {
+    position: relative;
+    margin-bottom: calc(var(--sticky-under-next-distance) * -1); // -100svh
+
+    // Remove extra space at the bottom
+    .sticky__layer:where(:not(.sticky__layer--sticky)) {
+        margin-bottom: calc(var(--sticky-under-next-distance) * -1);
+    }
+
+    // Empty space with size of the viewport
+    &:after {
+        content: '';
+        display: block;
+        height: calc(var(--sticky-min-height) - 100svh + var(--sticky-under-next-distance)); // 100svh
+    }
+}
+
+.sticky--under-previous.sticky--under-next {
+    // Content can't be larger than viewport, otherwise weird effects will happen
+    .sticky__layer--sticky {
+        max-height: 200svh;
+    }
+
+    // Empty space with size of the 2x viewports
+    &:after {
+        height: calc(var(--sticky-min-height) - 100svh + var(--sticky-under-previous-distance) + var(--sticky-under-next-distance)); // 200svh
+    }
+}
+
+.sticky--under-next + .sticky--under-previous {
+    margin-top: calc(var(--sticky-under-previous-distance) * -1 + var(--sticky-under-next-distance) * -1); // -200svh
+
+    // Clip so that it doesn't cover previous section
+    clip-path: inset(100svh 0px 0px);
+
+    @include browser-safari() {
+        // If user comes from another page and scrolls fast, then in
+        // Safari clip-path is cached and is wrong, this is a workaround
+        transform: translateZ(1px);
+    }
+}
+
+/**
+ * Full viewport height sticky
+ */
+
+.sticky--full-height {
+    &,
+    .sticky__layer {
+        min-height: 100svh;
+    }
+
+    .sticky__layer--sticky {
+        height: 100svh;
+    }
+}
+
+/**
+ * Full viewport height sticky with extra scroll-through area
+ */
+
+.sticky--full-height--scroll-through {
+    --sticky-min-height: 140svh; // +40svh for scroll-through area
+}
+
+/**
+ * Disable sticky for mobile
+ */
+
+@mixin disableSticky() {
+    display: block;
+
+    .sticky__layer--sticky {
+        position: relative;
+    }
+
+    &:where(.sticky--full-height),
+    &:where(.sticky--full-height) .sticky__layer {
+        min-height: 0;
+    }
+    &:where(.sticky--full-height) .sticky__layer--sticky {
+        height: auto;
+    }
+
+    :where(.sticky--under-next) + &.sticky--under-previous {
+        margin-top: 0;
+        clip-path: none;
+        transform: none;
+    }
+
+    &:where(.sticky--under-previous) {
+        margin-top: 0;
+
+        .sticky__layer:where(:not(.sticky__layer--sticky)) {
+            padding-top: 0;
+            margin-bottom: 0;
+        }
+        &:after {
+            display: none;
+        }
+    }
+    &:where(.sticky--under-next) {
+        margin-bottom: 0;
+
+        .sticky__layer:where(:not(.sticky__layer--sticky)) {
+            margin-bottom: 0;
+        }
+
+        &:after {
+            display: none;
+        }
+    }
+    &:where(.sticky--under-previous.sticky--under-next) {
+        .sticky__layer--sticky {
+            max-height: none;
+        }
+    }
+}
+
+.sticky\:md-up {
+    @include media-breakpoint(sm-down) {
+        @include disableSticky();
+    }
+}
+
+/**
+ * Disable sticky going under next section on mobile.
+ * Uncomment if needed.
+ */
+
+@mixin disableStickyUnderNext() {
+    --sticky-under-next-distance: 0px;
+}
+
+// .sticky--under-next\:md-up {
+//     @include media-breakpoint(sm-down) {
+//         @include disableStickyUnderNext();
+//     }
+// }
+
+/**
+ * Disable sticky going under previous section on mobile.
+ * Uncomment if needed.
+ */
+
+@mixin disableStickyUnderPrevious() {
+    --sticky-under-previous-distance: 0px;
+}
+
+// .sticky--under-previous\:md {
+//     @include media-breakpoint(sm-down) {
+//         @include disableStickyUnderPrevious();
+//     }
+// }
+
+/**
+ * Disable sticky layer on mobile.
+ * Uncomment if needed.
+ */
+
+@mixin disableStickyLayer() {
+    top: 0;
+    position: relative;
+    contain: unset;
+}
+
+// .sticky__layer--sticky\:md-up {
+//     @include media-breakpoint(sm-down) {
+//         @include disableStickyLayer();
+//     }
+// }

@@ -1,0 +1,111 @@
+{% set input = input|default({}) %} {# Attributes added to the input #}
+
+{% set inputAttrs = {
+    'min': 0,
+    'max': 100,
+    'step': 5,
+    'name': '',
+    'value': null,
+    'label': '',
+    'labelFrom': '',
+    'labelTo': '',
+    'from': 0,
+    'to': 100,
+    'formatter': 'number',
+    'single': false,
+}|merge(input) %}
+
+{# Value comes from 'value' and as a fallback allow also { input: { value: '...' } } #}
+{% set value = value|default('') %}
+{% set value = value is empty ? inputAttrs.value : value %}
+
+{# Label #}
+{% set label = inputAttrs.label %}
+{% set labelFrom = inputAttrs.labelFrom %}
+{% set labelTo = inputAttrs.labelTo %}
+
+{% if inputAttrs.single %}
+    {% if not labelFrom %}
+        {% set labelFrom = label %}
+        {% set label = '' %}
+    {% endif %}
+{% else %}
+    {# For multi-range set from/to labels #}
+    {% set labelFrom = labelFrom|default('From') %}
+    {% set labelTo = labelTo|default('To') %}
+{% endif %}
+
+{# Value #}
+{% set valueFrom = inputAttrs.min %}
+{% set valueTo = inputAttrs.max %}
+
+{% if value is iterable %}
+    {% if value.from is defined %}
+        {% set valueFrom = value.from %}
+    {% endif %}
+    {% if value.to is defined %}
+        {% set valueTo = value.to %}
+    {% endif %}
+{% elseif value is not null %}
+    {% set valueFrom = value %}
+    {% set valueTo = value %}
+{% endif %}
+
+<div>
+    {% if label %}
+        <label class="form-label form-control-range-label">
+            <span class="leading-trim">{{ '<sup>' in label ? label|raw : label }}</span>
+        </label>
+    {% endif %}
+    <div class="group">
+
+        {% include 'partials/form/text.twig' with {
+            input: {
+                label: labelFrom,
+                class: 'form-control--min',
+                type: 'text',
+                inputmode: 'numeric',
+                'data-input-type': 'number',
+                'data-plugin': 'inputMask',
+                'data-maska': '9 99#',
+                'data-maska-tokens': '9:[0-9]:repeated',
+                'data-maska-reversed': true,
+                statusIndicator: false
+            },
+            value: valueFrom|number_format(0, ',', ' '),
+        } only %}
+
+        {% if not inputAttrs.single %}
+            {% include 'partials/form/text.twig' with {
+                input: {
+                    label: labelTo,
+                    class: 'form-control--max',
+                    type: 'text',
+                    inputmode: 'numeric',
+                    'data-input-type': 'number',
+                    'data-plugin': 'inputMask',
+                    'data-maska': '9 99#',
+                    'data-maska-tokens': '9:[0-9]:repeated',
+                    'data-maska-reversed': true,
+                    statusIndicator: false
+                },
+                value: valueTo|number_format(0, ',', ' '),
+            } only %}
+        {% endif %}
+
+    </div>
+
+    <div class="form-control-range"
+        data-plugin="range"
+        data-range-step="{{ inputAttrs.step }}"
+        data-range-formatter="{{ inputAttrs.formatter }}"
+    >
+        {% if inputAttrs.single %}
+            <input aria-label="{{ label }} {{ labelFrom }}" name="{{ inputAttrs.name }}" type="range" min="{{ inputAttrs.min }}" max="{{ inputAttrs.max }}" data-reset-value="{{ valueFrom }}" value="{{ valueFrom }}" step="{{ inputAttrs.step >= 1 ? 1 : inputAttrs.step }}" class="sr-only" />
+        {% else %}
+            <input aria-label="{{ label }} {{ labelFrom }}" name="{{ inputAttrs.name }}[from]" type="range" min="{{ inputAttrs.min }}" max="{{ inputAttrs.max }}" data-reset-value="{{ valueFrom }}" value="{{ valueFrom }}" step="{{ inputAttrs.step >= 1 ? 1 : inputAttrs.step }}" class="sr-only" />
+            <input aria-label="{{ label }} {{ labelTo }}" name="{{ inputAttrs.name }}[to]" type="range" min="{{ inputAttrs.min }}" max="{{ inputAttrs.max }}" data-reset-value="{{ valueTo }}" value="{{ valueTo }}" step="{{ inputAttrs.step >= 1 ? 1 : inputAttrs.step }}" class="sr-only" />
+        {% endif %}
+    </div>
+
+</div>

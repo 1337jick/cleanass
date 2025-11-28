@@ -1,0 +1,16 @@
+.cursor--arrow {
+    #{ --cursor-size }: auto;
+    #{ --cursor-background }: none;
+
+    .cursor__button {
+        display: none;
+    }
+
+    &.cursor--left .cursor__button--left {
+        display: inline-flex;
+    }
+
+    &.cursor--right .cursor__button--right {
+        display: inline-flex;
+    }
+}

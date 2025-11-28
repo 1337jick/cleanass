@@ -1,0 +1,15 @@
+/**
+ * Animation where hover background slides in from bottom
+ */
+
+@mixin buttonAnimationSlideFromBottom() {
+    &:before {
+        transform: translateY(101%);
+    }
+
+    @include button-state('hover down') {
+        &:before {
+            transform: translateY(0%);
+        }
+    }
+}

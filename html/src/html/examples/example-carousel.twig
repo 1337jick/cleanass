@@ -1,0 +1,207 @@
+{% from 'macros/image.twig' import lazyPicture %}
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Carousel example',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/_carousel.scss',
+        'javascripts/components/carousel.js',
+    ],
+    links: [
+        { href: '#items-per-view', title: 'Items per view' },
+        { href: '#looped', title: 'Looped' },
+        { href: '#options', title: 'Options' },
+        { href: '#fade-left', title: 'fadeLeft' },
+        { href: '#fade', title: 'fade' },
+        { href: '#thumbnails', title: 'Thumbnails' },
+        { href: '#synced', title: 'Synced' },
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <p class="leading-trim my-example-2">
+            Carousel is using <a href="https://keen-slider.io/" target="_blank" rel="noopener noreferrer">https://keen-slider.io/</a> library.
+        </p>
+
+        <h2 class="my-example leading-trim" id="items-per-view">
+            Example carousel with 1 item per view
+        </h2>
+
+        <p class="leading-trim">
+            This carousel is enabled for <code>md-up</code> breakpoint. There is no styling or functionality
+            on mobile.
+        </p>
+
+        {# Code preview #}
+        {{ includeCodeFile('examples/partials/example-carousel/code-main.twig') }}
+
+        <p class="leading-trim">
+            <b>Next / previous navigation</b>
+        </p>
+
+        {# Next / previous #}
+        {{ includeCodeFile('examples/partials/example-carousel/code-next-prev.twig', {
+            highlight: [[9, 24]],
+        }) }}
+
+        <p class="leading-trim">
+            <b>Counter</b>
+        </p>
+
+        {# Counter #}
+        {{ includeCodeFile('examples/partials/example-carousel/code-counter.twig', {
+            highlight: [[9, 13]],
+        }) }}
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-carousel/preview.twig' %}
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="looped">
+            Looped carousel
+        </h2>
+
+        <p>
+            This carousel is enabled for <code>md-up</code> breakpoint. On mobile using <code>mobile-scrollable</code> to scroll items, see <a href="/examples/example-mobile-scrollable">/examples/example-mobile-scrollable</a>.<br >
+            Carousel uses <code>loop</code> effect to make sure items on the left / right side which are outside the carousel container are visible.
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-carousel/code-loop.twig', {
+            highlight: [[5, 7]],
+        }) }}
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-carousel/preview-loop.twig' %}
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="keydown">
+            Looped carousel with Keydown control
+        </h2>
+
+        <p>
+            This carousel is enabled for <code>md-up</code> breakpoint. On mobile using <code>mobile-scrollable</code> to scroll items, see <a href="/examples/example-mobile-scrollable">/examples/example-mobile-scrollable</a>.<br >
+            Carousel uses <code>change-on-key</code> property to control next/prev slide via arrow-right and arrow-left key.
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-carousel/code-key.twig', {
+            highlight: [[8]],
+        }) }}
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-carousel/preview-key.twig' %}
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="options">
+            Example carousel with different options for different resolutions
+        </h2>
+
+        {{ includeCodeFile('examples/partials/example-carousel/code-breakpoint-options.twig', {
+            highlight: [[5, 9]],
+        }) }}
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-carousel/preview-breakpoint-options.twig' %}
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="fade-left">
+            Example carousel which takes part of the screen + <code>fadeLeft</code> effect
+        </h2>
+
+        <p>
+            Carousel is 6 columns wide on md-up (column has border in this example).<br >
+            To carousel is added <code>fadeLeft</code> effect to hide items on the left side of active item.
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-carousel/code-fade-left.twig', {
+            highlight: [[1, 2], [8, 9]],
+        }) }}
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-carousel/preview-fade-left.twig' %}
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="fade">
+            Example carousel which takes part of the screen + <code>fade</code> effect
+        </h2>
+
+        <p>
+            Carousel is 6 columns wide on md-up (column has border in this example).<br >
+            To carousel is added <code>fade</code> effect to hide items on both sides of active item.
+        </p>
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-carousel/preview-fade.twig' %}
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="thumbnails">
+            Example carousels with thumbnails
+        </h2>
+
+        <p>
+            Carousel thumbnails are links with any content
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-carousel/code-thumbnails.twig', {
+            highlight: [[9, 17]],
+        }) }}
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-carousel/preview-thumbnails.twig' %}
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="synced">
+            Example carousels which are synced + loop
+        </h2>
+
+        {{ dependencies([
+            'javascripts/components/carousel-sync.js',
+        ], getSourcePath()) }}
+
+        <p class="leading-trim my-example">
+            When one carousel changes another one is updated.<br />
+        </p>
+
+        <p class="example-warn leading-trim my-example-small">
+            IMPORTANT: syncing while dragging only works for carousels which have effects which actually moves slides! For example <code>loop</code>
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-carousel/code-sync.twig', {
+            highlight: [[1, 1], [4, 4], [14, 14]],
+        }) }}
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-carousel/preview-sync.twig' %}
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-carousel.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-carousel.js") }}"></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% from 'macros/button.twig' import button %}
+
+<div class="group">
+    {% include 'examples/partials/example-favourites/buttons-list.twig' %}
+</div>
+
+<form
+    {# @TODO Change to POST once backend is implemented #}
+    method="GET"
+    action="/assets/json/form-success.json"
+    data-plugin="ajaxForm favouriteForm {% if recaptcha_source %}recaptcha{% endif %}"
+
+    {# Captcha type and keys are defined in env.local #}
+    data-recaptcha-type="{{ recaptcha_source }}"
+    {% if recaptcha_source == 'google' %}
+        data-recaptcha2-key="{{ google_captcha2_site_key }}"
+        data-recaptcha3-key="{{ google_captcha3_site_key }}"
+    {% elseif recaptcha_source == 'yandex' %}
+        data-recaptcha-yandex-key="{{ yandex_smart_captcha_client_key }}"
+    {% elseif recaptcha_source == 'cloudflare' or recaptcha_source == 'turnstile' %}
+        data-recaptcha-cloudflare-key="{{ turnstile_site_key }}"
+    {% endif %}
+>
+    {# Placeholder for generic error message, eg. connection issues #}
+    <div class="error-message js-form-error-message is-hidden" role="alert" aria-live="assertive"></div>
+
+    <div class="js-form-content">
+        {# Email input #}
+        <div class="form-group">
+            {% include 'partials/form/text.twig' with {
+                input: {
+                    id: 'example-form-email-' ~ loop.index,
+                    name: 'email',
+                    label: 'E-mail',
+                    required: true,
+                    type: 'email',
+                    maxlength: 50,
+                }
+            } only %}
+        </div>
+
+        {# Footer #}
+        {{ button({
+            element: 'button',
+            type: 'submit',
+            class: 'btn--primary',
+            text: 'Submit',
+        }) }}
+    </div>
+
+    <div class="is-hidden js-form-success">
+        <h2 class="leading-trim">Success message title</h2>
+        <p class="leading-trim">Sucess message text</p>
+    </div>
+</form>

@@ -1,0 +1,192 @@
+/**
+ * Group of items with spacing between them
+ *
+ * @example
+ *   <div class="group">
+ *     <span>Text</span>
+ *     <a class="btn">Button</a>
+ *     <a class="btn">Button</a>
+ *   </div>
+ */
+
+.group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    // Default group gap
+    gap: adaptive-value(
+        (
+            xs: 10px 30px,
+        )
+    );
+}
+
+/**
+ * Group without spacing between items
+ *
+ * @example
+ *   <div class="group group--none">
+ *     <a class="btn">Button</a>
+ *     <a class="btn">Button</a>
+ *   </div>
+ */
+
+// .group--none {
+//     gap: 0;
+// }
+
+/**
+ * Group with small spacing between items
+ *
+ * @example
+ *   <div class="group group--small">
+ *     <a class="btn">Button</a>
+ *     <a class="btn">Button</a>
+ *   </div>
+ */
+
+.group--small {
+    gap: adaptive-value(
+        (
+            xs: 5px,
+        )
+    );
+}
+
+/**
+ * Group item alignment
+ *
+ * @example
+ *   <div class="group group--middle">
+ *     <a class="btn">Button</a>
+ *     <a class="btn">Button</a>
+ *   </div>
+ *   <div class="group group--center">
+ *     <a class="btn">Button</a>
+ *     <a class="btn">Button</a>
+ *   </div>
+ *   <div class="group group--right">
+ *     <a class="btn">Button</a>
+ *     <a class="btn">Button</a>
+ *   </div>
+ */
+
+// vertically in the middle
+.group--middle {
+    align-items: center;
+}
+.group--bottom {
+    align-items: flex-end;
+}
+
+// horizontally in the center
+.group--center {
+    justify-content: center;
+}
+
+// horizontally on the right side
+.group--right {
+    justify-content: flex-end;
+}
+
+// space between items
+.group--between {
+    justify-content: space-between;
+}
+
+/**
+ * Group item stretching
+ *
+ * @example
+ *   <div class="group">
+ *     <a class="btn group__fill">Left aligned button</a>
+ *     <a class="btn">Right aligned button</a>
+ *   </div>
+ */
+
+// Prevent button from shinking
+.group > .btn {
+    flex-shrink: 0;
+}
+
+.group__fill {
+    flex-grow: 1;
+}
+
+.group__shrink,
+.group > .btn.group__shrink {
+    flex-shrink: 1;
+    min-width: 0px;
+}
+
+/**
+ * Group item sizing
+ * Makes all items with this classname the same size
+ *
+ * @example
+ *   <div class="group">
+ *     <a class="btn group__equal">Left aligned button</a>
+ *     <a class="btn group__equal">Right aligned button</a>
+ *   </div>
+ */
+
+.group__equal {
+    flex: 1;
+}
+
+/**
+ * Single right aligned item
+ *
+ * @example
+ *   <div class="group">
+ *     <a class="btn">Left aligned button</a>
+ *     <a class="btn group__right">Right aligned button</a>
+ *   </div>
+ */
+
+.group > .group__right {
+    margin-left: auto;
+}
+
+/**
+ * Prevent group from wrapping
+ *
+ * @example
+ *   <div class="group group--nowrap">
+ *     <a class="btn">Button</a>
+ *     <a class="btn">Button</a>
+ *   </div>
+ */
+
+.group--nowrap {
+    flex-wrap: nowrap;
+
+    > * {
+        max-width: none;
+    }
+}
+
+/**
+ * Prevent group from wrapping on mobile only
+ *
+ * @example
+ *   <div class="group group--nowrap-mobile">
+ *     <a class="btn">Button</a>
+ *     <a class="btn">Button</a>
+ *   </div>
+ */
+.group--nowrap-mobile {
+    flex-wrap: adaptive-value(
+        (
+            xs: nowrap,
+            md: wrap,
+        )
+    );
+
+    > * {
+        max-width: none;
+    }
+}

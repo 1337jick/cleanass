@@ -1,0 +1,29 @@
+{% set apartment_schema = {
+    "@context": "https://schema.org",
+    "@type": "Apartment",
+    "name": name,
+    "description": description,
+    "url": url,
+
+    "accommodationCategory": "COMS",
+    "floorLevel": apartment.floor,
+    "floorSize": {
+        "@type": "QuantitativeValue",
+        "value": apartment.area,
+        "unitCode": "M2"
+    },
+}
+    |merge(organization.address|default(null) ? {
+        "address": {
+            "@context": "https://schema.org",
+            "@type": "PostalAddress",
+            "streetAddress": organization.address.street,
+            "addressLocality": organization.address.city,
+            "postalCode": organization.address.postalCode,
+            "addressCountry": organization.address.country,
+        },
+    } : {}) %}
+
+<script type="application/ld+json">
+    {{ apartment_schema|json_encode|raw }}
+</script>

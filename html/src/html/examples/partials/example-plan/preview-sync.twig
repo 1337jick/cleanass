@@ -1,0 +1,97 @@
+{% set plans = [
+    {
+        svg: '/assets/images/media/example-images/example-plan-small.svg',
+
+        config: {
+            markers: {
+                class: 'plan-marker--apartment',
+            },
+            popovers: {
+                template: 'apartment-popover',
+            },
+        },
+
+        items: [
+            {
+                data: {
+                    ref: '1',
+                    title: '101',
+                    href: '#link-to-page-101',
+                    area: 96.5,
+                    price: 250000,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '2',
+                    title: '102',
+                    href: '#link-to-page-102',
+                    area: 70,
+                    price: 212000,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+        ],
+    }
+] %}
+
+{% set plansNav = [
+    {
+        svg: '/assets/images/media/example-images/example-plan-nav.svg',
+
+        items: [
+            {
+                data: {
+                    ref: '1',
+                },
+            },
+            {
+                data: {
+                    ref: '2',
+                },
+            },
+        ],
+    }
+] %}
+
+<div
+    class="plan js-plan-sync-target"
+    data-plugin="plan"
+    data-plan-plans="{{ plans|json_encode|escape('html_attr') }}"
+    style="--plan-ratio: 260/218; width: 300px;"
+>
+    {# Popover #}
+    <script type="text/template" data-template-name="apartment-popover" data-template-variable="item">
+        <div class="tooltip tooltip--popover <%- item.class %> <%- item.stateClass %>" role="tooltip">
+            <div class="tooltip__animation">
+                <span class="tooltip__triangle"></span>
+                <div class="tooltip__content">
+                    <h2 class="leading-trim">№ <%- item.title %></h2>
+                    <p class="leading-trim">Area: <%- numberFormat(item.area, 1) %> m<sup>2</sup></p>
+                    <p class="leading-trim">Price: <%- numberFormat(item.price, 0) %> $</p>
+                </div>
+            </div>
+        </div>
+    </script>
+</div>
+
+<div
+    class="plan"
+    data-plugin="plan planSync"
+    data-plan-plans="{{ plansNav|json_encode|escape('html_attr') }}"
+    data-plan-sync-selector=".js-plan-sync-target"
+    style="--plan-ratio: 260/218; width: 200px;"
+>
+</div>
+

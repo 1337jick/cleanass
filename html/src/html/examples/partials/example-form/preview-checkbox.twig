@@ -1,0 +1,10 @@
+<div class="form-group-large">
+    {% include 'partials/form/checkbox.twig' with {
+        input: {
+            name: 'agreement',
+            required: true,
+            label: 'I agree <a href="#" target="_blank">to terms and conditions</a>',
+        },
+        checked: false,
+    } %}
+</div>

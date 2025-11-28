@@ -1,0 +1,38 @@
+{% raw %}
+<div
+    data-plugin="contentAnimation mobileScrollable"
+    data-content-animation-enable-mq="md-up"
+    data-content-animation-animations='{
+        "changeShow": {"name": "imageClipIn"}
+    }'
+    data-content-animation-plugins="controller events counter height"
+>
+    <div class="content-animation content-animation--no-overflow mobile-scrollable">
+        {% for item in items %}
+            <div
+                class="{{ loop.first ? '' : 'is-hidden' }} mobile-scrollable__item"
+                ...
+            >
+            ...
+            </div>
+        {% endfor %}
+    </div>
+
+    {{ button({
+        class: 'btn--primary js-content-animation-prev js-mobile-scrollable-prev',
+        text: 'Previous item',
+    }) }}
+
+    ...
+
+    <span class="js-content-animation-counter js-mobile-scrollable-counter">1</span>
+    <span>/ {{ items|length }}</span>
+
+    ...
+
+    {{ button({
+        class: 'btn--primary js-content-animation-next js-mobile-scrollable-next',
+        text: 'Next item',
+    }) }}
+</div>
+{% endraw %}

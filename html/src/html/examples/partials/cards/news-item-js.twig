@@ -1,0 +1,22 @@
+<script type="text/template" data-template-variable="item">
+    <li>
+        <a href="<%- item.url %>" class="example-news-item">
+            <% if (item.image) { %>
+                <figure class="example-news-item__image col--md-6">
+                    <%= picture(item.image, {alt: item.title}) %>
+                </figure>
+            <% } %>
+
+            <h2 class="leading-trim">
+                <%- item.title %>
+            </h2>
+            <p class="leading-trim">
+                <%- item.description %>
+            </p>
+
+            <time datetime="<%- item.date %>" class="leading-trim">
+                <%- item.dateDate %>, <%- item.dateYear %>
+            </time>
+        </a>
+    </li>
+</script>

@@ -1,0 +1,192 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Sticky layer example',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/_sticky.scss',
+        'javascripts/components/sticky.js',
+    ],
+    config: [
+        'javascripts/components/parallax-patterns/example.js',
+        'stylesheets/examples/example-sticky.scss',
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        {# Warning that example can be seen only on tablet and desktop #}
+        <p class="my-example is-hidden--md-up example-error leading-trim">
+            Example can be seen only on tablet and desktop<br >
+            On mobile sticky works, but parallax is disabled.
+        </p>
+
+        <p class="leading-trim">
+            Layers <code class="simple">sticky__layer</code> are layered on top of each other, whole <code class="simple">class="sticky"</code> element will be same height as largest layer height.<br>
+            Layers with <code class="simple">sticky__layer--sticky</code> are sticky.
+        </p>
+
+        {# Code preview #}
+        {{ includeCodeFile('examples/partials/example-sticky-layers/code-main.twig', {
+            tooltips: [
+                { line: [3, 3], char: [12, 18], text: 'Sticky container' },
+                { line: [3, 3], char: [20, 39], text: 'Make element at least 100svh' },
+                { line: [7, 7], char: [16, 29], text: 'Layer' },
+                { line: [7, 7], char: [31, 52], text: 'Sticky<br>height: 100svh because of sticky--full-height' },
+                { line: [7, 7], char: [54, 72], text: 'Above other layers' },
+                { line: [15, 15], char: [16, 29], text: 'Layer' },
+                { line: [15, 15], char: [31, 52], text: 'Sticky<br>height: 100svh because of sticky--full-height' },
+                { line: [23, 23], char: [16, 29], text: 'Layer<br>min-height: 100svh because of sticky--full-height' },
+            ]
+        }) }}
+    </div>
+
+    <div class="sticky sticky--full-height" id="example-sticky">
+        <div
+            class="sticky__layer sticky__layer--sticky sticky__layer--top ui-dark ui-background"
+            data-scroll
+            data-scroll-sticky
+            data-scroll-target="#example-sticky"
+
+            data-plugin="parallax"
+            data-parallax-pattern="stickyLayerClip"
+            data-parallax-enable-mq="null"
+        >
+            {# Title #}
+            <div class="example-sticky-layer-title">
+                <div
+                    data-plugin="parallax"
+                    data-parallax-pattern="stickyLayerTitleMove"
+                >
+                    <h2 class="leading-trim" style="font-size: 6vw;">
+                        Title in dark sticky layer
+                    </h2>
+                </div>
+            </div>
+
+            {# Image decorative element #}
+            <div class="example-sticky-layer-center">
+                <div class="container-h">
+                    <div class="row row--pad">
+                        <div class="col col--xs-3 col--md-4 offset--md-4">
+
+                            {# Box with clip parallax #}
+                            <div
+                                class="example-sticky-box"
+                                data-plugin="parallax"
+                                data-parallax-pattern="stickyLayerBoxClip"
+                            >
+                                <p class="leading-trim px-example py-example text-color-heading">
+                                    This is a box in dark sticky layer
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div
+            class="sticky__layer sticky__layer--sticky ui-light ui-background"
+            data-scroll
+            data-scroll-sticky
+            data-scroll-target="#example-sticky"
+        >
+            <div class="example-sticky-layer-title">
+                <div
+                    data-plugin="parallax"
+                    data-parallax-pattern="stickyLayerTitleMove"
+                >
+                    <h2 class="leading-trim" style="font-size: 6vw;">
+                        Title in light sticky layer
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="sticky__layer">
+
+            <p class="leading-trim example-sticky-preview-regular">
+                This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer.
+                This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer.
+                This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer.
+                This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer. This is regular layer.
+            </p>
+
+            <div class="container-h" style="padding-top: 200svh;">
+                <div class="row row--pad">
+                    <div class="col col--xs-3 col--md-4">
+                        <div class="example-sticky-box">
+                            <p class="leading-trim px-example py-example text-color-heading">
+                                This is a box in regular layer
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col col--xs-3 col--md-8"></div>
+
+                    <div class="col col--xs-3 col--md-4 offset--md-8 mt-example-2">
+                        <div class="example-sticky-box">
+                            <p class="leading-trim px-example py-example text-color-heading">
+                                This is a box in regular layer
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <br><br><br><br><br><br><br><br><br><br><br><br>
+            <br><br><br><br><br><br><br><br><br><br><br><br>
+            <br><br><br><br><br><br><br><br><br><br><br><br>
+            <br><br><br><br><br><br><br><br><br><br><br><br>
+            <br><br><br><br><br><br><br><br><br><br><br><br>
+            <br><br><br><br><br><br><br><br><br><br><br><br>
+        </div>
+
+        {# This is layer with explanation text #}
+        <div
+            class="sticky__layer sticky__layer--sticky sticky__layer--top"
+            data-scroll
+            data-scroll-sticky
+            data-scroll-target="#example-sticky"
+        >
+            <div class="container-h-example container-v-example">
+                {{ button({
+                    class: 'btn--primary js-layer-highlight mb-example-2',
+                    text: 'Toggle layer opacity',
+                    'data-plugin': 'toggleLayerHighlight',
+                }) }}
+
+                <p class="leading-trim text-color-small text-small">
+                    There are 3 layers:<br>
+                    &nbsp; &nbsp; - dark sticky layer with box and title:<br>
+                    &nbsp; &nbsp; &nbsp; &nbsp; - box is animated with parallax using clip-path <code class="simple">stickyLayerBoxClip</code><br>
+                    &nbsp; &nbsp; &nbsp; &nbsp; - title is animated with parallax using transform <code class="simple">stickyLayerTitleMove</code><br>
+                    &nbsp; &nbsp; &nbsp; &nbsp; - layer is animated with parallax using clip-path <code class="simple">stickyLayerClip</code><br>
+                    &nbsp; &nbsp; - light sticky layer with title<br>
+                    &nbsp; &nbsp; &nbsp; &nbsp; - title is animated with parallax using transform <code class="simple">stickyLayerTitleMove</code><br>
+                    &nbsp; &nbsp; - regular layer which is not sticky with boxes
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-sticky.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-sticky.js") }}"></script>
+    <script>
+        $.fn.toggleLayerHighlight = function () {
+            $(this).on('click returnkey', () => {
+                $('#example-sticky').toggleClass('example-sticky-preview');
+            })
+        };
+    </script>
+{% endblock %}

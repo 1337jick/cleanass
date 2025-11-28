@@ -1,0 +1,25 @@
+{% raw %}
+{# 1. Add classnames and plugin #}
+{# If carousel is only for desktop, then add "carousel--md-up" + "data-carousel-enable-mq="md-up"" #}
+<div
+    class="carousel carousel--md-up carousel--not-ready"
+    data-plugin="carousel"
+    data-carousel-enable-mq="md-up"
+    data-carousel-slides-per-view="1"
+>
+    {# 2. Outer element for the list #}
+    <div class="carousel__list">
+
+        {# 3. Inner element for the list #}
+        <ul class="carousel__list__inner js-carousel-list">
+
+            {# 4. For each item add "carousel__list__item js-carousel-item" classname #}
+            {# 5. For items which are not visible to the user on page load add "is-hidden--not-ready" #}
+            <li class="carousel__list__item js-carousel-item {% if not loop.first %}is-hidden--not-ready{% endif %}">
+                ...
+            </li>
+
+        </ul>
+    </div>
+</div>
+{% endraw %}

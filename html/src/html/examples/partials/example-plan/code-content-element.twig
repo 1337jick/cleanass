@@ -1,0 +1,20 @@
+{% raw %}
+<div
+    data-plugin="plan"
+    data-plan-plans="{{ plans|json_encode|escape('html_attr') }}"
+>
+    <div class="plan js-plan-content">
+        ...
+    </div>
+
+    {# Popover #}
+    <script type="text/template" data-template-name="apartment-popover" data-template-variable="item">
+        ...
+    </script>
+
+    {# Street marker #}
+    <script type="text/template" data-template-name="street-marker" data-template-variable="item">
+        ...
+    </script>
+</div>
+{% endraw %}

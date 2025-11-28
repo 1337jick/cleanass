@@ -1,0 +1,12 @@
+{% set website_schema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": host ~ "/#website",
+    "name": name,
+    "url": host,
+    "inLanguage": app.request.locale
+} %}
+
+<script type="application/ld+json">
+    {{ website_schema|json_encode|raw }}
+</script>

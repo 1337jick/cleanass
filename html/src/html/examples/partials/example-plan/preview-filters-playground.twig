@@ -1,0 +1,171 @@
+{% set playgroundItems = [
+    {
+        area: 97,
+        price: 250000,
+        sold: false,
+        type: 'apartment',
+        color: ['red'],
+        features: ['feature-value-a', 'feature-value-b'],
+    },
+    {
+        area: 80,
+        price: 120000,
+        sold: false,
+        type: 'penthouse',
+        color: ['red'],
+        features: ['feature-value-a'],
+    },
+    {
+        area: 70,
+        sold: false,
+        type: 'penthouse',
+        color: ['blue'],
+        features: ['feature-value-a'],
+    },
+    {
+        sold: true,
+        type: 'apartment',
+        color: ['blue'],
+        features: ['feature-value-b'],
+    },
+    {
+        sold: true,
+        type: 'apartment',
+        color: ['red', 'blue'],
+        features: [],
+    },
+    {
+        sold: true,
+        type: 'apartment',
+        color: ['red', 'blue'],
+        features: [],
+    },
+    {
+        sold: true,
+        type: 'apartment',
+        color: [],
+        features: [],
+    },
+    {
+        sold: true,
+        type: 'apartment',
+        features: [],
+    },
+    {
+    },
+] %}
+
+<h3 class="mt-example mb-example leading-trim">
+    Filter playground
+</h3>
+
+<p class="leading-trim mb-example-2">
+    Change filter values to see which items match and which items don't match and why.
+</p>
+
+<div
+    class="row row--pad"
+    data-plugin="examplePlanFiltersPlayground"
+    data-example-plan-filters-playground-items="{{ playgroundItems|json_encode|escape('html_attr') }}"
+>
+    <div class="col col--xs-6 col--md-4 col--xxl-3">
+        {# Price range #}
+        <div class="my-example">
+            <div class="group">
+                {% include 'partials/form/text.twig' with {
+                    input: {
+                        label: 'price[from]',
+                        name: 'price[from]',
+                        type: 'number',
+                        min: 120000,
+                        max: 250000,
+                    },
+                    value: 120000,
+                } only %}
+                {% include 'partials/form/text.twig' with {
+                    input: {
+                        label: 'price[to]',
+                        name: 'price[to]',
+                        type: 'number',
+                        min: 120000,
+                        max: 250000,
+                    },
+                    value: 250000,
+                } only %}
+            </div>
+        </div>
+
+        {# Type dropdown #}
+        <div class="my-example">
+            {% include 'partials/form/select.twig' with {
+                input: {
+                    label: 'type',
+                    name: 'type',
+                    options: [
+                        { id: '', title: 'Any' },
+                        { id: 'apartment', title: 'Apartment' },
+                        { id: 'penthouse', title: 'Penthouse' },
+                    ],
+                }
+            } only %}
+        </div>
+
+        {# Color dropdown #}
+        <div class="my-example">
+            {% include 'partials/form/select.twig' with {
+                input: {
+                    label: 'color',
+                    name: 'color',
+                    options: [
+                        { id: '', title: 'Any' },
+                        { id: 'red', title: 'Red' },
+                        { id: 'blue', title: 'Blue' },
+                    ],
+                }
+            } only %}
+        </div>
+
+        {# Sold checkbox #}
+        <div class="my-example">
+            <p class="my-example-small leading-trim text-small">
+                sold
+            </p>
+            {% include 'partials/form/checkbox.twig' with {
+                input: {
+                    label: 'false',
+                    name: 'sold',
+                    value: 'false',
+                },
+            } only %}
+        </div>
+
+        {# Features checkboxes #}
+        <div class="my-example">
+            <p class="my-example-small leading-trim text-small">
+                features[]
+            </p>
+            <div class="group">
+                {% include 'partials/form/checkbox.twig' with {
+                    input: {
+                        label: 'feature-value-a',
+                        name: 'features[]',
+                        value: 'feature-value-a',
+                    },
+                } only %}
+                {% include 'partials/form/checkbox.twig' with {
+                    input: {
+                        label: 'feature-value-b',
+                        name: 'features[]',
+                        value: 'feature-value-b',
+                    },
+                } only %}
+            </div>
+        </div>
+    </div>
+    <div class="col col--xs-6 col--md-4 col--xxl-3">
+        <pre class="js-filters-playground-values">
+        </pre>
+    </div>
+    <div class="col col--xs-6 col--md-4 col--xxl-6 js-filters-playground-result">
+    </div>
+</div>

@@ -1,0 +1,27 @@
+{% raw %}
+{# IMPORTANT, this element must not be data-scroll-section #}
+{# This element must be larger than .sticky__layer--sticky because size difference between this element #}
+{# and sticky__layer--sticky will be how long user can scroll while content is not moving #}
+{# "sticky--full-height" classname makes it at least 100% viewport height #}
+{# 1. Element with "sticky" class and an id #}
+<div
+    class="sticky sticky--full-height"
+
+    {# OPTIONAL! #}
+    {# For sticky content when sticky ends we slow down scroll so that content moves slower #}
+    {# to prevent suddent content movement #}
+    data-scroll-gravity-well='[
+        { "viewport": 100, "element": 100 }
+    ]'
+>
+    {# This is sticky content, this part doesn't move and is 100svh or more #}
+    {# 2. Element with sticky__layer--sticky and attributes for custom scroll sticky #}
+    <div
+        class="sticky__layer sticky__layer--sticky"
+        data-scroll
+        data-scroll-sticky
+    >
+        ...
+    </div>
+</div>
+{% endraw %}

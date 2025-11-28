@@ -1,0 +1,65 @@
+{# Contact page specific 'WebPage' schema #}
+{% set description = description|default('') %}
+{% set language = language|default(app.request.locale) %}
+{% set datePublished = datePublished|default(null) %}
+{% set dateModified = dateModified|default(null) %}
+{% set host = host|default('') %}
+{% set url = url|default('') %}
+{% set about = about|default('') %}
+{% set organization = organization|default(null) %}
+
+{% set about = {
+    "@type": "Organization",
+    "@id": host ~ "/#organization",
+    "name": organization.name,
+    "url": host,
+    "logo": host ~ '/assets/manifest/mstile-150x150.png',
+    "description": organization.description,
+}
+    |merge(organization.taxId|default(null) ? {
+        "vatID": organization.taxId,
+    } : {})
+    |merge(organization.address|default(null) ? {
+        "address": {
+            "@context": "https://schema.org",
+            "@type": "PostalAddress",
+            "streetAddress": organization.address.street,
+            "addressLocality": organization.address.city,
+            "postalCode": organization.address.postalCode,
+            "addressCountry": organization.address.country,
+        },
+    } : {})
+    |merge(organization.contactPoint|default(null) ? {
+        "contactPoint": [
+            {
+                "@context": "https://schema.org",
+                "@type": "ContactPoint",
+                "telephone": organization.contactPoint.phone,
+                "contactType": organization.contactPoint.type,
+                "areaServed": organization.contactPoint.areaServed,
+                "availableLanguage": organization.contactPoint.language,
+                "email": organization.contactPoint.email,
+            },
+        ],
+    } : {})
+    |merge(organization.socialNetworks|default(null) ? {
+        "sameAs": organization.socialNetworks,
+    } : {})
+    |merge(organization.foundingDate|default(null) ? {
+        "foundingDate": organization.foundingDate,
+    } : {})
+    |merge(organization.founder|default(null) ? {
+        "founder": organization.founder,
+    } : {})
+%}
+
+{% include 'partials/schemas/webpage-schema.twig' with {
+    name: 'Contact',
+    description: description,
+    language: language,
+    datePublished: datePublished,
+    dateModified: dateModified,
+    host: host,
+    url: url,
+    about: about,
+} only %}

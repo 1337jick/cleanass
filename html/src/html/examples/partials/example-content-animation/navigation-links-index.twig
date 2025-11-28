@@ -1,0 +1,9 @@
+<div class="group group--middle my-example">
+    {% for item in items %}
+        {{ button({
+            class: 'btn--primary js-content-animation-link ' ~ (loop.first ? 'is-active': ''),
+            text: loop.index0,
+            'data-content-animation-index': loop.index0,
+        }) }}
+    {% endfor %}
+</div>

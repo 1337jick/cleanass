@@ -1,0 +1,17 @@
+/*
+ * Square button modifier mixin
+ */
+.btn--square {
+    // Make button same width as height
+    aspect-ratio: 1;
+
+    // Button has very limited space, we don't want to push content
+    // out of button bounds
+    padding-left: 0;
+    padding-right: 0;
+
+    // In case button is inside the group we need to make sure
+    // it doesn't resize
+    flex-grow: 0;
+    flex-shrink: 0;
+}

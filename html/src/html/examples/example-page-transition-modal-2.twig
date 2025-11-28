@@ -1,0 +1,58 @@
+{# This template should be used if modal is loaded through AJAX #}
+{% from 'macros/modal.twig' import modal, endModal %}
+{% extends 'layouts/modal.twig' %}
+
+{% block modal %}
+    {# Example modal with large text, visible #}
+    {{ modal({
+        id: 'example-modal-page-2',
+        'data-plugin': 'modal',
+        preload: true,
+        visible: true,
+        label: 'Example modal loaded from standalone page',
+        closeHref: '/examples/example-page-transition#modals',
+    }) }}
+
+        <div class="container-h-example container-v-example">
+            Et nostrud est excepteur ad id. Qui Lorem qui aliqua ea anim laborum. Qui cillum cupidatat duis duis dolor. Non officia excepteur aliquip esse ullamco.
+            Reprehenderit exercitation sunt voluptate eu. Officia aute fugiat qui aliqua. Magna ea nostrud et minim aliquip. Officia incididunt occaecat aliquip exercitation dolore. Voluptate labore nulla laborum culpa est voluptate labore incididunt officia elit sint deserunt dolor ad.
+            Enim proident Lorem excepteur cillum veniam elit et laboris Lorem mollit elit enim ut. Laborum Lorem pariatur nulla ea enim cupidatat in adipisicing eu occaecat ut sunt consectetur aliqua. Elit enim sit eiusmod excepteur laboris sunt quis reprehenderit proident consectetur. Quis pariatur velit ea sint ex. Enim nulla officia in non ullamco esse ut voluptate culpa consectetur sint dolor. Nulla dolore nostrud labore aute eu magna laboris sint.
+            Qui exercitation culpa culpa elit. Culpa cupidatat in minim incididunt sunt esse. Lorem qui consectetur sunt labore.
+            Cillum duis ex pariatur cillum. Sint aliquip aute qui labore. Voluptate fugiat cupidatat non et cupidatat. Do adipisicing pariatur cupidatat aliqua elit aliqua duis eu minim esse Lorem.
+            Adipisicing commodo tempor aliqua ea. Occaecat occaecat officia ipsum et aliqua. Incididunt consequat deserunt irure ad qui officia voluptate commodo proident nulla dolore duis. Aute labore mollit laborum laboris aute minim labore laborum id Lorem mollit in. Ullamco veniam pariatur laborum magna consectetur nostrud officia elit. Velit esse aliqua ex ipsum aute minim culpa qui.
+            Aliqua dolore elit laborum do eiusmod eu occaecat nulla dolore dolor ut ut ex. Quis sunt ut magna cupidatat culpa velit laboris nisi velit sit. Voluptate esse ipsum aute ad mollit commodo occaecat magna ad voluptate proident. In consectetur ipsum duis proident nostrud sunt esse minim. Quis proident laborum est qui irure incididunt enim adipisicing ullamco officia commodo non ipsum amet.
+            Ipsum non et commodo dolor quis ex. Consectetur do mollit reprehenderit incididunt quis velit laboris. Incididunt sint labore consectetur ex officia id est ad et. Nisi id consequat dolor labore id sit aute dolore id enim quis consequat aliquip. Fugiat officia proident enim quis id ut non. Officia amet eiusmod aliqua pariatur aute consequat id aliquip Lorem.
+            Reprehenderit minim commodo veniam ex irure nulla tempor ad. Nulla nostrud amet labore tempor ea ullamco culpa officia do cillum ex ullamco. Cupidatat id duis cupidatat dolor ullamco esse ea labore. Consequat qui esse dolor veniam aliqua non esse adipisicing. Proident id sunt minim anim laborum culpa in. Velit proident labore nulla commodo in ullamco sunt.
+            Voluptate ullamco laborum nulla proident duis in nostrud consequat. Labore tempor qui occaecat adipisicing laboris sunt occaecat mollit. Est velit duis veniam enim excepteur. Nulla ipsum dolore anim Lorem culpa exercitation labore.
+            Voluptate velit magna dolor anim tempor qui exercitation ex consequat ullamco mollit. Velit non consequat nisi ad in cupidatat sunt do Lorem. Nisi dolor dolor et officia consectetur exercitation minim esse deserunt excepteur amet ex cupidatat. Proident esse proident adipisicing ex non laboris.
+            Quis dolore ea nostrud fugiat proident ipsum elit do veniam voluptate. Anim ex ex sunt proident quis. Officia ea dolore consequat esse consequat mollit. Aute do minim voluptate irure nostrud do laboris. Anim occaecat incididunt nisi et elit minim. Consequat nisi voluptate esse culpa amet cupidatat occaecat voluptate laborum ipsum do deserunt.
+            Amet proident pariatur laborum commodo officia ad nostrud exercitation cupidatat cillum voluptate aliqua. Culpa ut voluptate cillum nulla est non. Velit commodo ut laborum mollit laborum do duis Lorem consectetur proident labore ea culpa. Sit pariatur Lorem reprehenderit elit aliqua cillum et consectetur nisi aute fugiat proident in. Dolore adipisicing cupidatat dolore elit eiusmod aliquip. Ipsum laborum esse nulla ut dolore est cillum est Lorem in. Amet ad culpa sint nulla Lorem ullamco exercitation aliqua incididunt sint.
+            Nulla ea magna officia tempor. Minim consectetur nulla magna mollit dolore tempor velit ea sint ullamco eiusmod aliquip. Aute mollit excepteur est et mollit velit eiusmod ea culpa esse. Do ullamco consequat est exercitation. Aliquip do velit deserunt magna minim ipsum adipisicing qui velit ipsum.
+            Aliquip non ea id ea excepteur ad minim anim sunt qui Lorem mollit ad. Ad veniam et enim nulla. Ex eu eu laborum cillum irure reprehenderit non. Dolor ad elit deserunt fugiat.
+            Deserunt voluptate excepteur reprehenderit sit labore dolor dolor aute velit. Voluptate reprehenderit esse aute ex magna in in do magna in ipsum do in. Aliqua anim laborum qui tempor aliquip ipsum sit dolor. Cillum aliqua eiusmod occaecat veniam irure occaecat aute cillum minim quis officia aute. Sit consectetur pariatur nostrud excepteur proident amet Lorem excepteur consequat esse proident sint. Commodo esse proident ea cillum voluptate magna sit minim eu occaecat elit proident. Est sunt ipsum laboris pariatur fugiat voluptate nisi ut ex laboris irure velit excepteur.
+            Et deserunt officia Lorem sit minim deserunt labore laborum commodo minim esse amet. Velit do fugiat non magna exercitation est voluptate est. Duis tempor quis occaecat ex. Adipisicing officia dolore dolor nostrud elit qui laborum veniam quis consequat sint consequat deserunt. Excepteur laborum dolore ipsum ad consectetur aliqua. Nostrud aliquip dolore laboris ex nisi incididunt duis consectetur veniam minim.
+            <br><br>
+
+            <a
+                href="/examples/example-page-transition-modal"
+                data-ajax-page-transition="modal-in"
+            >
+                Open another page modal
+            </a>
+            <br>
+            <a
+                href="/examples/example-page-transition-modal"
+                data-ajax-page-transition="modal-fade"
+            >
+                Open another page modal using fade
+            </a>
+        </div>
+
+    {{ endModal() }}
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-modal.css") }}">
+{% endblock %}

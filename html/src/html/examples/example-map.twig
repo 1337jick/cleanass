@@ -1,0 +1,52 @@
+{% from 'macros/button.twig' import button %}
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Google map integration example',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/_map.scss',
+        'javascripts/components/map/map.js',
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        {{ includeCodeFile('examples/partials/example-map/code-main.twig') }}
+
+        <p class="leading-trim"><b>Custom zoom buttons</b></p>
+
+        {{ includeCodeFile('examples/partials/example-map/code-zoom.twig', {
+            highlight: [[8, 20]],
+        }) }}
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-map/preview.twig' %}
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-map.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    {# Marker icon url, in case if it's dynamic or comes from CDN #}
+    <script>
+        var MARKER_ICONS = {
+            'default': {
+                'url': '{{ asset("/assets/images/map/marker.svg") }}'
+            },
+            'metro': {
+                'url': '{{ asset("/assets/images/map/marker-metro.svg") }}'
+            }
+        };
+    </script>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ maps_site_key }}&language=ru" async defer></script>
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-map.js") }}"></script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% raw %}
+<div
+    class="plan"
+    data-plugin="plan"
+    data-plan-plans="{{ plans|json_encode|escape('html_attr') }}"
+>
+    {# Output invisible links for SEO #}
+    {% include 'partials/plan/seo-links.twig' with {
+        plans: plans,
+        prefix: 'Apartment №',
+        postfix: '',
+    } %}
+</div>
+{% endraw %}

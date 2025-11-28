@@ -1,0 +1,45 @@
+{% set name = name|default('') %}
+{% set description = description|default('') %}
+{% set language = language|default(app.request.locale) %}
+{% set datePublished = datePublished|default(null) %}
+{% set dateModified = dateModified|default(null) %}
+{% set host = host|default('') %}
+{% set url = url|default('') %}
+{% set about = about|default('') %}
+
+{% set webpage_schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": name,
+    "url": url,
+    "description": description,
+    "inLanguage": language,
+    "mainEntity": {
+        "@id": host ~ "/#organization"
+    },
+    "isPartOf": {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": host ~ "/#website"
+    }
+} %}
+
+{% if datePublished %}
+    {% set webpage_schema = webpage_schema|merge({
+        "datePublished": datePublished
+    }) %}
+{% endif %}
+{% if dateModified %}
+    {% set webpage_schema = webpage_schema|merge({
+        "dateModified": dateModified
+    }) %}
+{% endif %}
+{% if about %}
+    {% set webpage_schema = webpage_schema|merge({
+        "about": about
+    }) %}
+{% endif %}
+
+<script type="application/ld+json">
+    {{ webpage_schema|json_encode|raw }}
+</script>

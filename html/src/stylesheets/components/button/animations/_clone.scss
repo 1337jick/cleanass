@@ -1,0 +1,85 @@
+@import 'mixins/lib/strip-unit';
+
+/**
+ * Animation where text and icon moves up / down / left or right
+ */
+
+@mixin buttonAnimationClonedBase() {
+    .btn__text--clone,
+    .btn__icon--clone {
+        @include transition-button();
+        transition-property: transform, clip-path;
+        will-change: transform, clip-path;
+        transform: translateY(0%);
+        visibility: visible;
+    }
+}
+
+@mixin buttonAnimationClonedDirection($offsetX, $offsetY, $selector) {
+    // We need to strip units, otherwise latest SASS will throw an error
+    $marginX: (abs(strip-unit($offsetX)) * 1% - 100%) / 2;
+    $marginY: (abs(strip-unit($offsetY)) * 1% - 100%) / 2;
+
+    @if $offsetX == 0 {
+        $marginX: 100%;
+    }
+    @if $offsetY == 0 {
+        $marginY: 100%;
+    }
+
+    #{ $selector } {
+        clip-path: polygon(
+            #{ -$marginX } #{ -$marginY },
+            #{ 100% + $marginX } #{ -$marginY },
+            #{ 100% + $marginX } #{ 100% + $marginY },
+            #{ -$marginX } #{ 100% + $marginY }
+        );
+    }
+    #{ $selector } + #{ $selector } {
+        transform: translate($offsetX, $offsetY);
+        clip-path: polygon(
+            #{ -$marginX - $offsetX } #{ -$marginY - $offsetY },
+            #{ 100% + $marginX - $offsetX } #{ -$marginY - $offsetY },
+            #{ 100% + $marginX - $offsetX } #{ 100% + $marginY - $offsetY },
+            #{ -$marginX - $offsetX } #{ 100% + $marginY - $offsetY }
+        );
+    }
+
+    @include button-state('hover down') {
+        #{ $selector } {
+            transform: translate(-$offsetX, -$offsetY);
+            clip-path: polygon(
+                #{ -$marginX + $offsetX } #{ -$marginY + $offsetY },
+                #{ 100% + $marginX + $offsetX } #{ -$marginY + $offsetY },
+                #{ 100% + $marginX + $offsetX } #{ 100% + $marginY + $offsetY },
+                #{ -$marginX + $offsetX } #{ 100% + $marginY + $offsetY }
+            );
+        }
+        #{ $selector } + #{ $selector } {
+            transform: translateY(0%);
+            clip-path: polygon(
+                #{ -$marginX } #{ -$marginY },
+                #{ 100% + $marginX } #{ -$marginY },
+                #{ 100% + $marginX } #{ 100% + $marginY },
+                #{ -$marginX } #{ 100% + $marginY }
+            );
+        }
+    }
+}
+
+@mixin buttonAnimationClonedUp() {
+    @include buttonAnimationClonedDirection(0%, 300%, '.btn__text--clone');
+    @include buttonAnimationClonedDirection(0%, 100%, '.btn__icon--clone');
+}
+@mixin buttonAnimationClonedDown() {
+    @include buttonAnimationClonedDirection(0%, -300%, '.btn__text--clone');
+    @include buttonAnimationClonedDirection(0%, -100%, '.btn__icon--clone');
+}
+@mixin buttonAnimationClonedRight() {
+    @include buttonAnimationClonedDirection(-300%, 0%, '.btn__text--clone');
+    @include buttonAnimationClonedDirection(-100%, 0%, '.btn__icon--clone');
+}
+@mixin buttonAnimationClonedLeft() {
+    @include buttonAnimationClonedDirection(300%, 0%, '.btn__text--clone');
+    @include buttonAnimationClonedDirection(100%, 0%, '.btn__icon--clone');
+}

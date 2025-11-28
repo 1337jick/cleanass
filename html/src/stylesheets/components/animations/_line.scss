@@ -1,0 +1,19 @@
+/**
+ * SVG path line animation
+ *
+ * @example
+ *     <svg ...>
+ *         <path d="..." data-reveal="line" vector-effect="non-scaling-stroke" pathLength="1">
+ *     </svg>
+ */
+
+.animation--line {
+    @extend %animation-line;
+    transition-property: stroke-dashoffset;
+    stroke-dasharray: var(--line-length, 1) var(--line-length, 1);
+    stroke-dashoffset: calc(var(--line-length, 1) * 0);
+}
+
+.animation--line--inactive {
+    stroke-dashoffset: var(--line-length, 1);
+}

@@ -1,0 +1,40 @@
+{% from 'macros/html-attributes.twig' import htmlAttributes %}
+
+{# Checkbox input #}
+{% set input = input|default({}) %}
+
+{% set inputAttrs = {
+    'id': 'checkbox-' ~ random(999999),
+    'name': '',
+    'value': null,
+    'checked': false,
+    'label': '',
+    'class': '',
+    'type': 'checkbox',
+    'data-plugin': '',
+    'safe': false,
+}|merge(input) %}
+
+{# Value comes from 'checked' and as a fallback allow also { input: { checked: ... } } #}
+{% set checked = checked|default(inputAttrs.checked) %}
+
+<label
+    class="form-control form-control-checkbox {{ inputAttrs.class }}"
+    for="{{ inputAttrs.safe ? inputAttrs.id|raw : inputAttrs.id }}"
+    {% if inputAttrs['data-plugin'] %}
+        data-plugin="{{ inputAttrs['data-plugin'] }}"
+    {% endif %}
+>
+    <input {{ htmlAttributes(inputAttrs|omit(['label', 'class', 'data-plugin', 'error', 'safe', 'checked'])|merge({ checked: checked }), { safe: inputAttrs.safe }) }}>
+
+    <span class="form-control-checkbox__icon"></span>
+    <span class="form-control-checkbox__label">
+        <span class="form-control-checkbox__label-text leading-trim">
+            {{ inputAttrs.label|raw }}
+        </span>
+    </span>
+</label>
+
+{% include 'partials/form/partials/error.twig' with {
+    attrs: inputAttrs,
+} only %}

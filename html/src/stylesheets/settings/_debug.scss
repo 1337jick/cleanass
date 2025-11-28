@@ -1,0 +1,14 @@
+/**
+ * When enabled will not output CSS variables to simulate how website
+ * would look like in IE11 when browser message is shown
+ */
+
+$browser-message-test: false;
+
+/**
+ * When enabled will use custom leading trim implementation
+ * instead of native one. This simulates how website would look like
+ * in Firefox (only browser not yet supporting native text-box-trim).
+ */
+
+$custom-leading-trim-test: false;

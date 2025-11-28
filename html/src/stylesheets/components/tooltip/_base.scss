@@ -1,0 +1,99 @@
+/**
+ * Tooltip base styles
+ */
+
+.tooltip {
+    // CSS properties which can be used for animation
+    --tooltip-direction-x: 0;
+    --tooltip-direction-y: -1; // top
+
+    // Non-interactive
+    // Overwritten if tooltip plugin has `data-tooltip-interactive="true"` which
+    // adds tooltip--interactive classname to the tooltip
+    pointer-events: none;
+
+    // Float on top of the UI, overwritten by JS if
+    // tooltip strategy is 'fixed'
+    position: absolute;
+
+    // Avoid layout interference
+    width: max-content;
+
+    // Position at the top of the element until JS is initialized
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+
+    // Move to increase distance
+    margin-bottom: var(--tooltip-distance);
+
+    // Animation element is added by JS
+    &__animation {
+        //
+    }
+
+    // Content
+    &__content {
+        position: relative;
+
+        // Custom styles
+        background: var(--tooltip-background);
+        color: var(--tooltip-color);
+        padding: var(--tooltip-padding);
+        border-radius: var(--tooltip-border-radius);
+        box-shadow: var(--tooltip-shadow);
+    }
+
+    // Triangle
+    &__triangle {
+        position: absolute;
+        z-index: 1; // above content with box-shadow
+        width: 0px;
+        height: 0px;
+        border-style: solid;
+        border-width: var(--tooltip-arrow-height) calc(var(--tooltip-arrow-width) / 2) 0 calc(var(--tooltip-arrow-width) / 2);
+        border-color: var(--tooltip-arrow-background) transparent transparent transparent;
+        transform-origin: 50% 0%;
+
+        // Initial position until JS is initialized
+        left: 50%;
+        top: 100%;
+        transform: translateX(-50%);
+    }
+
+    // JS plugin initialized, reset position, it's controlled by JS
+    // "data-side" attribute value is one of "bottom", "top", "left", "right"
+    // "data-side" attribute value is one of "bottom", "bottom-start", "bottom-end", ...
+    &[data-side] {
+        bottom: auto;
+        left: 0;
+        top: 0;
+        transform: none;
+        margin-top: calc(var(--tooltip-distance) * -1);
+
+        .tooltip__triangle {
+            left: auto;
+            top: auto;
+            transform: none;
+        }
+    }
+
+    &[data-side='bottom'] {
+        --tooltip-direction-y: 1;
+        margin-top: var(--tooltip-distance);
+    }
+    &[data-side='left'] {
+        --tooltip-direction-y: 0;
+        --tooltip-direction-x: -1;
+
+        margin-top: 0;
+        margin-left: calc(var(--tooltip-distance) * -1);
+    }
+    &[data-side='right'] {
+        --tooltip-direction-y: 0;
+        --tooltip-direction-x: 1;
+
+        margin-top: 0;
+        margin-left: calc(var(--tooltip-distance));
+    }
+}

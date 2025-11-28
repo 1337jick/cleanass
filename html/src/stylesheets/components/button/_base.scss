@@ -1,0 +1,211 @@
+@import 'mixins/helpers/leading-trim';
+
+/**
+ * Creates a button. Can be used with either `<a>`, `<button>`, `<input type="submit">` or other elements.
+ * @example
+ *     <a class="btn">Button</a>
+ *     <span role="button class="btn is-disabled">Disabled button state</span>
+ *
+ * Button element must have an inner element with btn__content classname to fix text being offset vertically in IE
+ * @example
+ *     <button class="btn"><span class="btn__content">Button</span></button>
+ */
+
+.btn {
+    border: 0;
+    box-shadow: none;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+
+    // Text
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    user-select: none;
+    vertical-align: middle;
+    white-space: nowrap;
+
+    // Horizontally and vertically align content
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    // Animations; see: html/src/stylesheets/components/button/_animations.scss
+    @extend %transition-button;
+    transition-property: color;
+
+    // Allow panning and pinch zoom gestures, but disable additional non-standard gestures
+    touch-action: manipulation;
+
+    // Disabled state
+    &.is-disabled,
+    &:disabled {
+        pointer-events: none;
+        cursor: default;
+    }
+
+    // Focused state
+    @include button-focus-visible() {
+        outline: none;
+        box-shadow: 0 0 0 2px color-use(text);
+    }
+
+    // <button> element has additional element to fix alignment issues in FF and Safari
+    &__content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 100%;
+        position: relative;
+
+        // Above the :after background
+        z-index: 1;
+    }
+
+    // Prevent line-height from affecting icon
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    // For animations which require cloned content make sure clone doesn't break layout
+    &__text ~ &__text--clone,
+    &__icon ~ &__icon--clone {
+        position: absolute;
+
+        // Hide cloned content until animation is added, see `buttonAnimationTextUp` mixin
+        visibility: hidden;
+    }
+
+    // Set position to left if after text / icon there is an icon / text
+    &__text ~ &__text--clone:where(:not(:last-child)),
+    &__icon ~ &__icon--clone:where(:not(:last-child)) {
+        left: 0;
+    }
+
+    // If icon is after text, then cloned icon needs to be positioned
+    // on the right side instead of default left side
+    &__text ~ &__icon--clone,
+    &__icon ~ &__text--clone {
+        left: auto;
+        right: 0;
+    }
+}
+
+/*
+ * Remove pointer cursor from decorative buttons
+ */
+
+span.btn:where(:not([role='button'])) {
+    // Decorative button
+    cursor: default;
+
+    // Restore cursor if button is for input or inside the btn-container
+    label input:not(:disabled) + &,
+    .btn-container & {
+        cursor: pointer;
+    }
+}
+
+/*
+ * Button spacing between text and icon
+ */
+
+.btn .btn__text + .btn__icon,
+.btn .btn__icon + .btn__text {
+    margin-left: var(--btn-icon-spacing);
+}
+
+/*
+ * Button text
+ */
+
+.btn {
+    &__text {
+        position: relative;
+        @extend %leading-trim-base;
+    }
+}
+
+/**
+ * Button parent element, should be used when hover events / active classname / disabled classname
+ * needs to be set on one of the parent elements of the .btn element
+ * For example hover on a card should activate "hover" styles for a button which is inside the card
+ *
+ * @example
+ *     <a class="btn-container" href="#">
+ *         <span class="btn btn--primary"><span class="btn__content">My button</span></span>
+ *     </a>
+ */
+
+.btn-container {
+    cursor: pointer;
+
+    // Disabled state
+    &.is-disabled,
+    &:disabled {
+        cursor: default;
+    }
+}
+
+/**
+ * Button which is also an icon inside another button
+ * For example if outer button is a .btn--link and inner elements are simple text + .btn--primary
+ *
+ * @example
+ *     <a class="btn btn--link" href="#"><span class="btn__content">
+ *         <span>My button</span>
+ *         <span class="btn btn--primary btn--square"><span class="btn__content">{{ icon(...) }}</span></span>
+ *     </span></a>
+ */
+
+.btn.icon {
+    display: inline-flex;
+
+    // Animation
+    @extend %transition-button;
+    transition-property: all;
+}
+
+/**
+ * Button covering all horizontal space
+ *
+ * @example
+ *     <a class="btn btn--full">My button</a>
+ */
+
+.btn--full {
+    width: 100%;
+    display: flex;
+}
+
+/**
+ * Button which can shrink and show ellipsis
+ * Used in breadcrumbs to prevent wrapping
+ */
+
+.btn--ellipsis {
+    // Needed if it's inside the flexbox
+    min-width: 0;
+
+    .btn__text {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        padding-top: 0.15em;
+        padding-bottom: 0.15em;
+    }
+}
+
+/**
+ * Print styles
+ */
+
+@include media-breakpoint(print) {
+    .btn {
+        border: 1px solid color-use(primary) !important;
+        color: color-use(heading) !important;
+    }
+}

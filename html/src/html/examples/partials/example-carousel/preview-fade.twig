@@ -1,0 +1,60 @@
+<div class="row row--pad">
+    <div class="col col--xs-6 col--md-6 offset--md-3 example-column">
+
+        {# 1. Add classnames and plugin #}
+        <div
+            class="carousel carousel--md-up carousel--not-ready"
+            data-plugin="carousel"
+            data-carousel-enable-mq="md-up"
+            data-carousel-slides-per-view="1"
+            data-carousel-effects="fade"
+        >
+            {# 2. Outer element for the list #}
+            <div class="carousel__list">
+
+                {# 3. Inner element for the list #}
+                <ul class="carousel__list__inner js-carousel-list">
+                    {% for i in range(0, 3) %}
+                        {# 4. For each item add "carousel__list__item js-carousel-item" classname #}
+                        {# 5. For items which are not visible to the user on page load add "is-hidden--not-ready" #}
+                        <li class="carousel__list__item js-carousel-item {% if not loop.first %}is-hidden--not-ready{% endif %}">
+                            {{ lazyPicture({
+                                'xs': {
+                                    'src': asset('/assets/images/media/placeholder.webp'),
+                                    'width': 960,
+                                    'height': 600
+                                }
+                            }, {
+                                class: 'img-full',
+                            }) }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            {# If there is no JS, then navigation buttons are useless #}
+            <div class="is-hidden--no-js mt-example">
+                {# 6. To next / previous navigation buttons add "js-carousel-prev" and "js-carousel-next" #}
+                {{ button({
+                    class: 'btn--primary js-carousel-prev',
+                    text: 'Previous image',
+                    element: 'span',
+                    tabindex: false,
+                }) }}
+                {{ button({
+                    class: 'btn--primary js-carousel-next',
+                    text: 'Next image',
+                    element: 'span',
+                    tabindex: false,
+                }) }}
+            </div>
+
+            {# If there is no JS, then counter is useless #}
+            {# 7. To counter text element add "js-carousel-counter" #}
+            <div class="is-hidden--no-js mt-example">
+                <span class="js-carousel-counter">1</span> / 4
+            </div>
+        </div>
+
+    </div>
+</div>

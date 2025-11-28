@@ -1,0 +1,15 @@
+/**
+ * @name Page Footer
+ */
+
+.footer {
+    //  Link to Vide Infra
+    &__vig {
+        span {
+            color: color-use(text);
+        }
+        b {
+            font-weight: inherit;
+        }
+    }
+}

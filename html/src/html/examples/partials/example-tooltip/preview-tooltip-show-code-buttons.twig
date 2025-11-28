@@ -1,0 +1,14 @@
+{% from 'macros/button.twig' import button %}
+
+<div class="group group--small">
+    {{ button({
+        class: 'btn--primary',
+        text: 'Show',
+        onclick: "$('.js-tooltip-show').tooltip('show')"
+    }) }}
+    {{ button({
+        class: 'btn--primary',
+        text: 'Hide',
+        onclick: "$('.js-tooltip-show').tooltip('hide')"
+    }) }}
+</div>

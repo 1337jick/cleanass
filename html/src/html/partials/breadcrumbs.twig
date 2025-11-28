@@ -1,0 +1,62 @@
+{#
+    Breadcrumbs
+    Each breadcrumbs array item has:
+        title - link title
+        url - optional, link URL
+        disabled - optional, disable link, used if link goes to the current page
+#}
+
+{# @TODO Overwrite the styles as needed #}
+
+{% set breadcrumbs = breadcrumbs|default([]) %}
+{% from 'macros/button.twig' import button %}
+
+<ol class="breadcrumbs">
+    {% for item in breadcrumbs %}
+        {# https://schema.org/ListItem requires a URL, if there is no url #}
+        {# then we can't use schema and element must be a regular text #}
+        {% if item.url %}
+            <li
+                class="breadcrumbs__item {% if item.disabled|default(false) %}breadcrumbs__item--disabled{% endif %} {% if loop.last %}breadcrumbs__item--shrink{% endif %}"
+            >
+                {# Button with text #}
+                {# Disabling link to prevent user from focusing it, used for current page link #}
+                {# For last item show ellipsis #}
+                {{ button({
+                    class: 'btn--link btn--underline' ~ (item.disabled ? ' is-disabled' : '') ~ (loop.last ? ' btn--ellipsis' : ''),
+                    href: item.url,
+                    text: item.title,
+                    tabindex: item.disabled ? -1 : null,
+                }) }}
+
+                {# Link with text, alternative to the button #}
+                {# @TODO Remove if button is used #}
+                <!--
+                <a
+                    href="{{ item.url }}"
+                    class="breadcrumbs__item__link leading-trim"
+
+                    {# Prevent user from focusing disabled item #}
+                    {% if item.disabled|default(false) %}tabindex="-1"{% endif %}
+                >
+                    {{ item.title }}
+                </a>
+                -->
+
+                {% if loop.first or not loop.last %}
+                    <span class="breadcrumbs__item__divider leading-trim" aria-hidden="true">/</span>
+                {% endif %}
+            </li>
+        {% else %}
+            <li class="breadcrumbs__item">
+                <span class="breadcrumbs__item__text leading-trim">
+                    {{ item.title }}
+                </span>
+
+                {% if loop.first or not loop.last %}
+                    <span class="breadcrumbs__item__divider leading-trim" aria-hidden="true">/</span>
+                {% endif %}
+            </li>
+        {% endif %}
+    {% endfor %}
+</ol>

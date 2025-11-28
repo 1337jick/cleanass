@@ -1,0 +1,41 @@
+{% raw %}
+<section
+    class="section ui-dark ui-background"
+    data-scroll-section
+>
+    <div class="sticky sticky--full-height sticky--under-next">
+        <div
+            class="sticky__layer sticky__layer--sticky"
+            data-scroll
+            data-scroll-sticky
+        >
+            {# Background image #}
+            {{ lazyPicture({
+                …
+            }, {
+                class: 'background background--cover',
+                'img': {
+                    'data-plugin': 'parallax',
+                    'data-parallax-pattern': 'backgroundMoveRegular backgroundScale',
+                    'data-parallax-mobile-smooth': true,
+                }
+            }) }}
+        </div>
+        <div
+            class="sticky__layer sticky__layer--sticky"
+            data-scroll
+            data-scroll-sticky
+        >
+            {# Card #}
+            <div
+                data-plugin="parallax"
+                data-parallax-measure-selector=".sticky__layer"
+                data-parallax-0-0='{ "transform": "translateY(0svh)" }'
+                data-parallax-0-100='{ "transform": "translateY(-25svh)" }'
+            >
+                Card content
+            </div>
+        </div>
+    </div>
+</section>
+{% endraw %}

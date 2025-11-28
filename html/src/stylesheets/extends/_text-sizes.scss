@@ -1,0 +1,133 @@
+@import 'mixins/helpers/scaled';
+@import 'mixins/helpers/leading-trim';
+
+
+/**
+ * Process property value and changes them
+ *
+ * @property {string} $name Property name
+ * @property {any} $value Property value
+ * @property {map} $properties Property name and value list
+ * @return {any} Modified proprty value
+ * @protected
+ */
+@function processProperty ($name, $value, $properties) {
+    @if $name == 'line-height' and map-has-key($properties, 'font-size') {
+        // If line-height and font-size both use rem units then convert to "em"
+        $fontSize: map-get($properties, 'font-size');
+        $unitFontSize: unit($fontSize);
+        $unitLineHeight: unit($value);
+
+        @if $unitLineHeight == 'rem' and $unitFontSize == 'rem' {
+            @return $value / $fontSize * 1em;
+        }
+    } @else if $name == 'font-family' {
+        // We need to output font-family as comma separated list instead of space separated
+        // that's why we add quotes around the value
+        @return #{ quote(to-string($value, ', ')) };
+    }
+
+    @return $value;
+}
+
+/**
+ * Text size / style mixin and placeholder classname generator
+ * For each style is generated "%text--size-NAME" placeholder selector
+ *
+ * @see settings/_text.scss
+ * @example
+ *     .class { @extend %text--size-h1; }
+ *
+ *     .class { @include text--size(h1); }
+ *
+ *     .class {
+ *         @include text--size((
+ *             xs:  ( 'font-size': 1.4rem,  'line-height': 24 / 14 * 1em )
+ *         ));
+ *     }
+ */
+
+ @mixin text--size ($name, $cssVariableName: '--scale-text') {
+    $arg-type: type-of($name);
+    $source: ();
+
+    @if $arg-type == string {
+        // Text size name, eg.    @include text--size(h1);
+        // Extract size for each breakpoint from the $text-sizes
+        @each $breakpoint, $sizes in $text-sizes {
+            @if map-has-key($sizes, $name) {
+                $size: map-get($sizes, $name);
+                $source: map-merge($source, ($breakpoint: $size));
+            }
+        }
+
+        @if length($source) == 0 {
+            @error 'Missing text style "#{ $name }", see settings/_text.scss';
+        }
+    } @else {
+        // Text size map, eg.    @include text--size((xs: (font-size: 1rem), md: (font-size: 2rem)));
+        $source: $name;
+    }
+
+    // List of properties and values for each breakpoint,
+    // used with adaptive-value
+    //     (font-size: (xs: 1rem, md: 2rem), line-height: ..., ...)
+    $propertyMap: ();
+
+    // $source is a map
+    //     (xs: (font-size: 1rem), md: (font-size: 2rem))
+    @each $breakpoint, $properties in $source {
+        @each $propName, $propValue in $properties {
+            @if $propName == 'style' {
+                // Eg. text, heading, etc...
+                // Add styles from $text-styles to the $propertyMap
+                @if map-has-key($text-styles, $propValue) {
+                    $styleMap: map-get($text-styles, $propValue);
+
+                    @each $styleName, $styleValue in $styleMap {
+                        $styleValue: processProperty($styleName, $styleValue, $styleMap);
+                        $propertyMap: map-set-deep($propertyMap, $styleName $breakpoint, $styleValue);
+                    }
+                } @else {
+                    @error 'Missing text style "#{ $propValue }", see settings/_text.scss';
+                }
+            } @else {
+                $propValue: processProperty($propName, $propValue, $properties);
+                $propertyMap: map-set-deep($propertyMap, $propName $breakpoint, $propValue);
+            }
+        }
+    }
+
+    @each $propName, $propValue in $propertyMap {
+        @if $propName == 'leading-trim' {
+            // Leading trim generates CSS variables
+            @include leading-trim($propValue);
+        } @else if $propName == 'line-height' {
+            // For line-height we set --lh CSS variable which is used by leading-trim
+            --lh: #{ adaptive-value($propValue, $cssVariableName) };
+            #{ $propName }: var(--lh);
+        } @else {
+            #{ $propName }: adaptive-value($propValue, $cssVariableName);
+        }
+    }
+}
+
+
+/*
+ * Itterate and create placeholder classname for each of text sizes
+ */
+$_text-sizes-list: ();
+
+@each $breakpoint, $sizes in $text-sizes {
+    @each $name, $size in $sizes {
+        @if index($_text-sizes-list, $name) == null {
+            $_text-sizes-list: append($_text-sizes-list, $name);
+        }
+    }
+}
+
+@each $name in $_text-sizes-list {
+    %text--size-#{$name} {
+        @include text--size($name);
+    }
+}

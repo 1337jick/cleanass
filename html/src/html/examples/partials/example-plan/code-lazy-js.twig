@@ -1,0 +1,13 @@
+{% raw %}
+import 'components/tooltip/tooltip-lazy';
+import 'components/popover/popover-lazy';
+import 'components/plan/plan-lazy';
+
+$.fn.exampleComponent = createPlugin(function ($container) {
+    // Wait till `plan` plugin is initialized
+    $container.plan('ready').then(($container) => {
+        // `plan` plugin is initialized on $container element
+        console.log($container.plan('getAll'));
+    });
+});
+{% endraw %}

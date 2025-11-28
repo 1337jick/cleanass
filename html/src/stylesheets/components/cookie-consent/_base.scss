@@ -1,0 +1,41 @@
+/**
+ * Cookie consent dialog with text, link and buttons
+ * Used to ask user for cookie consent
+ */
+
+.cookie-consent {
+    position: fixed;
+    z-index: $z-index-cookie-consent;
+    overflow: hidden;
+
+    // Position
+    right: 0;
+    bottom: env(safe-area-inset-bottom);
+    left: 0;
+
+    // Reset dialog styles
+    width: auto;
+    height: auto;
+
+    &__container {
+        padding-top: adaptive-value(
+            (
+                xs: 10px,
+                md: 20px,
+            )
+        );
+        padding-bottom: adaptive-value(
+            (
+                xs: 10px,
+                md: 20px,
+            )
+        );
+    }
+
+    &__description {
+        // If button is inside the description together with text then it should be aligned with text
+        .btn {
+            vertical-align: baseline;
+        }
+    }
+}

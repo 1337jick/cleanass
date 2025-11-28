@@ -1,0 +1,34 @@
+<article class="my-example accordion"
+    data-plugin="accordion"
+    data-accordion-at-least-one="true"
+    data-accordion-only-one="true"
+    data-accordion-active-heading-class-name="is-active is-disabled"
+>
+    {# Expanded item #}
+    <header class="accordion__heading h4 py-example-0">
+        <h3 class="leading-trim">
+            <a role="button" aria-expanded="true" aria-controls="accordion-content-1-1" id="accordion-heading-1-1" href="#accordion-content-1-1" class="is-active is-disabled">
+                Accordion heading #1
+            </a>
+        </h3>
+    </header>
+    <div role="region" aria-labelledby="accordion-heading-1-1" id="accordion-content-1-1" aria-hidden="false" class="accordion__content is-active"><div>
+        <p class="leading-trim">
+            Accordion content #1
+        </p>
+    </div></div>
+
+    {# Collapsed item #}
+    <header class="accordion__heading h4 pb-example-0">
+        <h3 class="leading-trim">
+            <a role="button" aria-expanded="false" aria-controls="accordion-content-1-2" id="accordion-heading-1-2" href="#accordion-content-1-2">
+                Accordion heading #2
+            </a>
+        </h3>
+    </header>
+    <div role="region" aria-labelledby="accordion-heading-1-2" id="accordion-content-1-2" aria-hidden="true" class="accordion__content"><div>
+        <p class="leading-trim">
+            Accordion content #2
+        </p>
+    </div></div>
+</article>

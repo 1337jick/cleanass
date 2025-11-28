@@ -1,0 +1,80 @@
+
+{# Modal macro #}
+{% macro modal (attrs) %}
+    {% from 'macros/button.twig' import button %}
+    {% from 'macros/html-attributes.twig' import htmlAttributes %}
+
+    {#
+        IMPORTANT: if new attribute is added to `attrs` and it shouldn't be outputed as HTML attribute
+        then it must be added to the `htmlAttrsIgnore` list
+    #}
+    {% set attrs = {
+        id: '',
+        class: 'ui-light',
+        visible: false,
+        preload: false,
+        label: '',
+        'data-plugin': 'modal',
+        closeHref: null,
+        closeButton: true,
+    }|merge(attrs|default({})) %}
+
+    {# List of attribute names which shouldn't be outputed inside the <div ... /> #}
+    {% set htmlAttrsIgnore = [
+        'class',
+        'visible',
+        'preload',
+        'label',
+        'closeHref',
+        'closeButton'
+    ] %}
+
+    <div
+        class="modal {{ attrs.class }} {% if not attrs.visible %}is-hidden{% endif %}"
+        role="dialog"
+        {% if not attrs.visible %}aria-hidden="true"{% endif %}
+        {% if attrs.label and not attrs['aria-label']|default(false) %}aria-label="{{ attrs.label }}"{% endif %}
+        {{ htmlAttributes(attrs|omit(htmlAttrsIgnore)) }}
+
+        {# Prevent search engines from including modal content in snippets #}
+        {% if not attrs.visible %}data-nosnippet{% endif %}
+    >
+        <div class="modal__background"></div>
+
+        {# Element used for modal-in / modal-out animations #}
+        <div class="modal__animation">
+            <div class="modal__scroller"><div class="modal__scroller__scrollable js-scroll-parent"><div class="modal__content-wrapper js-modal-scrollable-content">
+                <div class="modal__content js-modal-ignore-auto-close js-scroll-parent-ignore">
+
+                    {# Close button #}
+                    {% if attrs.closeButton %}
+                        {{ button({
+                            class: 'btn--primary btn--square modal__close ' ~ (attrs.closeHref|default(null) ? '' : ' js-modal-close'),
+                            label: app.request.locale == 'en' ? 'Close' : 'Закрыть',
+                            href: attrs.closeHref|default(null),
+                            icon: {
+                                id: 'example-close',
+                                width: 40,
+                                height: 40,
+                            }
+                        }) }}
+                    {% endif %}
+
+                    {# Preloader #}
+                    {% if attrs.preload %}
+                        {% include 'partials/preloader.twig' with {
+                            preloader: {
+                                visible: true,
+                                class: 'is-hidden--sm-down',
+                            }
+                        } %}
+                    {% endif %}
+{% endmacro %}
+
+{# End modal macro #}
+{% macro endModal () %}
+                </div>
+            </div></div></div>
+        </div>
+    </div>
+{% endmacro %}

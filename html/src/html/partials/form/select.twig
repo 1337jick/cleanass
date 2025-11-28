@@ -1,0 +1,97 @@
+{% from 'macros/html-attributes.twig' import htmlAttributes %}
+{% from 'macros/icon.twig' import icon %}
+
+{# Select element with fake/custom button  #}
+
+{# @TODO Add a JS plugin for select #}
+{% set attrs = attrs|default({}) %} {# Attributes added to the outter element #}
+{% set input = input|default({}) %} {# Attributes added to the input #}
+
+{% set inputAttrs = {
+    'id': 'select-' ~ random(999999),
+    'name': '',
+    'value': '',
+    'label': '',
+    'labelFloat': true,
+    'class': '',
+    'data-plugin': '',
+    'options': [],
+    'required': false,
+    'requiredIndicator': true,
+    'readonly': false,
+    'disabled': false,
+    'error': null,
+    'statusIndicator': true,
+}|merge(input) %}
+
+{# Value comes from 'value' and as a fallback allow also { input: { value: '...' } } #}
+{% set value = value|default('') %}
+{% set value = value is empty ? inputAttrs.value : value %}
+
+{# HTML attributes on <select> element #}
+{% set htmlAttrs = inputAttrs|omit(['value', 'label', 'labelFloat', 'class', 'data-plugin', 'options', 'requiredIndicator', 'error', 'statusIndicator']) %}
+
+{# Active option #}
+{% set active = null %}
+
+{% for option in inputAttrs.options %}
+    {% if loop.first or value == option.id %}
+        {% set active = option %}
+    {% endif %}
+{% endfor %}
+
+{# JS plugins #}
+{% set plugins = 'inputState'  %}
+{% set plugins = plugins ~ ' ' ~ (inputAttrs['data-plugin']|default('')) %}
+{% set plugins = plugins ~ ' ' ~ (attrs['data-plugin']|default('')) %}
+
+<div
+    class="
+        form-control form-control--select form-control--input
+        {% if inputAttrs.label and inputAttrs.labelFloat %}form-control--float{% endif %}
+        {% if inputAttrs.error %}form-control--error{% endif %}
+        {% if active and (active.title|default(false) or active.subtitle|default(false)) %}is-not-empty{% endif %}
+        {{ inputAttrs.class }}
+    "
+    {{ htmlAttributes(attrs|merge({ 'data-plugin': plugins })) }}
+>
+    {% if not inputAttrs.float %}
+        {% include 'partials/form/partials/label.twig' with {
+            attrs: inputAttrs
+        } only %}
+    {% endif %}
+
+    {# Select #}
+    <select {{ htmlAttributes(htmlAttrs) }}>
+        {% for option in inputAttrs.options %}
+            <option
+                value="{{ option.id }}"
+                {% if option.image|default(false) %}data-image="{{ option.image|default('') }}"{% endif %}
+                {% if option.id == value %}selected="selected"{% endif %}
+                {% for prop, optionValue in option %}
+                    {% if 'data-' in prop %}{{ prop }}="{{ optionValue }}"{% endif %}
+                {% endfor %}
+                {% if not option.title and inputAttrs.label %}label="{{ inputAttrs.label }}"{% endif %}
+            >
+                {{- option.title -}}
+                {%- if option.subtitle|default(false) -%}
+                    &nbsp;<small>({{ option.subtitle }})</small>
+                {%- endif -%}
+            </option>
+        {% endfor %}
+    </select>
+
+    {% if inputAttrs.float %}
+        {% include 'partials/form/partials/label.twig' with {
+            attrs: inputAttrs
+        } only %}
+    {% endif %}
+
+    {% if inputAttrs.statusIndicator %}
+        {% include 'partials/form/partials/status.twig' %}
+    {% endif %}
+</div>
+
+{% include 'partials/form/partials/error.twig' with {
+    attrs: inputAttrs,
+} only %}

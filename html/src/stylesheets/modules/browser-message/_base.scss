@@ -1,0 +1,42 @@
+/**
+ * Outdated browser message
+ * - We can't use --spacing, --col, adaptive-value, scaled, etc. because CSS variables are not supported in outdated browsers
+ */
+.browser-message {
+    position: fixed;
+    z-index: $z-index-browser-message;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    // Scroll
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+
+    // Hide message when JS hides it (after adding aria-hidden attribute)
+    &[aria-hidden="true"] {
+        display: none;
+    }
+
+    // Show / hide different browser list for different devices
+    .browser-message__browsers--ios,
+    .browser-message__browsers--android,
+    &.is-ios .browser-message__browsers--desktop,
+    &.is-ios .browser-message__browsers--android,
+    &.is-android .browser-message__browsers--ios,
+    &.is-android .browser-message__browsers--desktop {
+        display: none;
+    }
+    &.is-ios .browser-message__browsers--ios,
+    &.is-android .browser-message__browsers--android {
+        display: block;
+    }
+}
+
+// Prevent page content from overflowing causing horizontal scrollbars in the message
+.with-browser-message body {
+    overflow-x: hidden;
+}

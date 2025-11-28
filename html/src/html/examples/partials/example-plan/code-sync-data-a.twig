@@ -1,0 +1,49 @@
+{% raw %}
+{% set plans = [
+    {
+        svg: '/assets/images/media/example-images/example-plan-small.svg',
+
+        config: {
+            markers: {
+                class: 'plan-marker--apartment',
+            },
+            popovers: {
+                template: 'apartment-popover',
+            },
+        },
+
+        items: [
+            {
+                data: {
+                    ref: '1',
+                    title: '101',
+                    href: '#link-to-page-101',
+                    area: 96.5,
+                    price: 250000,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '2',
+                    title: '102',
+                    href: '#link-to-page-102',
+                    area: 70,
+                    price: 212000,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+        ],
+    }
+] %}
+{% endraw %}

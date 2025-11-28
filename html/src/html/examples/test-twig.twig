@@ -1,0 +1,697 @@
+{% extends 'examples/layouts/example.twig' %}
+{% from 'examples/partials/test-twig/conditions.twig' import conditionTestTruthy, conditionTestFalsy, conditionTestEmpty, conditionTestNull, conditionTest, conditionAssert %}
+
+{% set examplePageConfig = {
+    title: 'PHP and JS TWIG test',
+    themed: false,
+    links: [
+        { href: '#truthy-falsy', title: 'Truthy / falsy' },
+        { href: '#comparson', title: 'Value comparison' },
+        { href: '#default', title: 'Default filter' },
+        { href: '#isDefined', title: 'Is defined' },
+        { href: '#isIterable', title: 'Is iterable' },
+        { href: '#output', title: 'Output' },
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        {% set test = null %}
+
+        <p>
+            In TWIG when using <code class="simple">&#x7B;&#x25; if ... &#x25;&#x7D;</code> or <code class="simple">|default(...)</code> implementation
+            details between PHP TWIG and TWIG.js are slightly different.
+        </p>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="truthy-falsy">
+            Test for truthy / falsy
+        </h2>
+
+        <p class="mt-example">
+            In TWIG.js truthy values are:
+            <code>true</code>,
+            <code>'non empty string'</code> (if it's not '0'),
+            <code>123</code>,
+            <code>['non empty array']</code>,
+            <code class="reverse">{}</code>
+        </p>
+        <p class="mt-example-small">
+            In PHP TWIG truthy values are:
+            <code>true</code>,
+            <code>'non empty string'</code> (if it's not '0'),
+            <code>123</code>,
+            <code>['non empty array']</code>
+        </p>
+
+        <p class="mt-example">
+            In TWIG.js falsy values are:
+            <code>false</code>,
+            <code>''</code>,
+            <code>'0'</code>,
+            <code>0</code>,
+            <code>null</code>,
+            <code class="reverse">[]</code>
+        </p>
+        <p class="mt-example-small">
+            In PHP TWIG falsy values are:
+            <code>false</code>,
+            <code>''</code>,
+            <code>'0'</code>,
+            <code>0</code>,
+            <code>null</code>
+        </p>
+
+        <p class="mt-example leading-trim example-warn">
+            Warning: in PHP TWIG empty objects <code class="simple">{}</code> are empty arrays <code class="simple">[]</code>, but in JS TWIG they are different objects types.
+        </p>
+
+        <p class="mt-example-small leading-trim example-info">
+            In most cases it's better to check for value using <code class="simple">&#x7B;&#x25; if something is empty &#x25;&#x7D;</code> instead of <code class="simple">&#x7B;&#x25; if not something &#x25;&#x7D;</code>, see differences below.
+        </p>
+
+        <p class="mt-example-small leading-trim example-info">
+            To check if value is null use <code class="simple">&#x7B;&#x25; if something is null &#x25;&#x7D;</code> instead of <code class="simple">&#x7B;&#x25; if something == null &#x25;&#x7D;</code>.
+        </p>
+
+        <div class="example-legend">
+            <dl class="example-legend__primary">
+                <dt>Green background</dt>
+                <dd class="leading-trim text-color-heading text-small">Condition is true</dd>
+            </dl>
+            <dl class="example-legend__error">
+                <dt>Red background</dt>
+                <dd class="leading-trim text-color-heading text-small">Condition is false</dd>
+            </dl>
+        </div>
+
+        <table class="example-table test-table my-example">
+            <thead>
+                <tr>
+                    <th>Value</th>
+                    <th>&#x7B;&#x25; if test &#x25;&#x7D; / truthy</th>
+                    <th>&#x7B;&#x25; if not test &#x25;&#x7D; / falsy</th>
+                    <th>&#x7B;&#x25; if test is empty &#x25;&#x7D;</th>
+                    <th>&#x7B;&#x25; if test is null &#x25;&#x7D;</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    {% set test = '' %}
+                    <td><b>''</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = 0 %}
+                    <td><b>0</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = 123 %}
+                    <td><b>123</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = '0' %}
+                    <td><b>'0'</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = 'Text' %}
+                    <td><b>'Text'</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = false %}
+                    <td><b>false</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = true %}
+                    <td><b>true</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = null %}
+                    <td><b>null</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = [] %}
+                    <td><b>[]</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = ['a'] %}
+                    <td><b>['a']</b></td>
+                    {{ conditionTestTruthy(test) }}
+                    {{ conditionTestFalsy(test) }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+                <tr>
+                    {% set test = {} %}
+                    <td><b>{}</b></td>
+                    {{ conditionTestTruthy(test, false, '[]') }}
+                    {{ conditionTestFalsy(test, true, '[]') }}
+                    {{ conditionTestEmpty(test) }}
+                    {{ conditionTestNull(test) }}
+                </tr>
+            </tbody>
+        </table>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="comparison">
+            Test for value comparison
+        </h2>
+
+        <p class="example-info leading-trim">
+            In <code class="simple">&#x7B;&#x25; if ... &#x25;&#x7D;</code> expressions don't compare values to true or false, because in JS TWIG <code class="simple">null</code> and <code class="simple">false</code> are different values and numbers larger than 0 are not <code class="simple">true</code>.<br><br>
+            Instead use <code class="simple">&#x7B;&#x25; if something &#x25;&#x7D;</code> and <code class="simple">&#x7B;&#x25; if not something &#x25;&#x7D;</code>
+        </p>
+
+        <div class="example-legend">
+            <dl class="example-legend__primary">
+                <dt>Green background</dt>
+                <dd class="leading-trim text-color-heading text-small">Condition is true</dd>
+            </dl>
+            <dl class="example-legend__error">
+                <dt>Red background</dt>
+                <dd class="leading-trim text-color-heading text-small">Condition is false</dd>
+            </dl>
+        </div>
+
+        <table class="example-table test-table my-example">
+            <thead>
+                <tr>
+                    <th>&#x7B;&#x25; if A == B &#x25;&#x7D;</th>
+                    <th>''</th>
+                    <th>0</th>
+                    <th>123</th>
+                    <th>'0'</th>
+                    <th>'Text'</th>
+                    <th>false</th>
+                    <th>true</th>
+                    <th>null</th>
+                    <th>[]</th>
+                    <th>['a']</th>
+                    <th>{}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    {% set test = '' %}
+                    <td><b>''</b></td>
+                    {{ conditionTest(test, '', true) }}
+                    {{ conditionTest(test, 0, false) }}
+                    {{ conditionTest(test, 123, false) }}
+                    {{ conditionTest(test, '0', false) }}
+                    {{ conditionTest(test, 'Text', false) }}
+                    {{ conditionTest(test, false, true) }}
+                    {{ conditionTest(test, true, false) }}
+                    {{ conditionTest(test, null, true) }}
+                    {{ conditionTest(test, [], false) }}
+                    {{ conditionTest(test, ['a'], false) }}
+                    {{ conditionTest(test, {}, false) }}
+                </tr>
+                <tr>
+                    {% set test = 0 %}
+                    <td><b>0</b></td>
+                    {{ conditionTest(test, '', false) }}
+                    {{ conditionTest(test, 0, true) }}
+                    {{ conditionTest(test, 123, false) }}
+                    {{ conditionTest(test, '0', true) }}
+                    {{ conditionTest(test, 'Text', false) }}
+                    {{ conditionTest(test, false, true) }}
+                    {{ conditionTest(test, true, false) }}
+                    {{ conditionTest(test, null, true) }}
+                    {{ conditionTest(test, [], false) }}
+                    {{ conditionTest(test, ['a'], false) }}
+                    {{ conditionTest(test, {}, false) }}
+                </tr>
+                <tr>
+                    {% set test = 123 %}
+                    <td><b>123</b></td>
+                    {{ conditionTest(test, '', false) }}
+                    {{ conditionTest(test, 0, false) }}
+                    {{ conditionTest(test, 123, true) }}
+                    {{ conditionTest(test, '0', false) }}
+                    {{ conditionTest(test, 'Text', false) }}
+                    {{ conditionTest(test, false, false) }}
+                    {{ conditionTest(test, true, true) }}
+                    {{ conditionTest(test, null, false) }}
+                    {{ conditionTest(test, [], false) }}
+                    {{ conditionTest(test, ['a'], false) }}
+                    {{ conditionTest(test, {}, false) }}
+                </tr>
+                <tr>
+                    {% set test = '0' %}
+                    <td><b>'0'</b></td>
+                    {{ conditionTest(test, '', false) }}
+                    {{ conditionTest(test, 0, true) }}
+                    {{ conditionTest(test, 123, false) }}
+                    {{ conditionTest(test, '0', true) }}
+                    {{ conditionTest(test, 'Text', false) }}
+                    {{ conditionTest(test, false, true) }}
+                    {{ conditionTest(test, true, false) }}
+                    {{ conditionTest(test, null, false) }}
+                    {{ conditionTest(test, [], false) }}
+                    {{ conditionTest(test, ['a'], false) }}
+                    {{ conditionTest(test, {}, false) }}
+                </tr>
+                <tr>
+                    {% set test = 'Text' %}
+                    <td><b>'Text'</b></td>
+                    {{ conditionTest(test, '', false) }}
+                    {{ conditionTest(test, 0, false) }}
+                    {{ conditionTest(test, 123, false) }}
+                    {{ conditionTest(test, '0', false) }}
+                    {{ conditionTest(test, 'Text', true) }}
+                    {{ conditionTest(test, false, false) }}
+                    {{ conditionTest(test, true, true) }}
+                    {{ conditionTest(test, null, false) }}
+                    {{ conditionTest(test, [], false) }}
+                    {{ conditionTest(test, ['a'], false) }}
+                    {{ conditionTest(test, {}, false) }}
+                </tr>
+                <tr>
+                    {% set test = false %}
+                    <td><b>false</b></td>
+                    {{ conditionTest(test, '', true) }}
+                    {{ conditionTest(test, 0, true) }}
+                    {{ conditionTest(test, 123, false) }}
+                    {{ conditionTest(test, '0', true) }}
+                    {{ conditionTest(test, 'Text', false) }}
+                    {{ conditionTest(test, false, true) }}
+                    {{ conditionTest(test, true, false) }}
+                    {{ conditionTest(test, null, true) }}
+                    {{ conditionTest(test, [], true) }}
+                    {{ conditionTest(test, ['a'], false) }}
+                    {{ conditionTest(test, {}, true) }}
+                </tr>
+                <tr>
+                    {% set test = true %}
+                    <td><b>true</b></td>
+                    {{ conditionTest(test, '', false) }}
+                    {{ conditionTest(test, 0, false) }}
+                    {{ conditionTest(test, 123, true) }}
+                    {{ conditionTest(test, '0', false) }}
+                    {{ conditionTest(test, 'Text', true) }}
+                    {{ conditionTest(test, false, false) }}
+                    {{ conditionTest(test, true, true) }}
+                    {{ conditionTest(test, null, false) }}
+                    {{ conditionTest(test, [], false) }}
+                    {{ conditionTest(test, ['a'], true) }}
+                    {{ conditionTest(test, {}, false) }}
+                </tr>
+                <tr>
+                    {% set test = null %}
+                    <td><b>null</b></td>
+                    {{ conditionTest(test, '', true) }}
+                    {{ conditionTest(test, 0, true) }}
+                    {{ conditionTest(test, 123, false) }}
+                    {{ conditionTest(test, '0', false) }}
+                    {{ conditionTest(test, 'Text', false) }}
+                    {{ conditionTest(test, false, true) }}
+                    {{ conditionTest(test, true, false) }}
+                    {{ conditionTest(test, null, true) }}
+                    {{ conditionTest(test, [], true) }}
+                    {{ conditionTest(test, ['a'], false) }}
+                    {{ conditionTest(test, {}, true) }}
+                </tr>
+                <tr>
+                    {% set test = [] %}
+                    <td><b>[]</b></td>
+                    {{ conditionTest(test, '', false) }}
+                    {{ conditionTest(test, 0, false) }}
+                    {{ conditionTest(test, 123) }}
+                    {{ conditionTest(test, '0', false) }}
+                    {{ conditionTest(test, 'Text') }}
+                    {{ conditionTest(test, false) }}
+                    {{ conditionTest(test, true) }}
+                    {{ conditionTest(test, null, true) }}
+                    {{ conditionTest(test, []) }}
+                    {{ conditionTest(test, ['a']) }}
+                    {{ conditionTest(test, {}, true) }}
+                </tr>
+                <tr>
+                    {% set test = ['a'] %}
+                    <td><b>['a']</b></td>
+                    {{ conditionTest(test, '', false) }}
+                    {{ conditionTest(test, 0, false) }}
+                    {{ conditionTest(test, 123, false) }}
+                    {{ conditionTest(test, '0', false) }}
+                    {{ conditionTest(test, 'Text', false) }}
+                    {{ conditionTest(test, false, false) }}
+                    {{ conditionTest(test, true, true) }}
+                    {{ conditionTest(test, null, false) }}
+                    {{ conditionTest(test, [], false) }}
+                    {{ conditionTest(test, ['a'], true) }}
+                    {{ conditionTest(test, {}, false) }}
+                </tr>
+                <tr>
+                    {% set test = {} %}
+                    <td><b>{}</b></td>
+                    {{ conditionTest(test, '', false) }}
+                    {{ conditionTest(test, 0, false) }}
+                    {{ conditionTest(test, 123, false) }}
+                    {{ conditionTest(test, '0', false) }}
+                    {{ conditionTest(test, 'Text', false) }}
+                    {{ conditionTest(test, false, true) }}
+                    {{ conditionTest(test, true, false) }}
+                    {{ conditionTest(test, null, true) }}
+                    {{ conditionTest(test, [], true) }}
+                    {{ conditionTest(test, ['a'], false) }}
+                    {{ conditionTest(test, {}, true) }}
+                </tr>
+            </tbody>
+        </table>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="default">
+            Test for <code>value|default(defaultValue)</code>
+        </h2>
+
+        <p class="pt-example">
+            Normally we would assume that <code>value|default(defaultValue)</code> would return defaultValue if valus is falsy, but that's not the case.<br />
+        </p>
+        <p class="pt-example-small">
+            Implementation between JS and PHP TWIGs also are different. Default filter will return defaultValue if value is:
+        </p>
+
+        <ul class="example-list">
+            <li>JS - <code>empty string</code> or <code>null</code></li>
+            <li>PHP - <code>empty string</code>, <code>null</code>, <code class="reverse">false</code>, <code class="reverse">empty array</code> or <code class="reverse">empty object</code></li>
+        </ul>
+
+        <div class="example-legend">
+            <dl class="example-legend__primary">
+                <dt>Green background</dt>
+                <dd class="leading-trim text-color-heading text-small">Default filter returned expected value</dd>
+            </dl>
+            <dl class="example-legend__error">
+                <dt>Red background</dt>
+                <dd class="leading-trim text-color-heading text-small">Default filter didn't returned expected value</dd>
+            </dl>
+        </div>
+
+        <table class="example-table test-table mt-example">
+            <thead>
+                <tr>
+                    <th>Value</th>
+                    <th>&#x7B;&#x25; if test|default('XXX') &#x25;&#x7D;</th>
+                    <th>Output</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code class="simple">''</code></td>
+                    <td><code class="simple">''|default('XXX')</code></td>
+                    {{ conditionAssert(''|default('XXX')|json_encode, ''|default('XXX') == 'XXX', true, true, '"XXX"') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">0</code></td>
+                    <td><code class="simple">0|default('XXX')</code></td>
+                    {{ conditionAssert(0|default('XXX')|json_encode, 0|default('XXX') == 0, true, true, '0') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">123</code></td>
+                    <td><code class="simple">123|default('XXX')</code></td>
+                    {{ conditionAssert(123|default('XXX')|json_encode, 123|default('XXX') == 123, true, true, '123') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">'0'</code></td>
+                    <td><code class="simple">'0'|default('XXX')</code></td>
+                    {{ conditionAssert('0'|default('XXX')|json_encode, '0'|default('XXX') == '0', true, true, '"0"') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">'Text'</code></td>
+                    <td><code class="simple">'Text'|default('XXX')</code></td>
+                    {{ conditionAssert('Text'|default('XXX')|json_encode, 'Text'|default('XXX') == 'Text', true, true, '"Text"') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">false</code></td>
+                    <td><code class="simple">false|default('XXX')</code></td>
+                    {{ conditionAssert(false|default('XXX')|json_encode, false|default('XXX') == 'XXX', true, true, '"XXX"') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">true</code></td>
+                    <td><code class="simple">true|default('XXX')</code></td>
+                    {{ conditionAssert(true|default('XXX')|json_encode, true|default('XXX') == true, true, true, 'true') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">null</code></td>
+                    <td><code class="simple">null|default('XXX')</code></td>
+                    {{ conditionAssert(null|default('XXX')|json_encode, null|default('XXX') == 'XXX', true, true, '"XXX"') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">[]</code></td>
+                    <td><code class="simple">[]|default('XXX')</code></td>
+                    {{ conditionAssert([]|default('XXX')|json_encode, []|default('XXX') == 'XXX', true, true, '"XXX"') }}
+                </tr>
+                <tr>
+                    <td><code class="simple">['a']</code></td>
+                    <td><code class="simple">['a']|default('XXX')</code></td>
+                    {{ conditionAssert(['a']|default('XXX')|json_encode, ['a']|default('XXX') == 'XXX', false, false, "['a']") }}
+                </tr>
+                <tr>
+                    <td><code class="simple">{}</code></td>
+                    <td><code class="simple">{}|default('XXX')</code></td>
+                    {{ conditionAssert({}|default('XXX')|json_encode, {}|default('XXX') == 'XXX', true, true, '"XXX"') }}
+                </tr>
+            </tbody>
+        </table>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="isDefined">
+            Test for <code>value is defined</code>
+        </h2>
+
+        <p class="my-example">
+            There are no differences between JS and PHP implementation and it works as expected.
+        </p>
+
+        <div class="example-legend">
+            <dl class="example-legend__primary">
+                <dt>Green background</dt>
+                <dd class="leading-trim text-color-heading text-small">Passed</dd>
+            </dl>
+            <dl class="example-legend__error">
+                <dt>Red background</dt>
+                <dd class="leading-trim text-color-heading text-small">Failed</dd>
+            </dl>
+        </div>
+
+        {% set test = {isNull: null, isNumber: 0, isString: '', isTrue: true, isFalse: false} %}
+        <table class="example-table test-table mt-example">
+            <thead>
+                <tr>
+                    <th>Value</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code class="simple">{}</code></td>
+                    {{ conditionAssert('if test.unknown is defined', test.unknown is not defined, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">{isNull: null}</code></td>
+                    {{ conditionAssert('if test.isNull is defined', test.isNull is defined, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">{isNumber: 0}</code></td>
+                    {{ conditionAssert('if test.isNumber is defined', test.isNumber is defined, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">{isString: ''}</code></td>
+                    {{ conditionAssert('if test.isString is defined', test.isString is defined, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">{isTrue: ''}</code></td>
+                    {{ conditionAssert('if test.isTrue is defined', test.isTrue is defined, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">{isFalse: ''}</code></td>
+                    {{ conditionAssert('if test.isFalse is defined', test.isFalse is defined, null, true) }}
+                </tr>
+            </tbody>
+        </table>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="isIterable">
+            Test for <code>value is iterable</code>
+        </h2>
+
+        <div class="example-legend">
+            <dl class="example-legend__primary">
+                <dt>Green background</dt>
+                <dd class="leading-trim text-color-heading text-small">Passed</dd>
+            </dl>
+            <dl class="example-legend__error">
+                <dt>Red background</dt>
+                <dd class="leading-trim text-color-heading text-small">Failed</dd>
+            </dl>
+        </div>
+
+        {% set testIterableEmptyArray = [] %}
+        {% set testIterableEmptyObject = {} %}
+        {% set testIterableEmptyArray = ['a'] %}
+        {% set testIterableEmptyObject = { a: 1 } %}
+        {% set testIterableBoolean = true %}
+        {% set testIterableNull = null %}
+        {% set testIterableString = 'string' %}
+        <table class="example-table test-table mt-example">
+            <thead>
+                <tr>
+                    <th>Value</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code class="simple">[]</code></td>
+                    {{ conditionAssert('if [] is iterable', testIterableEmptyArray is iterable, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">{}</code></td>
+                    {{ conditionAssert('if {} is iterable', testIterableEmptyObject is iterable, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">['a']</code></td>
+                    {{ conditionAssert("if ['a'] is iterable", testIterableEmptyArray is iterable, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">{ a: 1 }</code></td>
+                    {{ conditionAssert('if { a: 1 } is iterable', testIterableEmptyObject is iterable, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">true</code></td>
+                    {{ conditionAssert('if true is not iterable', testIterableBoolean is not iterable, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">null</code></td>
+                    {{ conditionAssert('if null is not iterable', testIterableNull is not iterable, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">'string'</code></td>
+                    {{ conditionAssert("if 'string' is not iterable", testIterableString is not iterable, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">exampleNews.hasMore</code></td>
+                    {{ conditionAssert('if exampleNews.hasMore is not iterable', exampleNews.hasMore is not iterable, null, true) }}
+                </tr>
+                <tr>
+                    <td><code class="simple">exampleNews.list</code></td>
+                    {{ conditionAssert('if exampleNews.list is iterable', exampleNews.list is iterable, null, true) }}
+                </tr>
+            </tbody>
+        </table>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="output">
+            Output of <code>{{ '{{' }} value {{ '}}' }}</code>
+        </h2>
+
+        <table class="example-table test-table mt-example">
+            <thead>
+                <tr>
+                    <th>Value</th>
+                    <th width="90%"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code class="simple">[]</code></td>
+                    <td><div class="test-diff">
+                        <span class="test-ok" data-type="JS"><span>{{ [] }}</span></span>
+                        <span class="test-fail" data-type="PHP"><span>Error is thrown</span></span>
+                    </div></td>
+                </tr>
+                <tr>
+                    <td><code class="simple">{}</code></td>
+                    <td><div class="test-diff">
+                        <span class="test-ok" data-type="JS"><span>{{ {} }}</span></span>
+                        <span class="test-fail" data-type="PHP"><span>Error is thrown</span></span>
+                    </div></td>
+                </tr>
+                <tr>
+                    <td><code class="simple">['a']</code></td>
+                    <td><div class="test-diff">
+                        <span class="test-ok" data-type="JS"><span>{{ ['a'] }}</span></span>
+                        <span class="test-fail" data-type="PHP"><span>Error is thrown</span></span>
+                    </div></td>
+                </tr>
+                <tr>
+                    <td><code class="simple">{ a: 1 }</code></td>
+                    <td><div class="test-diff">
+                        <span class="test-ok" data-type="JS"><span>{{ { a: 1 } }}</span></span>
+                        <span class="test-fail" data-type="PHP"><span>Error is thrown</span></span>
+                    </div></td>
+                </tr>
+                <tr>
+                    <td><code class="simple">true</code></td>
+                    <td><div class="test-diff">
+                        <span class="test-ok" data-type="JS"><span>{{ true }}</span></span>
+                        <span class="test-fail" data-type="PHP"><span>1</span></span>
+                    </div></td>
+                </tr>
+                <tr>
+                    <td><code class="simple">false</code></td>
+                    <td class="test-ok">{{ false }}</td>
+                </tr>
+                <tr>
+                    <td><code class="simple">null</code></td>
+                    <td class="test-ok">{{ null }}</td>
+                </tr>
+                <tr>
+                    <td><code class="simple">'string'</code></td>
+                    <td class="test-ok">{{ 'string' }}</td>
+                </tr>
+                <tr>
+                    <td><code class="simple">0</code></td>
+                    <td class="test-ok">{{ 0 }}</td>
+                </tr>
+                <tr>
+                    <td><code class="simple">123</code></td>
+                    <td class="test-ok">{{ 123 }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/test-twig.css") }}">
+{% endblock %}

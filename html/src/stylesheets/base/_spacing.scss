@@ -1,0 +1,77 @@
+@import 'mixins/helpers/adaptive-value';
+@import 'mixins/helpers/responsive-value';
+
+:root {
+    // Scale can be used to change icon scale if some breakpoint is a % of another breakpoint,
+    // eg. from md to xxl all UI just scales
+    @each $item in $scaled {
+        $cssVariableName: map-get($item, cssVariableName);
+        #{ $cssVariableName }-px: 1px;
+        #{ $cssVariableName }-rem: 1rem;
+
+        // em is relative to text size which already scales, so we don't scale 'em' units
+        #{ $cssVariableName }-em: 1em;
+    }
+
+    // Spacing CSS variable
+    #{ --spacing }: adaptive-value($spacing-css-variable);
+
+    // Scale none CSS variables
+    #{ --scale-none-px }: 1px;
+    #{ --scale-none-rem }: 1rem;
+
+    // Make scale CSS variables responsive
+    @each $item in $scaled {
+        @if map-has-key($item, scaleFrom) and map-has-key($item, scaleTo) {
+            $breakpointFrom: map-get($item, breakpointFrom);
+            $breakpointTo: map-get($item, breakpointTo);
+            $scaleFrom: map-get($item, scaleFrom);
+            $scaleTo: map-get($item, scaleTo);
+            $cssVariableName: map-get($item, cssVariableName);
+
+            @include media-breakpoint(#{$breakpointFrom}-up) {
+                @include media-breakpoint(if($breakpointTo == 'xxxl', 'xs-up', '#{$breakpointTo}-down')) {
+                    $breakpointNameNext: get-next-breakpoint-name($breakpointTo);
+
+                    #{ $cssVariableName }-px: responsive-value($breakpointFrom, $breakpointNameNext, 1px * $scaleFrom, 1px * $scaleTo);
+                    #{ $cssVariableName }-rem: responsive-value($breakpointFrom, $breakpointNameNext, 1rem * $scaleFrom, 1rem * $scaleTo);
+                }
+            }
+        }
+    }
+}
+
+/*
+ * Media breakpoint properties
+ * Used by adaptive-value function which is internally used by margins / paddings
+ * We tell postcss to ignore it to prevent postcss from removing white space from ": ;"
+ *
+ * 1. We use @media to prevent this definition from being moved by cssnano
+ * 2. We use additional media query to prevent this definition from being merged with other media queries
+ */
+
+@media all and (min-width: 1px) {
+    // 1.
+    :root {
+        @each $breakpoint in $media-breakpoints {
+            @if $breakpoint != 'xs' {
+                --#{ $breakpoint }: ;
+                --n-#{ $breakpoint }: initial;
+            }
+        }
+    }
+}
+
+@each $breakpoint in $media-breakpoints {
+    @if $breakpoint != 'xs' {
+        @include media-breakpoint(#{$breakpoint}-up) {
+            // 2.
+            @include media-breakpoint('min-width:1px') {
+                :root {
+                    --n-#{ $breakpoint }: ;
+                    --#{ $breakpoint }: initial;
+                }
+            }
+        }
+    }
+}

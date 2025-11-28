@@ -1,0 +1,40 @@
+{% raw %}
+<div
+    class="carousel carousel--md-up carousel--not-ready"
+    data-plugin="carousel"
+    data-carousel-enable-mq="md-up"
+    data-carousel-slides-per-view="1"
+    data-carousel-effects="fade"
+>
+    <div class="carousel__list"
+        data-plugin="cursor"
+    >
+
+        <div class="cursor cursor--arrow js-cursor-button">
+            {{ button({
+                class: 'btn--primary btn--square cursor__button cursor__button--left',
+                element: 'span',
+                icon: {
+                    id: 'example-arrow-left',
+                    width: 20,
+                    height: 20,
+                }
+            }) }}
+            {{ button({
+                class: 'btn--primary btn--square cursor__button cursor__button--right',
+                element: 'span',
+                icon: {
+                    id: 'example-arrow',
+                    width: 20,
+                    height: 20,
+                }
+            }) }}
+        </div>
+        <ul class="carousel__list__inner js-carousel-list">
+
+            ...
+
+        </ul>
+    </div>
+</div>
+{% endraw %}

@@ -1,0 +1,41 @@
+/**
+ * Error message / Warning
+ */
+
+.example-error,
+.example-warn,
+.example-info {
+    --example-error-color: currentColor;
+    padding: var(--spacing-example);
+    border-radius: 5px;
+
+    color: var(--example-error-color);
+    border: 1px solid var(--example-error-color);
+
+    a {
+        color: currentColor;
+        text-decoration: underline;
+
+        @include link-hover() {
+            color: currentColor;
+            text-decoration: none;
+        }
+    }
+
+    code.simple {
+        background: var(--example-error-color);
+        color: #fff;
+    }
+}
+
+.example-error {
+    --example-error-color: #d9534f;
+}
+
+.example-warn {
+    --example-error-color: #d48100;
+}
+
+.example-info {
+    --example-error-color: #0091ff;
+}

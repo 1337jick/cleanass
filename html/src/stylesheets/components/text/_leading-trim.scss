@@ -1,0 +1,25 @@
+@import 'mixins/helpers/leading-trim';
+
+/**
+ * Text leading trim
+ *
+ * Crop top and bottom of the text so that letters are aligned with container element
+ * boundaries
+ */
+
+%leading-trim-base {
+    @include leading-trim-base();
+}
+%leading-trim-unset {
+    @include leading-trim-unset();
+}
+
+.leading-trim {
+    @extend %leading-trim-base;
+}
+
+// Leading trim doesn't work on `display: inline` elements, force
+// inline-block, but with very low selector specificity
+:is(a, span, i, em, b, strong):where(.leading-trim) {
+    display: inline-block;
+}

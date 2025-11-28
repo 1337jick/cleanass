@@ -1,0 +1,94 @@
+@import 'mixins/components/container';
+
+/**
+ * Container elements which wrap most of the content
+ *
+ * @example
+ *   <div class="container">
+ *     ...
+ *   </div>
+ */
+
+%container-reset {
+    margin-left: auto;
+    margin-right: auto;
+
+    // Content should be relative to container
+    position: relative;
+
+    // IE11 centering fix
+    width: 100%;
+
+    // Max width
+    max-width: var(--container-max-width);
+    padding-left: var(--container-h-padding-left);
+    padding-right: var(--container-h-padding-right);
+
+    // Prevent margin collapsing
+    &:before,
+    &:after {
+        content: ' ';
+        display: table;
+    }
+}
+
+/**
+ * Set CSS variables
+ */
+%container-set-vars {
+    // --grid-col column size depends on container max-width and paddings
+    @extend %grid-set-col-size;
+
+    // --container-content-width
+    --container-content-width: calc(min(var(--vw100), var(--container-max-width)) - var(--container-h-padding-left) - var(--container-h-padding-right));
+}
+
+:root {
+    // CSS variable defaults for .container-... classnames
+    --container-max-width: var(--vw100);
+    --container-content-width: var(--vw100);
+    --container-h-padding-left: 0px;
+    --container-h-padding-right: 0px;
+
+    // Add 'env(safe-area-inset-...)'
+    // This can cause issues on landscape mobile phone if there is max-width
+    // @supports (padding-left: env(safe-area-inset-left)) {
+    //     --container-h-padding-left: env(safe-area-inset-left);
+    //     --container-h-padding-right: env(safe-area-inset-right);
+    // }
+}
+
+.container {
+    @include containers($containers);
+    @include containers-css-vars($containers);
+
+    // Reset paddings, margins, etc.
+    @include media-breakpoint(print) {
+        @include containers-print($containers);
+    }
+}
+
+/**
+ * Content, which is larger than container element and takes 100% width of
+ * the viewport
+ *
+ * @example
+ *     <div class="container">
+ *         <div class="full-width">
+ *             ...
+ *         </div>
+ *     </div>
+ *     <div class="container-h container-v">
+ *             ...
+ *     </div>
+ */
+
+.full-width {
+    position: relative;
+    left: 50%;
+    right: 50%;
+
+    width: var(--vw100);
+    margin-left: -50vw;
+    margin-right: -50vw;
+}

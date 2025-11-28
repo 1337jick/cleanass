@@ -1,0 +1,29 @@
+<div
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "fadeIn"},
+        "changeHide": {"name": "fadeOut"},
+        "show": {"name": "fadeIn"},
+        "hide": {"name": "fadeOut"}
+    }'
+    data-content-animation-plugins="controller events counter"
+    data-content-animation-link-event="hover"
+    data-content-animation-link-hover-default="{{ (items|first).id }}"
+>
+    <div class="content-animation">
+        {% for item in items %}
+            <div
+                {# ID of the item #}
+                data-content-animation-item="{{ item.id }}"
+
+                {# Classname, only first item visible #}
+                class="{{ loop.first ? '' : 'is-hidden' }} ui-background"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                <p>{{ item.textShort }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include 'examples/partials/example-content-animation/navigation-links-index.twig' with { items: items } %}
+</div>

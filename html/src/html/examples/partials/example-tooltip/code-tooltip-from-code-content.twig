@@ -1,0 +1,12 @@
+{% raw %}
+{% set tooltip %}
+    I'm <b><em>a tooltip</em></b> element
+{% endset %}
+
+<div
+    data-plugin="tooltip"
+    data-tooltip-content="{{ tooltip|escape('html_attr') }}"
+>
+    Trigger<br> element
+</div>
+{% endraw %}

@@ -1,0 +1,153 @@
+{% extends 'examples/layouts/example.twig' %}
+
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+
+
+{% set examplePageConfig = {
+    title: 'Protected link',
+    themed: false,
+    dependencies: [
+        'javascripts/components/protected-link.js',
+        'stylesheets/components/form/_recaptcha.scss',
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <p class="mb-example leading-trim">
+            Modes for <code class="simple">data-protected-link-mode="..."</code>:<br />
+            - <code class="simple">captcha</code> - performs invisible cpatcha, default<br />
+            - <code class="simple">post</code> - sends AJAX POST request
+        </p>
+
+
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Link with <code class="simple">captcha</code> mode
+        </h2>
+
+        <p>
+            In <code class="simple">captcha</code> mode <code class="simple">protectedLink</code> plugin performs invisible captcha validation before allowing user to download a file.<br />
+            Validation is performed when user clicks the link.<br />
+            After validation to the link href is added <code class="simple">?g-recaptcha-token=...</code> token.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-protected-link/code-link.twig', {
+                highlight: [[4, 5]],
+            }) }}
+
+            <div class="example-preview example-preview--no-label">
+                <a
+                    download
+                    href="{{ asset('/assets/images/media/example-images/stock-landscape@xxxl.webp') }}"
+                    data-plugin="protectedLink"
+                    data-recaptcha3-key="{{ google_captcha3_site_key }}"
+                >
+                    Download image
+                </a>
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Button
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-protected-link/code-button.twig', {
+                highlight: [[6, 7]],
+            }) }}
+
+            <div class="example-preview example-preview--no-label">
+                {{ button({
+                    class: 'btn--primary',
+                    download: true,
+                    href: asset('/assets/images/media/example-images/stock-landscape@xxxl.webp'),
+                    text: 'Download image',
+                    'data-plugin': 'protectedLink',
+                    'data-recaptcha3-key': google_captcha3_site_key,
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Link with <code class="simple">post</code> mode
+        </h2>
+
+        <p>
+            In <code class="simple">post</code> mode AJAX POST request is sent and backend returns URL for the link
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-protected-link/code-post-link.twig', {
+                    highlight: [[5, 7]],
+                }) }}
+                <p>Server response:</p>
+                {{ includeCodeFile('examples/partials/example-protected-link/code-post-link-response.twig') }}
+            </div>
+
+            <div class="example-preview example-preview--no-label">
+                <a
+                    download
+                    tabindex="0"
+                    role="button"
+                    data-plugin="protectedLink"
+                    data-protected-link-mode="post"
+                    data-protected-link-url="/assets/json/protected-link.json"
+                >
+                    Download image
+                </a>
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Link with <code class="simple">post</code> mode data
+        </h2>
+
+        <p>
+            All additional <code class="simple">data-protected-link-...="..."</code> attributes will be sent as AJAX request POST data
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-protected-link/code-post-link-data.twig', {
+                    highlight: [[8, 9]],
+                }) }}
+
+                <p>POST data:</p>
+                {{ includeCodeFile('examples/partials/example-protected-link/code-post-link-post-data.twig') }}
+            </div>
+
+            <div class="example-preview example-preview--no-label">
+                <a
+                    download
+                    tabindex="0"
+                    role="button"
+                    data-plugin="protectedLink"
+                    data-protected-link-mode="post"
+                    data-protected-link-url="/assets/json/protected-link.json"
+                    data-protected-link-id="1234"
+                    data-protected-link-tel="+123 4567890"
+                >
+                    Download image
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-protected-link.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-protected-link.js") }}"></script>
+{% endblock %}

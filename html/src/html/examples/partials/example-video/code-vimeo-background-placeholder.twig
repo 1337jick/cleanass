@@ -1,0 +1,14 @@
+{% raw %}
+{% from 'macros/video-vimeo.twig' import backgroundVideoVimeo %}
+
+{{ backgroundVideoVimeo('https://player.vimeo.com/video/652425353', {
+    width: 640,
+    height: 360,
+    placeholder: {
+        xs: '/assets/images/media/example-images/stock-landscape@xs.webp',
+        md: '/assets/images/media/example-images/stock-landscape@md.webp',
+        xxl: '/assets/images/media/example-images/stock-landscape@xxl.webp',
+        xxxl: '/assets/images/media/example-images/stock-landscape@xxxl.webp',
+    },
+}) }}
+{% endraw %}

@@ -1,0 +1,137 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Loading list with Ajax example',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/ajax-list': 'Docs / Components and plugins / AJAX loaded lists',
+    },
+    links: [
+        { href: '#ajaxlist', title: 'Ajax list' },
+        { href: '#load-more', title: 'Load more' },
+        { href: '#counter', title: 'Counter' },
+        { href: '#filters', title: 'Filters' },
+        { href: '#no-results', title: 'No results' },
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <h2 class="h2 leading-trim mb-example" id="ajaxlist">
+            Ajax loaded list, eg. News list
+        </h2>
+
+        {{ includeCodeFile('examples/partials/example-ajaxlist/code-main.twig', {
+            tooltips: [
+                {
+                    line: [6, 6],
+                    char: [16, 29],
+                    text: 'Classname which fades out the list when loading',
+                },
+                {
+                    line: [6, 6],
+                    char: [30, 42],
+                    text: 'List element to which items are added',
+                },
+            ],
+        }) }}
+
+        <h3 class="h4 my-example" id="load-more">
+            "Load more" button
+        </h3>
+
+        {{ includeCodeFile('examples/partials/example-ajaxlist/code-load-more.twig', {
+            highlight: [[8, 12]],
+        }) }}
+
+        <h3 class="h4 my-example" id="counter">
+            Counter
+        </h3>
+
+        {{ includeCodeFile('examples/partials/example-ajaxlist/code-counter.twig', {
+            highlight: [[8, 16]]
+        }) }}
+
+        <div class="example-preview">
+            <div
+                data-plugin="ajaxlist"
+                data-ajaxlist-endpoint="/assets/json/ajaxlist-example.json"
+                data-ajaxlist-endpoint-method="GET"
+            >
+
+                <h2 class="h3 js-ajax-list-counter">
+                    Items: 4 / 100
+
+                    <script type="text/template">
+                        Items: <%- offset %> / <%- total %>
+                    </script>
+                </h2>
+
+                <ol class="my-example ajaxlist-list js-ajax-list">
+                    {# Server-side template #}
+                    <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+                    <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+                    <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+                    <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+
+                    {# Client-side template #}
+                    <script type="text/template">
+                        <li><a href="mailto:<%- email %>"><%- name %></a></li>
+                    </script>
+                </ol>
+
+                {{ button({
+                    class: 'btn--primary js-load-more',
+                    text: 'Load more',
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="filters">
+            List with filters
+        </h2>
+
+        <p class="my-example">
+            List with old items being removed + auto submit on filter change
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-ajaxlist/code-filters.twig', {
+                highlight: [[5, 6], [8, 23]],
+            }) }}
+            <div class="example-preview">
+                {% include '/examples/partials/example-ajaxlist/preview-filters.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="no-results">
+            No results message
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-ajaxlist/code-no-results.twig', {
+                highlight: [[10, 14]],
+            }) }}
+            <div class="example-preview">
+                {% include '/examples/partials/example-ajaxlist/preview-no-results.twig' %}
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-form.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-ajaxlist.js") }}"></script>
+{% endblock %}

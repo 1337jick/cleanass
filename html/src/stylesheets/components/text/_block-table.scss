@@ -1,0 +1,19 @@
+/**
+ * Table styles
+ */
+
+.text table:where(:not(.mobile-table)) {
+    // Overwrite attributes
+    width: 100% !important;
+    border-collapse: collapse;
+
+    th {
+        // Overwrite attributes
+        border: 0;
+        text-align: left;
+    }
+    td {
+        border: 0;
+        border-top: 1px solid color-use(line);
+    }
+}

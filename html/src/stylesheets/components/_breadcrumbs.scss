@@ -1,0 +1,63 @@
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: adaptive-value(
+        (
+            xs: 6px,
+            md: 8px,
+        )
+    );
+
+    &__item {
+        // Align text and "/" symbol
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        gap: adaptive-value(
+            (
+                xs: 6px,
+                md: 8px,
+            )
+        );
+
+        // We add "/" after each item, except for last item
+        // But we add to first item in case that's only item in breadcrumb list (this is design thing, change if needed)
+        // NOTE: this is an alternative to using breadcrumbs__item__divider element
+        // &:not(:last-child):after,
+        // &:first-child:after {
+        //     content: '/';
+        // }
+
+        // Link specific styles, only if we don't use a button
+        &__link {
+        }
+
+        // Text specific styles
+        &__text,
+        .breadcrumbs__item--disabled &__link {
+            color: color-use(text);
+        }
+
+        // Divider element
+        &__divider {
+        }
+    }
+
+    // Shrink item, needed for ellipsis to work
+    &__item--shrink {
+        flex-shrink: 1;
+        min-width: 0;
+
+        .breadcrumbs__item__link {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+    }
+
+    // Disabled items, links exists, but user sees it as a text
+    &__item--disabled {
+        pointer-events: none;
+    }
+}

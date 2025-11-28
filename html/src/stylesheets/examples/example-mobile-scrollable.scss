@@ -1,0 +1,13 @@
+/*
+ * Example mobile scrollable styles
+ */
+
+@import 'imports';
+
+@import 'components/mobile-scrollable';
+
+.example-mobile-scrollable {
+    .mobile-scrollable__item {
+        background: color-use(heading, 0.05);
+    }
+}

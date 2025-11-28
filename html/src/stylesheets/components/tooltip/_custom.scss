@@ -1,0 +1,41 @@
+/**
+ * Tooltip customizable styles, overwrite as needed
+ *
+ * Styling is done on .tooltip__content because .tooltip element
+ * is positioned using JS and doesn't allow custom transform styles.
+ */
+
+.tooltip {
+    #{ --tooltip-background }: color-use(background);
+    #{ --tooltip-color }: color-use(heading);
+
+    // Arrow
+    #{ --tooltip-arrow-width }: scaled(10px);
+    #{ --tooltip-arrow-height }: scaled(5px);
+    #{ --tooltip-arrow-background }: var(--tooltip-background);
+
+    // Distance between trigger and tooltip
+    #{ --tooltip-distance }: scaled(10px);
+
+    // Movement distance when tooltip is shown / hidden
+    #{ --tooltip-animation-distance }: scaled(10px);
+
+    // Other styles
+    #{ --tooltip-padding }: scaled(10px);
+    #{ --tooltip-border-radius }: scaled(5px);
+    #{ --tooltip-shadow }: 0 10px 20px 0 rgba(0, 0, 0, 0.15), 0 5px 10px 0 rgba(0, 0, 0, 0.15);
+}
+
+/**
+ * Popover modifier for toolip, overwrite as needed
+ */
+
+.tooltip--popover {
+    // #{ --tooltip-background }: color-use(background);
+    // #{ --tooltip-color }: color-use(heading);
+    // #{ --tooltip-arrow-width }: scaled(10px);
+    // #{ --tooltip-arrow-height }: scaled(5px);
+    // #{ --tooltip-distance }: scaled(10px);
+    // #{ --tooltip-padding }: scaled(10px);
+    // #{ --tooltip-border-radius }: scaled(5px);
+}

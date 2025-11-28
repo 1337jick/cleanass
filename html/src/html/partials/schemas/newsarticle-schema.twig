@@ -1,0 +1,61 @@
+{% set newsarticle_schema = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": name,
+    "description": description,
+    "inLanguage": app.request.locale,
+    "url": url,
+    "author": {
+        "@context": "https://schema.org",
+        "@id": host ~ "/#organization",
+        "@type": "Organization",
+        "name": organization.name,
+        "logo": host ~ '/assets/manifest/mstile-150x150.png',
+        "url": host
+    },
+    "publisher": {
+        "@context": "https://schema.org",
+        "@id": host ~ "/#organization",
+        "@type": "Organization",
+        "logo": host ~ '/assets/manifest/mstile-150x150.png',
+        "name": organization.name,
+        "url": host
+    },
+    "keywords": "",
+    "mainEntityOfPage": {
+        "@context": "https://schema.org",
+        "@id": url,
+        "@type": "WebPage"
+    },
+    "isAccessibleForFree": true,
+    "potentialAction": {
+        "@context": "https://schema.org",
+        "@type": "ReadAction",
+        "target": url
+    }
+} %}
+
+{% if image|default(null) %}
+    {% set newsarticle_schema = newsarticle_schema|merge({
+        image: {
+            "@context": "https://schema.org",
+            "@type": "ImageObject",
+            "url": image
+        }
+    }) %}
+{% endif %}
+
+{% if datePublished|default(null) %}
+    {% set newsarticle_schema = newsarticle_schema|merge({
+        datePublished: datePublished
+    }) %}
+{% endif %}
+{% if dateModified|default(null) %}
+    {% set newsarticle_schema = newsarticle_schema|merge({
+        dateModified: dateModified
+    }) %}
+{% endif %}
+
+<script type="application/ld+json">
+    {{ newsarticle_schema|json_encode|raw }}
+</script>

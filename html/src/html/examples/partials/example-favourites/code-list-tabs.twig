@@ -1,0 +1,35 @@
+{% raw %}
+<div
+    data-plugin="tabs favouriteList"
+    data-favourite-list-endpoint="/assets/json/favourite-list-tabs.json"
+>
+    ...
+
+    {# Tab content 1 #}
+    <div
+        class="tabs-contents__content ui-background"
+        id="tab-1"
+        role="tabpanel"
+        aria-hidden="false"
+    >
+        {# List of items #}
+        {# Initially should be hidden only if there is loading screen or empty message #}
+        {# Items matching "data-favourite-list-filter" will be added #}
+        <ul
+            class="js-favourite-list-list is-hidden"
+            data-favourite-list-filter='{"isServiceApartment": false}'
+        >
+            ...
+        </ul>
+
+        {# Optional. Message for empty list #}
+        ...
+
+        {# Optional. Spinner / message shown while loading #}
+        ...
+    </div>
+
+    {# Tab content 2 #}
+    ...
+</div>
+{% endraw %}

@@ -1,0 +1,92 @@
+// Re-using existing spacing CSS variables
+$spacing-fallback: $spacing-css-variable;
+
+
+/**
+ * Outdated browser message
+ * - We can't use --spacing, --col, adaptive-value, scaled, etc. because CSS variables are not supported in outdated browsers
+ */
+
+.browser-message {
+    // Theme styles, we must use colors directly from $color-design-system
+    background: map-get($color-design-system, white);
+
+    // Text styles
+    color: map-get($color-design-system, gray);
+    @include text--size-fallback($text-p2);
+
+    // Vertically center content
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+
+    // Header styles
+    &__header {
+    }
+
+    // Main content styles
+    &__content {
+    }
+
+    // Text container styles
+    &__text {
+    }
+
+    // Heading styles
+    &__text-title {
+        color: map-get($color-design-system, black);
+
+        // Text size
+        @include text--size-fallback($text-h2);
+        @include leading-trim--fallback($text-p2);
+    }
+
+    // Text styles
+    &__text-text {
+        @include leading-trim--fallback($text-p2);
+    }
+
+    // "Proceed" button styles
+    &__button {
+    }
+
+    // Browser link styles
+    &__link {
+        color: map-get($color-design-system, turquoise);
+        border: 1px solid map-get($color-design-system, gray);
+    }
+
+    // Set paddings, margins, etc.
+    // $spacing is a px value
+    // Go through all possible breakpoints
+    @each $breakpoint, $spacing in $spacing-fallback {
+        @include media-breakpoint('#{ $breakpoint }-up') {
+
+            // Apply spacings where needed
+            &__header {
+                padding: $spacing;
+            }
+            &__content {
+                padding-left: $spacing;
+                padding-right: $spacing;
+                padding-bottom: $spacing;
+            }
+
+        }
+    }
+
+    // Desktop & tablet specific styles
+    @include media-breakpoint(md-up) {
+        // Text styles for desktop
+        @include text--size-fallback($text-p2);
+
+        &__text-title {
+            @include text--size-fallback($text-h1);
+            @include leading-trim--fallback($text-h1);
+        }
+        &__text-text {
+            @include leading-trim--fallback($text-p2);
+        }
+    }
+}

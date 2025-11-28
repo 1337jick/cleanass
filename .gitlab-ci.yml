@@ -1,0 +1,220 @@
+include:
+  - project: 'Internal/Templates'
+    ref: main
+    file:
+      - '/Templates/ai_review.yml'
+      - '/Templates/html_validator.yml'
+
+stages:
+  # - .pre
+  - build
+  - test
+  - performance
+
+default:
+  image: git.videinfra.net:5050/valters/vig81-node16:latest
+  retry:
+    max: 2
+    when:
+      - 'runner_system_failure'
+      - 'stuck_or_timeout_failure'
+      - 'scheduler_failure'
+      - 'api_failure'
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+
+variables:
+  FF_TIMESTAMPS: true
+  DOCKER_HOST: tcp://docker:2375/
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  RSYNC_EXCLUDES: --exclude .npm --exclude .git --exclude public/uploads --exclude protected_storage --exclude var/uploads --exclude html/node_modules --exclude public/media
+  SITESPEED_URL: 'https://$CI_PROJECT_NAME.uat.videinfra.net'
+  SITESPEED_VERSION: 'latest'
+  SITESPEED_OPTIONS: '-n 2 -d 1 --browsertime.requestheader vigperformance:8354g3g34tsdf urls.txt'
+  SITESPEED_IMAGE: sitespeedio/sitespeed.io
+
+# vendor_security_check:
+#   stage: .pre
+#   image: php:8.1-cli
+#   tags:
+#     - aws
+#   rules:
+#     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+#     - if: $CI_PIPELINE_SOURCE == 'schedule'
+#     - if: $CI_PIPELINE_SOURCE == 'web'
+#     - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_NAME == "main"
+#     - if: $CI_PIPELINE_SOURCE == 'pipeline'
+#   script:
+#     - curl -sS https://get.symfony.com/cli/installer | bash
+#     - /root/.symfony5/bin/symfony check:security
+
+# Build section for website-starter HTML only
+deploy_ab:
+  stage: build
+  interruptible: true
+  only:
+    - master
+  before_script:
+    - 'which ssh-agent || ( apt-get install -qq openssh-client )'
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY_DEV" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - touch ~/.ssh/config
+    - touch ~/.ssh/known_hosts
+    - chmod -R 400 ~/.ssh
+    - echo $DEV_HOST
+    - ssh-keyscan $DEV_HOST >> ~/.ssh/known_hosts
+    - '[[ -f /.dockerinit ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+    - rm -f .env.local
+    - umask 002
+  script:
+    - mv .env.local.ab .env.local
+    - npm --prefix=$(pwd)/html install
+    - npm --prefix=$(pwd)/html/ run production
+    - rsync -rz --delete $RSYNC_EXCLUDES $(pwd)/ deployer@$DEV_HOST:/var/www/vhosts/ab/$CI_PROJECT_NAME.ab.videinfra.net
+  tags:
+    - aws
+
+# Build section
+# deploy_ab:
+#   stage: build
+#   interruptible: true
+#   only:
+#     - symfony
+#   before_script:
+#     - 'which ssh-agent || ( apt-get install -qq openssh-client )'
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY_DEV" | tr -d '\r' | ssh-add -
+#     - mkdir -p ~/.ssh
+#     - touch ~/.ssh/config
+#     - touch ~/.ssh/known_hosts
+#     - chmod -R 400 ~/.ssh
+#     - echo $DEV_HOST
+#     - ssh-keyscan $DEV_HOST >> ~/.ssh/known_hosts
+#     - '[[ -f /.dockerinit ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+#     - rm -f .env.local
+#   script:
+#     - mv .env.local.ab .env.local
+#     - mv .env.test.local.ab .env.test.local
+#     - COMPOSER_MEMORY_LIMIT=-1 composer install --prefer-dist --no-interaction --optimize-autoloader
+#     - bin/console d:s:u --dump-sql --force --env=prod
+#     - bin/console $CI_PROJECT_NAME:import
+#     - bin/console octave:sitemap:generate
+#     - vendor/bin/phpunit --testdox --debug --verbose --log-junit report.xml --configuration=phpunit.xml.dist tests/
+#     - npm --prefix=$(pwd)/html install
+#     - npm --prefix=$(pwd)/html/ run production
+#     - rm -rf var/cache/*
+#     - rsync -rz --delete $RSYNC_EXCLUDES $(pwd)/ deployer@$DEV_HOST:/var/www/vhosts/ab/$CI_PROJECT_NAME.ab.videinfra.net
+#     - bin/console octave:tools:clear-cache --force
+#   artifacts:
+#     reports:
+#       junit: report.xml
+#     paths:
+#       - var/log/*.log
+#     when: on_failure
+#   tags:
+#     - aws
+
+# Build section
+deploy_uat:
+  stage: build
+  interruptible: true
+  only:
+    - uat
+  before_script:
+    - 'which ssh-agent || ( apt-get install -qq openssh-client )'
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY_DEV" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - touch ~/.ssh/config
+    - touch ~/.ssh/known_hosts
+    - chmod -R 400 ~/.ssh
+    - ssh-keyscan $DEV_HOST >> ~/.ssh/known_hosts
+    - '[[ -f /.dockerinit ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+    - rm -f .env.local
+    - umask 002
+  script:
+    - mv .env.local.uat .env.local
+    - mv .env.test.local.uat .env.test.local
+    - COMPOSER_MEMORY_LIMIT=-1 composer install --prefer-dist --no-interaction --optimize-autoloader
+    - bin/console d:s:u --dump-sql --force --env=prod
+    - bin/console $CI_PROJECT_NAME:import
+    - bin/console octave:sitemap:generate
+    - npm --prefix=$(pwd)/html install
+    - npm --prefix=$(pwd)/html/ run production
+    - rm -rf var/cache/*
+    - rsync -rz --delete $RSYNC_EXCLUDES $(pwd)/ deployer@$DEV_HOST:/var/www/vhosts/uat/$CI_PROJECT_NAME.uat.videinfra.net
+    - bin/console octave:tools:clear-cache --force
+  artifacts:
+    reports:
+      junit: report.xml
+    paths:
+      - var/log/*.log
+    when: on_failure
+  tags:
+    - aws
+
+# Build section
+deploy_test:
+  stage: build
+  interruptible: true
+  only:
+    - test
+  before_script:
+    - 'which ssh-agent || ( apt-get install -qq openssh-client )'
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY_DEV" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - touch ~/.ssh/config
+    - touch ~/.ssh/known_hosts
+    - chmod -R 400 ~/.ssh
+    - ssh-keyscan $DEV_HOST >> ~/.ssh/known_hosts
+    - '[[ -f /.dockerinit ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+    - rm -f .env.local
+    - umask 002
+  script:
+    - mv .env.local.test .env.local
+    - mv .env.test.local.test .env.test.local
+    - COMPOSER_MEMORY_LIMIT=-1 composer install --prefer-dist --no-interaction --optimize-autoloader
+    - bin/console d:s:u --dump-sql --force --env=prod
+    - bin/console $CI_PROJECT_NAME:import
+    - bin/console octave:sitemap:generate
+    - npm --prefix=$(pwd)/html install
+    - npm --prefix=$(pwd)/html/ run production
+    - rm -rf var/cache/*
+    - rsync -rz --delete $RSYNC_EXCLUDES $(pwd)/ deployer@$DEV_HOST:/var/www/vhosts/test/$CI_PROJECT_NAME.test.videinfra.net
+    - bin/console octave:tools:clear-cache --force
+  artifacts:
+    reports:
+      junit: report.xml
+    paths:
+      - var/log/*.log
+    when: on_failure
+  tags:
+    - aws
+
+performance:
+  stage: performance
+  image: git.videinfra.net:5050/valters/sitemapper
+  interruptible: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  when: manual
+  tags:
+    - aws
+  services:
+    - docker:dind
+  script:
+    - mkdir sitespeed-results
+    - python3 /usr/src/app/geturls.py > "$(pwd)"/urls.txt
+    - docker run --shm-size=1g --rm -v "$(pwd)":/sitespeed.io $SITESPEED_IMAGE:$SITESPEED_VERSION --outputFolder sitespeed-results $SITESPEED_OPTIONS
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - sitespeed-results/

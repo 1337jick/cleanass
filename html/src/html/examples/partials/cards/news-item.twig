@@ -1,0 +1,26 @@
+{% from 'macros/image.twig' import lazyPicture %}
+
+{% set item = item|default({}) %}
+
+<li>
+    <a href="{{ item.url }}" class="example-news-item">
+        {% if item.image|default(false) %}
+            <figure class="example-news-item__image col--md-6">
+                {{ lazyPicture(item.image, {
+                    alt: item.title,
+                }) }}
+            </figure>
+        {% endif %}
+
+        <h2 class="leading-trim">
+            {{ item.title }}
+        </h2>
+        <p class="leading-trim">
+            {{ item.description }}
+        </p>
+
+        <time datetime="{{ item.date }}" class="leading-trim">
+            {{ item.dateDate }}, {{ item.dateYear }}
+        </time>
+    </a>
+</li>

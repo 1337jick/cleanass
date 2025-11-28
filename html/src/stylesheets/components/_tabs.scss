@@ -1,0 +1,57 @@
+/**
+ * Tabs
+ */
+
+.tabs-contents {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+
+    &__content {
+        // DO NOT ADD ANY PADDINGS TO THIS ELEMENT! That will cause content to jump during animation.
+        // Add another inner element for paddings if they are needed!
+
+        &[aria-hidden='true'] {
+            display: none;
+        }
+
+        // Element which is fading in on top of element which is fading out
+        &--animating-in {
+            position: absolute !important;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            min-height: 100%;
+
+            .tabs-height-test & {
+                min-height: 0;
+            }
+        }
+        &--animating-top {
+            z-index: 2;
+        }
+
+        // Due to fast switching of tabs two items are 'active'
+        // Using :where to reduce specificity to allow other classnames to overwrite styles
+        &:where([aria-hidden='false']:not(.tabs-contents__content--animating-in) ~ .tabs-contents__content[aria-hidden='false']) {
+            position: absolute !important;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            min-height: 100%;
+
+            .tabs-height-test & {
+                min-height: 0;
+            }
+        }
+    }
+}
+
+/**
+ * Modifier to prevent tabs content overflow even when animation is not running
+ */
+.tabs-contents--overflow {
+    overflow: visible;
+}

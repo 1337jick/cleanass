@@ -1,0 +1,7 @@
+{# Re-using same preloader, but it will be usually replaced with custom one in most projects #}
+{% include "partials/preloader.twig" with {
+    preloader: {
+        visible: true,
+        pageTransition: false,
+    }
+} %}

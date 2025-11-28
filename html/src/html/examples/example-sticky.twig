@@ -1,0 +1,460 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Sticky content example',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/_sticky.scss',
+        'javascripts/components/sticky.js',
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <p>
+            Using css <code>position: sticky;</code> for touch devices and <code>data-scroll-sticky</code> for desktop when
+            using custom scroll.<br>
+            <br>
+            On iPad and iPhone parallax causes content to stutter when scrolling, but <code>postiion: sticky;</code> doesn't
+            and is smoother.
+        </p>
+
+        {# Code preview #}
+        {{ includeCodeFile('examples/partials/example-sticky/code-main.twig') }}
+    </div>
+
+    {# Sticky demo #}
+    <div
+        class="ui-dark ui-background"
+
+        {# For sticky content when sticky starts we slow down scroll so that content moves slower #}
+        {# to prevent suddent content movement #}
+        data-scroll-gravity-well='[
+            { "viewport": 100, "element": 100 }
+        ]'
+    >
+
+        {# IMPORTANT, this element must not be data-scroll-section #}
+        {# This element must be larger than .sticky__sticky because size difference between this element #}
+        {# and sticky__sticky will be how long user can scroll while content is not moving #}
+        {# 1. Element with "sticky" class and an id, ".example-sticky-200svh" classname is for demo to set height #}
+        <div class="sticky example-sticky-200svh">
+            {# This is sticky content, this part doesn't move and is 100svh or more #}
+            {# 2. Element with sticky__sticky and attributes for custom scroll sticky #}
+            <div
+                class="sticky__layer sticky__layer--sticky"
+                data-scroll
+                data-scroll-sticky
+                data-plugin="stickyBottom"
+
+                {# Because it uses stickyBottom plugin we set gravity well on this element #}
+                data-scroll-gravity-well='[
+                    { "viewport": 100, "element": 100 }
+                ]'
+            >
+
+                {# Content #}
+                <div class="container-h-example container-v-example">
+                    <h2>I'm sticky with <code>stickyBottom</code></h2>
+                    <div class="mt-example">
+                        In this example:
+                        <div class="pl-example">
+                            <code>.example-sticky-200svh</code> in this example is <code>200svh</code><br>
+                            When user scrolls sticky content will be sticky for <code>200svh - content height</code>
+                        </div>
+                        This section uses <code>stickyBottom</code> plugin, which makes sticky content to scroll through before becoming
+                        sticky if sticky content is larger than viewport height. If content is smaller than viewport, then elemnet will sticky to bottom of the viewport.
+                    </div>
+                    <p class="my-example">
+                        Laboris aliqua deserunt magna enim est deserunt aliquip dolor irure irure cillum.<br>
+                        Aliqua proident minim quis anim ullamco anim aliquip laborum qui qui nisi cupidatat ut.<br>
+                        Enim deserunt excepteur occaecat laborum sit consequat magna qui dolore.<br>
+                        Et cupidatat dolor reprehenderit eu velit irure nulla excepteur dolor nisi commodo.<br>
+                        Labore veniam amet aute sunt qui est tempor minim.
+                    </p>
+                    <p class="my-example">
+                        Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa.<br>
+                        Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa.<br>
+                        Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis.<br>
+                        Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint.<br>
+                        Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                    </p>
+                    <p class="my-example">
+                        Lorem voluptate proident anim est consequat labore amet occaecat et.<br>
+                        Do exercitation eu sunt ut et magna eiusmod amet ex non.<br>
+                        Sit ex id adipisicing do nulla labore aliquip in consequat proident magna voluptate velit.
+                    </p>
+                    <p class="my-example">
+                        Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa.<br>
+                        Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa.<br>
+                        Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis.<br>
+                        Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint.<br>
+                        Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                    </p>
+                    <p class="my-example">
+                        Lorem voluptate proident anim est consequat labore amet occaecat et.<br>
+                        Do exercitation eu sunt ut et magna eiusmod amet ex non.<br>
+                        Sit ex id adipisicing do nulla labore aliquip in consequat proident magna voluptate velit.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {# Sticky demo #}
+    <div class="ui-background example-sticky-top-3">
+        <div class="sticky sticky--full-height">
+            <div
+                class="sticky__layer sticky__layer--sticky"
+                data-scroll
+                data-scroll-sticky
+
+                {# style="min-height: 0px; height: auto;" #}
+                {# data-plugin="stickyBottom" #}
+            >
+
+                {# Sticky content #}
+                <div class="container-h-example container-v-example">
+                    <div class="row row--pad">
+                        <div class="col col--xs-3 col--md-6">
+                            <h2>I'm sticky</h2>
+                            <p class="my-example">
+                                Left part won't move until user has scrolled through the regular content.
+                            </p>
+                            <p class="my-example text-color-small">
+                                Laboris aliqua deserunt magna enim est deserunt aliquip dolor irure irure cillum.
+                                Aliqua proident minim quis anim ullamco anim aliquip laborum qui qui nisi cupidatat ut.
+                                Enim deserunt excepteur occaecat laborum sit consequat magna qui dolore.
+                                Et cupidatat dolor reprehenderit eu velit irure nulla excepteur dolor nisi commodo.
+                                Labore veniam amet aute sunt qui est tempor minim.
+                            </p>
+                            <p class="my-example text-color-small">
+                                Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa.
+                                Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa.
+                                Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis.
+                                Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint.
+                                Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="sticky__layer">
+
+                {# Regular content #}
+                <div class="container-h-example container-v-example">
+                    <div class="row row--pad">
+                        <div class="col col--xs-3 offset--xs-3 col--md-6 offset--md-6">
+                            <h2>I'm regular content</h2>
+
+                            {# Code preview #}
+                            {{ includeCodeFile('examples/partials/example-sticky/code-regular.twig', {
+                                highlight: [[13, 16]],
+                            }) }}
+
+                            <p class="my-example">
+                                There's nothing special about this code, it's regular HTML without any special classnames or attributes.
+                            </p>
+                            <p class="my-example text-color-small">
+                                Qui officia duis commodo et mollit. Laborum aute voluptate laboris voluptate cillum fugiat nulla quis culpa qui. Labore ad culpa ad labore aliqua pariatur. Proident consequat pariatur Lorem et exercitation est excepteur. Consectetur commodo officia aliquip excepteur ipsum voluptate dolore voluptate deserunt. Laboris commodo laborum elit voluptate elit Lorem fugiat adipisicing ea deserunt magna sit eiusmod. Deserunt proident qui ullamco adipisicing aliqua irure minim.
+                            </p>
+                            <p class="my-example text-color-small">
+                                Amet est nulla ut eiusmod pariatur elit elit excepteur mollit exercitation consequat dolore. Voluptate dolor mollit elit dolore amet ipsum adipisicing id occaecat esse. Tempor aliqua magna consectetur et dolore anim eiusmod voluptate amet anim anim. Est est quis labore elit elit adipisicing sint aliqua amet ut aliquip. Elit excepteur ipsum veniam aute aute irure est. Occaecat nostrud in ad proident nostrud aute aliquip anim ipsum exercitation cillum. Enim minim ut nisi commodo sit eu anim irure est ad nostrud anim eu.
+                            </p>
+                            <p class="my-example text-color-small">
+                                Incididunt aliqua commodo qui ex occaecat. Aliqua enim fugiat amet dolor veniam nostrud dolor anim dolore esse ut. Mollit excepteur esse Lorem occaecat amet irure adipisicing non mollit. Consectetur reprehenderit eu sit cillum aute est nisi nisi qui. Velit occaecat consequat enim esse eiusmod sint.
+                            </p>
+                            <p class="my-example text-color-small">
+                                Nisi in fugiat nulla nostrud consequat in ut. Excepteur occaecat ex consequat eu duis cupidatat et cillum exercitation ipsum enim proident veniam. In laborum consectetur sunt sunt consequat do do culpa labore laboris aute ex labore. Mollit consectetur dolore aliquip sunt amet aute tempor sint duis pariatur officia commodo incididunt. Mollit fugiat sit id reprehenderit ipsum enim. Ipsum adipisicing magna aliquip sit. Occaecat fugiat id exercitation est aute.
+                            </p>
+                            <p class="my-example text-color-small">
+                                Qui ipsum nostrud exercitation excepteur culpa pariatur commodo officia proident id minim ut. Quis labore veniam duis sunt cupidatat labore ad incididunt et. Aliquip laboris id dolor enim pariatur fugiat ad mollit sint ipsum incididunt nostrud ut. Minim ipsum elit pariatur duis irure. Ut veniam laborum irure velit esse mollit fugiat ullamco reprehenderit veniam esse enim cupidatat. Voluptate ad aliquip elit esse sint commodo irure esse Lorem incididunt sunt et cillum.
+                            </p>
+                            <p class="my-example text-color-small">
+                                Et veniam laborum esse reprehenderit elit occaecat enim proident est quis voluptate labore commodo. Ipsum enim irure commodo in consequat nulla quis. Velit labore Lorem magna amet velit veniam. Cillum nulla fugiat officia nulla eiusmod anim. Excepteur sunt mollit mollit qui sunt dolor aliqua in occaecat est eu. Velit consectetur do dolor Lorem sint nulla consequat consequat. Ea veniam Lorem deserunt velit eiusmod cupidatat non commodo id sunt.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {# Sticky demo #}
+    <div
+        class="ui-dark ui-background example-sticky-top-2"
+
+        {# For next section sticky content when sticky end we slow down scroll so that content moves slower #}
+        {# to prevent suddent content movement #}
+        data-scroll-gravity-well='[
+            { "viewport": -100, "element": 0 }
+        ]'
+    >
+
+        <div class="sticky sticky--under-previous">
+            <div
+                class="sticky__layer sticky__layer--sticky"
+                data-scroll
+                data-scroll-sticky
+            >
+                {# Content #}
+                <div class="container-h-example container-v-example">
+                    <h2>I'm block which looks like it's fixed until previous section has fully disappeared</h2>
+
+                    {# Code preview #}
+                    {{ includeCodeFile('examples/partials/example-sticky/code-under-previous.twig', {
+                        highlight: [[2, 2]],
+                    }) }}
+
+                    <div class="row row--pad my-example">
+                        <div class="col col--xs-6 col--md-6">
+                            <p class="my-example">
+                                Laboris aliqua deserunt magna enim est deserunt aliquip dolor irure irure cillum. Aliqua proident minim quis anim ullamco anim aliquip laborum qui qui nisi cupidatat ut. Enim deserunt excepteur occaecat laborum sit consequat magna qui dolore. Et cupidatat dolor reprehenderit eu velit irure nulla excepteur dolor nisi commodo. Labore veniam amet aute sunt qui est tempor minim.
+                            </p>
+                            <p class="my-example">
+                                Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa. Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa. Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis. Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint. Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                            </p>
+                            <p class="my-example">
+                                Lorem voluptate proident anim est consequat labore amet occaecat et. Do exercitation eu sunt ut et magna eiusmod amet ex non. Sit ex id adipisicing do nulla labore aliquip in consequat proident magna voluptate velit.
+                            </p>
+                            <p class="my-example">
+                                Dolor officia fugiat cillum officia consectetur enim cillum aute est laborum cillum veniam tempor nostrud. Deserunt exercitation in minim reprehenderit duis consectetur commodo occaecat ad. Qui laborum nulla ea nisi nostrud reprehenderit ut incididunt veniam Lorem et officia. Ea minim deserunt enim ex et ea do. Elit et sint anim fugiat proident culpa excepteur reprehenderit nulla consequat ullamco.
+                            </p>
+                            <p class="my-example">
+                                Et ullamco consectetur nisi sint id aliqua consectetur do sunt pariatur officia labore esse. Et ut elit velit non esse. Eiusmod est mollit anim quis dolore. Consequat sint sit consequat est esse veniam velit id qui anim Lorem elit ea qui. In cillum mollit nisi fugiat cupidatat reprehenderit et culpa.
+                            </p>
+                            <p class="my-example">
+                                Et aliquip elit reprehenderit deserunt enim. Sint eiusmod Lorem est incididunt. Irure sunt reprehenderit in cupidatat.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    {# Content for demo #}
+    <div class="ui-background example-sticky-top-3">
+        <div class="container-h-example container-v-example">
+            <div class="row row--pad">
+                <div class="col col--xs-6 col--md-6">
+                    <p class="my-example">
+                        Laboris aliqua deserunt magna enim est deserunt aliquip dolor irure irure cillum. Aliqua proident minim quis anim ullamco anim aliquip laborum qui qui nisi cupidatat ut. Enim deserunt excepteur occaecat laborum sit consequat magna qui dolore. Et cupidatat dolor reprehenderit eu velit irure nulla excepteur dolor nisi commodo. Labore veniam amet aute sunt qui est tempor minim.
+                    </p>
+                    <p class="my-example">
+                        Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa. Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa. Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis. Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint. Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                    </p>
+                    <p class="my-example">
+                        Lorem voluptate proident anim est consequat labore amet occaecat et. Do exercitation eu sunt ut et magna eiusmod amet ex non. Sit ex id adipisicing do nulla labore aliquip in consequat proident magna voluptate velit.
+                    </p>
+                    <p class="my-example">
+                        Dolor officia fugiat cillum officia consectetur enim cillum aute est laborum cillum veniam tempor nostrud. Deserunt exercitation in minim reprehenderit duis consectetur commodo occaecat ad. Qui laborum nulla ea nisi nostrud reprehenderit ut incididunt veniam Lorem et officia. Ea minim deserunt enim ex et ea do. Elit et sint anim fugiat proident culpa excepteur reprehenderit nulla consequat ullamco.
+                    </p>
+                    <p class="my-example">
+                        Et ullamco consectetur nisi sint id aliqua consectetur do sunt pariatur officia labore esse. Et ut elit velit non esse. Eiusmod est mollit anim quis dolore. Consequat sint sit consequat est esse veniam velit id qui anim Lorem elit ea qui. In cillum mollit nisi fugiat cupidatat reprehenderit et culpa.
+                    </p>
+                    <p class="my-example">
+                        Et aliquip elit reprehenderit deserunt enim. Sint eiusmod Lorem est incididunt. Irure sunt reprehenderit in cupidatat.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Sticky demo #}
+    <div class="ui-dark ui-background example-sticky-top">
+
+        <div class="sticky sticky--under-previous sticky--under-next">
+            <div
+                class="sticky__layer sticky__layer--sticky"
+                data-scroll
+                data-scroll-sticky
+            >
+
+                {# Content #}
+                <div class="container-h-example container-v-example">
+                    <h2>I'm block which looks like it's fixed and it's under previous and next sections</h2>
+
+                    {# Code preview #}
+                    {{ includeCodeFile('examples/partials/example-sticky/code-under-previous-next.twig', {
+                        highlight: [[2, 2]],
+                    }) }}
+
+                    <div class="row row--pad my-example">
+                        <div class="col col--xs-6 col--md-6">
+                            <p class="my-example">
+                                Laboris aliqua deserunt magna enim est deserunt aliquip dolor irure irure cillum. Aliqua proident minim quis anim ullamco anim aliquip laborum qui qui nisi cupidatat ut. Enim deserunt excepteur occaecat laborum sit consequat magna qui dolore. Et cupidatat dolor reprehenderit eu velit irure nulla excepteur dolor nisi commodo. Labore veniam amet aute sunt qui est tempor minim.
+                            </p>
+                            <p class="my-example">
+                                Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa. Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa. Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis. Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint. Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                            </p>
+                            <p class="my-example">
+                                Lorem voluptate proident anim est consequat labore amet occaecat et. Do exercitation eu sunt ut et magna eiusmod amet ex non. Sit ex id adipisicing do nulla labore aliquip in consequat proident magna voluptate velit.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    {# Content for demo #}
+    <div class="ui-background example-sticky-top-2">
+        <div class="container-h-example container-v-example">
+            <div class="row row--pad">
+                <div class="col col--xs-6 col--md-6">
+                    <p class="my-example">
+                        Laboris aliqua deserunt magna enim est deserunt aliquip dolor irure irure cillum. Aliqua proident minim quis anim ullamco anim aliquip laborum qui qui nisi cupidatat ut. Enim deserunt excepteur occaecat laborum sit consequat magna qui dolore. Et cupidatat dolor reprehenderit eu velit irure nulla excepteur dolor nisi commodo. Labore veniam amet aute sunt qui est tempor minim.
+                    </p>
+                    <p class="my-example">
+                        Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa. Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa. Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis. Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint. Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                    </p>
+                    <p class="my-example">
+                        Lorem voluptate proident anim est consequat labore amet occaecat et. Do exercitation eu sunt ut et magna eiusmod amet ex non. Sit ex id adipisicing do nulla labore aliquip in consequat proident magna voluptate velit.
+                    </p>
+                    <p class="my-example">
+                        Dolor officia fugiat cillum officia consectetur enim cillum aute est laborum cillum veniam tempor nostrud. Deserunt exercitation in minim reprehenderit duis consectetur commodo occaecat ad. Qui laborum nulla ea nisi nostrud reprehenderit ut incididunt veniam Lorem et officia. Ea minim deserunt enim ex et ea do. Elit et sint anim fugiat proident culpa excepteur reprehenderit nulla consequat ullamco.
+                    </p>
+                    <p class="my-example">
+                        Et ullamco consectetur nisi sint id aliqua consectetur do sunt pariatur officia labore esse. Et ut elit velit non esse. Eiusmod est mollit anim quis dolore. Consequat sint sit consequat est esse veniam velit id qui anim Lorem elit ea qui. In cillum mollit nisi fugiat cupidatat reprehenderit et culpa.
+                    </p>
+                    <p class="my-example">
+                        Et aliquip elit reprehenderit deserunt enim. Sint eiusmod Lorem est incididunt. Irure sunt reprehenderit in cupidatat.
+                    </p>
+                    <p class="my-example">
+                        Dolor officia fugiat cillum officia consectetur enim cillum aute est laborum cillum veniam tempor nostrud. Deserunt exercitation in minim reprehenderit duis consectetur commodo occaecat ad. Qui laborum nulla ea nisi nostrud reprehenderit ut incididunt veniam Lorem et officia. Ea minim deserunt enim ex et ea do. Elit et sint anim fugiat proident culpa excepteur reprehenderit nulla consequat ullamco.
+                    </p>
+                    <p class="my-example">
+                        Et ullamco consectetur nisi sint id aliqua consectetur do sunt pariatur officia labore esse. Et ut elit velit non esse. Eiusmod est mollit anim quis dolore. Consequat sint sit consequat est esse veniam velit id qui anim Lorem elit ea qui. In cillum mollit nisi fugiat cupidatat reprehenderit et culpa.
+                    </p>
+                    <p class="my-example">
+                        Et aliquip elit reprehenderit deserunt enim. Sint eiusmod Lorem est incididunt. Irure sunt reprehenderit in cupidatat.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Sticky demo #}
+    <div class="ui-dark ui-background">
+
+        <div class="sticky sticky--under-previous sticky--under-next sticky--full-height">
+            <div
+                class="sticky__layer sticky__layer--sticky"
+                data-scroll
+                data-scroll-sticky
+            >
+
+                {# Content #}
+                <div class="container-h-example container-v-example">
+                    <h2>I'm block which looks like it's fixed and it's under previous and next sections, but takes 100svh</h2>
+
+                    {# Code preview #}
+                    {{ includeCodeFile('examples/partials/example-sticky/code-under-previous-next-100vh.twig', {
+                        highlight: [[2, 2]],
+                    }) }}
+
+                    <div class="row row--pad my-example">
+                        <div class="col col--xs-6 col--md-6">
+                            <p class="my-example">
+                                Laboris aliqua deserunt magna enim est deserunt aliquip dolor irure irure cillum. Aliqua proident minim quis anim ullamco anim aliquip laborum qui qui nisi cupidatat ut. Enim deserunt excepteur occaecat laborum sit consequat magna qui dolore. Et cupidatat dolor reprehenderit eu velit irure nulla excepteur dolor nisi commodo. Labore veniam amet aute sunt qui est tempor minim.
+                            </p>
+                            <p class="my-example">
+                                Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa. Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa. Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis. Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint. Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                            </p>
+                            <p class="my-example">
+                                Lorem voluptate proident anim est consequat labore amet occaecat et. Do exercitation eu sunt ut et magna eiusmod amet ex non. Sit ex id adipisicing do nulla labore aliquip in consequat proident magna voluptate velit.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    {# Content for demo #}
+    <div class="ui-background example-sticky-top">
+        <div class="container-h-example container-v-example">
+            {{ dependencies([
+                'javascripts/components/sticky-bottom.js',
+            ], getSourcePath()) }}
+
+            <div class="row row--pad">
+                <div class="col col--xs-6 col--md-6">
+                    <p class="my-example">
+                        <code>stickyBottom</code> JS plugin is disabled on touch devices and uses custom CSS instead. JS plugin is used to simulate the behaviour on smooth scroll.
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-sticky/code-sticky-bottom-css.twig') }}
+                    {{ includeCodeFile('examples/partials/example-sticky/code-sticky-bottom-twig.twig') }}
+
+                    <p class="my-example text-color-small">
+                        Laboris aliqua deserunt magna enim est deserunt aliquip dolor irure irure cillum. Aliqua proident minim quis anim ullamco anim aliquip laborum qui qui nisi cupidatat ut. Enim deserunt excepteur occaecat laborum sit consequat magna qui dolore. Et cupidatat dolor reprehenderit eu velit irure nulla excepteur dolor nisi commodo. Labore veniam amet aute sunt qui est tempor minim.
+                    </p>
+                    <p class="my-example text-color-small">
+                        Pariatur irure Lorem ad consectetur excepteur amet adipisicing dolore incididunt aliqua id elit culpa. Dolore tempor cillum tempor cupidatat consequat aliquip officia culpa. Et voluptate ipsum est qui ex mollit irure duis ad dolore. Aute consequat voluptate enim non duis. Dolore velit sint quis laboris. Qui esse deserunt occaecat sit sint. Pariatur ipsum sunt sunt magna cupidatat eiusmod voluptate officia nulla nisi ut mollit nulla occaecat.
+                    </p>
+                    <p class="my-example text-color-small">
+                        Lorem voluptate proident anim est consequat labore amet occaecat et. Do exercitation eu sunt ut et magna eiusmod amet ex non. Sit ex id adipisicing do nulla labore aliquip in consequat proident magna voluptate velit.
+                    </p>
+                    <p class="my-example text-color-small">
+                        Dolor officia fugiat cillum officia consectetur enim cillum aute est laborum cillum veniam tempor nostrud. Deserunt exercitation in minim reprehenderit duis consectetur commodo occaecat ad. Qui laborum nulla ea nisi nostrud reprehenderit ut incididunt veniam Lorem et officia. Ea minim deserunt enim ex et ea do. Elit et sint anim fugiat proident culpa excepteur reprehenderit nulla consequat ullamco.
+                    </p>
+                    <p class="my-example text-color-small">
+                        Et ullamco consectetur nisi sint id aliqua consectetur do sunt pariatur officia labore esse. Et ut elit velit non esse. Eiusmod est mollit anim quis dolore. Consequat sint sit consequat est esse veniam velit id qui anim Lorem elit ea qui. In cillum mollit nisi fugiat cupidatat reprehenderit et culpa.
+                    </p>
+                    <p class="my-example text-color-small">
+                        Et aliquip elit reprehenderit deserunt enim. Sint eiusmod Lorem est incididunt. Irure sunt reprehenderit in cupidatat.
+                    </p>
+                    <p class="my-example text-color-small">
+                        Dolor officia fugiat cillum officia consectetur enim cillum aute est laborum cillum veniam tempor nostrud. Deserunt exercitation in minim reprehenderit duis consectetur commodo occaecat ad. Qui laborum nulla ea nisi nostrud reprehenderit ut incididunt veniam Lorem et officia. Ea minim deserunt enim ex et ea do. Elit et sint anim fugiat proident culpa excepteur reprehenderit nulla consequat ullamco.
+                    </p>
+                    <p class="my-example text-color-small">
+                        Et ullamco consectetur nisi sint id aliqua consectetur do sunt pariatur officia labore esse. Et ut elit velit non esse. Eiusmod est mollit anim quis dolore. Consequat sint sit consequat est esse veniam velit id qui anim Lorem elit ea qui. In cillum mollit nisi fugiat cupidatat reprehenderit et culpa.
+                    </p>
+                    <p class="my-example text-color-small">
+                        Et aliquip elit reprehenderit deserunt enim. Sint eiusmod Lorem est incididunt. Irure sunt reprehenderit in cupidatat.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                class="px-example text-center example-sticky-button"
+                data-scroll
+                data-scroll-sticky
+                data-plugin="stickyBottom"
+                data-sticky-bottom-enable-not-smooth-scroll="false"
+            >
+                {{ button({
+                    class: 'btn--primary',
+                    text: 'Sticky button using stickyBottom plugin',
+                }) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-sticky.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-sticky.js") }}"></script>
+{% endblock %}

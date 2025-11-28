@@ -1,0 +1,50 @@
+/**
+ * Hide content for reveal animations until animation starts
+ */
+
+@mixin revealHideContent() {
+    // We use 0.005 instead of 0 because LCP (Largest Contentful Paint)
+    // ignores elements with opacity 0
+    opacity: 0.005 !important;
+    pointer-events: none !important;
+}
+
+/**
+ * Show content for reveal animation if reduced motion is enabled or page is being printed
+ * ENV variable is defined in .env file FRONTEND_FEATURE_USE_REDUCED_MOTION
+ */
+
+@mixin revealShowContentReducedMotionPrint() {
+    @if variable-exists(env) and map-get($env, useReducedMotion) {
+        @media (prefers-reduced-motion: reduce), (update: slow), (print) {
+            opacity: 1 !important;
+            pointer-events: all !important;
+        }
+    } @else {
+        @media (print) {
+            opacity: 1 !important;
+            pointer-events: all !important;
+        }
+    }
+}
+
+/**
+ * Reveal animation by default is for tablet and desktop only
+ */
+
+.js:not(.js-no-reveal) [data-reveal]:not([data-reveal-visible]) {
+     // md-up for tablet and desktop only
+    @include media-breakpoint(md-up) {
+        @include revealHideContent();
+    }
+    @include revealShowContentReducedMotionPrint();
+}
+
+/**
+ * Reveal animation for mobile and desktop
+ */
+
+.js:not(.js-no-reveal) [data-reveal-enable-mq='null'] [data-reveal]:not([data-reveal-visible]) {
+    @include revealHideContent();
+    @include revealShowContentReducedMotionPrint();
+}

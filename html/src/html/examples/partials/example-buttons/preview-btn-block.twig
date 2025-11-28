@@ -1,0 +1,22 @@
+{% set class = class ?? '' %}
+
+<ul class="example-button-list">
+    <li>
+        {{ button({
+            class: 'btn--link ' ~ class,
+            text: 'Button',
+        }) }}
+    </li>
+    <li>
+        {{ button({
+            class: 'btn--link ' ~ class,
+            text: 'Button',
+        }) }}
+    </li>
+    <li>
+        {{ button({
+            class: 'btn--link ' ~ class,
+            text: 'Button',
+        }) }}
+    </li>
+</ul>

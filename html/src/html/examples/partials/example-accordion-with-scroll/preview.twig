@@ -1,0 +1,34 @@
+<div class="accordion"
+    data-plugin="accordion"
+    data-accordion-auto-scroll="true"
+    data-accordion-only-one="true"
+>
+    {% for i in 1..10 %}
+        <header class="accordion__heading h4 mt-example">
+            <a role="button" aria-expanded="true" aria-controls="accordion-content-{{ loop.index }}" id="accordion-heading-{{ loop.index }}" href="#accordion-content-{{ loop.index }}" {% if loop.first %}class="is-active"{% endif %}>
+                Accordion item heading
+                {% if loop.index < 2 %}
+                    (extra small)
+                {% elseif loop.index < 4 or loop.index > 7 %}
+                    (large)
+                {% else %}
+                    (small)
+                {% endif %}
+            </a>
+        </header>
+        <div role="region" aria-labelledby="accordion-heading-{{ loop.index }}" id="accordion-content-{{ loop.index }}" aria-hidden="{% if loop.first %}false{% else %}true{% endif %}" class="accordion__content is-active"><div>
+            <p>Cupidatat id ut anim nulla eu sunt nostrud in aute dolore minim tempor. Aliqua labore magna Lorem exercitation cupidatat. Reprehenderit ipsum reprehenderit in laboris proident et. Eu eu dolor Lorem pariatur ea velit reprehenderit incididunt nostrud.</p>
+            <p>Velit anim exercitation occaecat veniam sunt deserunt qui non. Nulla exercitation enim minim proident labore non cillum in. Veniam aliquip ad eiusmod nulla ad do labore ipsum non aliqua.</p>
+            {% if loop.index >= 2 %}
+                <p>Magna enim voluptate nisi laboris do laborum ea cupidatat aliqua commodo excepteur. Quis cupidatat adipisicing laboris nulla. Commodo anim ad fugiat fugiat officia proident quis laboris velit minim id sit. Velit irure qui et commodo excepteur proident aliquip ex Lorem occaecat elit fugiat. Ad cillum tempor duis veniam qui aliqua dolor esse ipsum ex laborum elit fugiat.</p>
+                <p>Lorem anim sit est do. Consequat adipisicing voluptate eu minim. Duis labore excepteur do deserunt elit sit ad labore deserunt reprehenderit sunt.</p>
+                <p>Ullamco ea fugiat eu anim sunt incididunt consequat consectetur qui culpa. Laborum laborum esse ullamco nulla enim do incididunt anim excepteur. Consectetur eiusmod in qui sint esse.</p>
+                {% if loop.index < 4 or loop.index > 7 %}
+                    <p>In proident do pariatur incididunt pariatur commodo labore culpa fugiat officia minim id non nulla. Amet id mollit sint voluptate voluptate ullamco ad id officia occaecat consequat. Deserunt fugiat reprehenderit excepteur aute minim. Velit enim duis ipsum aliquip aute reprehenderit eiusmod ipsum culpa. Occaecat sint minim ut dolore et ad.</p>
+                    <p>Nulla amet exercitation magna nostrud laboris voluptate cupidatat ullamco consectetur adipisicing est officia. Eiusmod sint culpa aute occaecat. Aute voluptate occaecat pariatur eu quis consequat. Labore voluptate consectetur irure ipsum laborum labore fugiat.</p>
+                    <p>Sit cupidatat minim quis velit. Fugiat ullamco labore dolore eu. Eu id incididunt irure ex fugiat. Nostrud veniam sint commodo sunt velit labore amet commodo. Reprehenderit excepteur excepteur magna veniam est nisi consequat consequat dolore velit laborum adipisicing ullamco. Amet ad aliquip et sint. Duis do do magna cillum quis tempor ullamco culpa culpa adipisicing.</p>
+                {% endif %}
+            {% endif %}
+        </div></div>
+    {% endfor %}
+</div>

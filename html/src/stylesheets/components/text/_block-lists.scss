@@ -1,0 +1,88 @@
+/**
+ * List styles
+ *
+ * By default none of the lists are styled
+ */
+
+ul,
+ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/**
+ * List styles inside text block
+ *
+ * @example
+ *     <div class="text">
+ *         <ul>
+ *             <li>List item #1</li>
+ *             <li>List item #2</li>
+ *             <li>List item #3</li>
+ *         </ul>
+ *     </div>
+ */
+
+
+.text ul,
+.text ol {
+    // Margin between lists and other elements
+    @include margins-top-bottom((
+        xs: var(--spacing),
+    ));
+
+    > li {
+        position: relative;
+
+        // Margin between list elements
+        @include margins-top-bottom((
+            xs: 10px 0,
+        ));
+
+        // Reset marker style if it's overwritten in WYSIWYG editor
+        list-style-type: none !important;
+    }
+}
+
+.text ul {
+    > li {
+        padding-left: adaptive-value((
+            xs: var(--spacing),
+        ));
+
+        // Line
+        &:before {
+            position: absolute;
+            left: scaled(4px);
+            top: 0.8em;
+            margin-top: -1px;
+
+            content: '';
+            width: scaled(15px);
+            height: 1px;
+            border-top: 1px solid color-use(primary);
+        }
+    }
+}
+
+.text ol {
+    counter-reset: text-ol;
+
+    > li {
+        counter-increment: text-ol;
+        padding-left: adaptive-value((
+            xs: var(--spacing),
+        ));
+
+        // Counter
+        &:before {
+            position: absolute;
+            left: 0;
+            top: 0;
+
+            content: counter(text-ol) '.';
+            color: color-use(primary);
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{% raw %}
+<div
+    id="sticky-slider"
+    class="sticky-slider sticky-slider--full-screen"
+    data-plugin="stickySlider"
+    data-sticky-slider-enable-mq="md-up"
+>
+    {# Element which is sticky #}
+    <div class="sticky-slider__sticky"
+        data-scroll
+        data-scroll-sticky
+        data-scroll-target="#sticky-slider"
+    >
+        <div
+            class="row"
+            data-sticky-slider-content
+        >
+
+            ...
+
+            <div class="col col--xs-6 col--md-12 example-cursor-sticky-slider"
+                data-plugin="cursor"
+            >
+                <div class="cursor js-cursor-button"></div>
+                cursor area
+                <div class="js-cursor-hidden-spot">hidden-spot</div>
+                <div class="js-cursor-hidden-spot">hidden-spot</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endraw %}

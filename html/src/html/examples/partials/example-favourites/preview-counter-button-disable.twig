@@ -1,0 +1,10 @@
+{% from 'macros/button.twig' import button %}
+
+{{ button({
+    class: 'btn--primary',
+    href: '#send-to-email',
+    text: 'Send to email',
+    'data-plugin': 'favouriteCounter',
+    'data-favourite-counter-text-selector': 'null',
+    'data-favourite-counter-inactive-class': 'is-disabled',
+}) }}

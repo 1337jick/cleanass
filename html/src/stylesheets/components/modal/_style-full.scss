@@ -1,0 +1,46 @@
+/**
+ * Modal covering whole screen.
+ * Used for galleries.
+ */
+
+.modal--full {
+    .modal__content {
+        // Additional 1px to force scrollbars in iOS / Android so that
+        // overscroll-behaviour property works and user couldn't scroll main content
+        min-height: 100svh;
+        max-width: none;
+        margin: 0;
+        border-radius: 0;
+
+        .no-hover & {
+            // Additional 1px to force scrollbars in iOS / Android so that
+            // overscroll-behaviour property works and user couldn't scroll main content
+            min-height: calc(100svh + 1px);
+        }
+    }
+
+    /**
+     * Show / hide animation using fade-in / fade-out
+     */
+    &.animation--modal-in,
+    &.animation--modal-out {
+        &,
+        .modal__background,
+        .modal__scroller {
+            @extend %transition;
+            transition-property: opacity;
+            transition-duration: $duration-normal;
+            transition-timing-function: $easing-out;
+        }
+    }
+
+    &.animation--modal-in--inactive,
+    &.animation--modal-out--active {
+        .modal__background {
+            opacity: 0;
+        }
+        .modal__scroller {
+            opacity: 0;
+        }
+    }
+}

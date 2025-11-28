@@ -1,0 +1,24 @@
+/**
+ * Button styles
+ *
+ * Itterates through $theme-colors button styles and generates
+ * button CSS classname
+ */
+
+$_button-styles: ();
+
+@each $theme, $theme-colors in $color-themes {
+    @if map-has-key($theme-colors, button) {
+        @each $style-name, $_style-colors in map-get($theme-colors, button) {
+            // Check if list already doesn't contain it
+            @if index($_button-styles, $style-name) == null {
+                $_button-styles: append($_button-styles, $style-name);
+
+                // Classname
+                .btn--#{ $style-name } {
+                    @include button-colors-from-settings($style-name);
+                }
+            }
+        }
+    }
+}

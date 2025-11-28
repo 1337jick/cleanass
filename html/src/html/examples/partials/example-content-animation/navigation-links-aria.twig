@@ -1,0 +1,10 @@
+<div class="group group--middle my-example" role="tablist" aria-label="Description of the tab list">
+    {% for item in items %}
+        {{ button({
+            class: 'btn--primary ' ~ (loop.first ? 'is-active': ''),
+            text: item.id|upper,
+            'aria-controls': prefix ~ item.id,
+            'aria-selected': loop.first ? 'true' : 'false',
+        }) }}
+    {% endfor %}
+</div>

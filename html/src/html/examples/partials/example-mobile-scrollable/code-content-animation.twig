@@ -1,0 +1,22 @@
+{% raw %}
+<div
+    class="js-mobile-scrollable-controller"
+    data-plugin="mobileScrollable"
+>
+    ...
+
+    {# Content animation #}
+    <div
+        data-plugin="contentAnimation"
+        data-content-animation-controller-selector=":root .js-mobile-scrollable-controller"
+        data-content-animation-animations='{
+            "changeShow": {"name": "fadeIn"},
+            "changeHide": {"name": "fadeOut"}
+        }'
+    >
+        <div class="content-animation">
+            ...
+        </div>
+    </div>
+</div>
+{% endraw %}

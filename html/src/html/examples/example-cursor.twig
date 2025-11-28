@@ -1,0 +1,181 @@
+{% from 'macros/button.twig' import button %}
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/image.twig' import lazyPicture %}
+{% from 'macros/modal.twig' import modal, endModal %}
+{% from 'macros/video-player.twig' import videoPlayer %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Cursor example',
+    themed: false,
+    dependencies: [
+        'javascripts/components/cursor.js',
+        'javascripts/components/carousel.js',
+        'stylesheets/components/cursor/_base.scss',
+        'stylesheets/components/cursor/_arrow.scss',
+        'stylesheets/components/_carousel.scss',
+    ],
+    links: [
+        { href: '#default-cursor', title: 'Default cursor' },
+        { href: '#always-shown', title: 'Always shown' },
+        { href: '#hidden-spots', title: 'Hidden spots' },
+        { href: '#sticky-example', title: 'Sticky' },
+        { href: '#sticky-slider-example', title: 'Sticky slider' },
+        { href: '#modal-example', title: 'Modal' },
+        { href: '#arrows-example', title: 'Arrows' },
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example">
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-cursor/code-preview.twig', {
+                highlight: [2, 4],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {% include 'examples/partials/example-cursor/preview.twig' %}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+
+        <h2 class="h2 mb-example leading-trim" id="default-cursor">
+            Default cursor
+        </h2>
+        <p>
+            It is possible to make the custom cursor appear together with the default one.
+        </p>
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-cursor/code-default-cursor.twig', {
+                highlight: [3],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {% include 'examples/partials/example-cursor/preview-default-cursor.twig' %}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+
+        <h2 class="h2 mb-example leading-trim" id="always-shown">
+            Always shown
+        </h2>
+        <p>
+            When the <code class="simple">isHideable</code> option (default value <code class="simple">true</code>) is set to <code class="simple">false</code>, the cursor will still be shown until the container goes out of visibility.
+        </p>
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-cursor/code-always-shown.twig', {
+                highlight: [3],
+            }) }}
+            <div class="example-preview ui-dark ui-background">
+                {% include 'examples/partials/example-cursor/preview-always-shown.twig' %}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+
+        <h2 class="h2 mb-example leading-trim" id="hidden-spots">
+            Hidden spots
+        </h2>
+        <p>
+            Areas where the custom cursor is hidden and the standard cursor is shown
+        </p>
+        {{ includeCodeFile('examples/partials/example-cursor/code-hidden-spot.twig', {
+            highlight: [5, 6],
+        }) }}
+    </div>
+    <div class="example-preview ui-dark ui-background">
+        {% include 'examples/partials/example-cursor/preview-hidden-spot.twig' %}
+    </div>
+    <div class="container-h-example">
+        <h2 class="h2 mb-example leading-trim" id="sticky-example">
+            Sticky
+        </h2>
+        <p>
+            Works with sticky
+        </p>
+        {{ includeCodeFile('examples/partials/example-cursor/code-sticky.twig', {
+            highlight: [1, [3, 5]],
+        }) }}
+    </div>
+    <div class="example-preview ui-dark ui-background">
+        {% include 'examples/partials/example-cursor/preview-sticky.twig' %}
+    </div>
+
+    <div class="container-h-example py-example">
+        <hr class="my-example-2">
+
+        <h2 class="h2 mb-example leading-trim" id="sticky-slider-example">
+            Sticky slider
+        </h2>
+        <p>
+            Works with sticky slider
+        </p>
+        {{ includeCodeFile('examples/partials/example-cursor/code-sticky-slider.twig', {
+            highlight: [2, 3, [9, 11], 15],
+        }) }}
+    </div>
+
+    <div class="example-preview ui-dark ui-background">
+        {% include 'examples/partials/example-cursor/preview-sticky-slider.twig' %}
+    </div>
+    <div class="container-h-example pb-example">
+        <hr class="my-example-2">
+
+        <h2 class="h2 mb-example leading-trim" id="modal-example">
+            Modal
+        </h2>
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-cursor/code-modal.twig', {
+                highlight: [1, [3, 7], 15],
+            }) }}
+            <div class="example-preview">
+                {{ button({
+                    class: 'btn--primary',
+                    href: '#cursor-modal',
+                    text: 'Open modal',
+                }) }}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+    </div>
+    <div class="container-h-example pb-example">
+
+        <h2 class="h2 mb-example leading-trim" id="arrows-example">
+            Arrows
+        </h2>
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-cursor/code-arrows.twig', {
+                highlight: [[12, 31]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-cursor/preview-arrows.twig' %}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+    </div>
+{% endblock %}
+
+
+{# Modal content inside the modal block #}
+{% block modal %}
+    {{ modal({
+        id: 'cursor-modal',
+        label: 'Cursor in modal',
+        class: 'modal--full ui-dark ui-background',
+    }) }}
+        {% include 'examples/partials/example-cursor/preview-hidden-spot.twig' %}
+    {{ endModal() }}
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-cursor.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-cursor.js") }}"></script>
+{% endblock %}

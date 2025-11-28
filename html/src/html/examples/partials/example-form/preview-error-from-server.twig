@@ -1,0 +1,11 @@
+<div class="form-group">
+    {% include 'partials/form/text.twig' with {
+        input: {
+            name: 'first_name',
+            label: 'First name',
+            required: true,
+            maxlength: 50,
+            error: 'Error message from backend',
+        }
+    } only %}
+</div>

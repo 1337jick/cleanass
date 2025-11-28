@@ -1,0 +1,239 @@
+/*
+ * Example text styles
+ */
+
+@import 'imports';
+
+/**
+ * Demo specific code
+ */
+.text {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    p,
+    blockquote,
+    ul,
+    ol,
+    span,
+    table,
+    th,
+    td {
+        position: relative;
+    }
+
+    code {
+        position: relative;
+        display: block;
+    }
+    pre code {
+        white-space: pre;
+    }
+    code.inline {
+        display: inline-block;
+    }
+
+    @include media-breakpoint(lg-up) {
+        code {
+            position: absolute;
+            right: calc(100% + 10px);
+            top: 0;
+            white-space: nowrap;
+            display: block;
+        }
+        code.inline {
+            position: relative;
+            right: auto;
+            display: inline-block;
+        }
+    }
+}
+
+.example-text {
+    small {
+        position: relative;
+    }
+    @include media-breakpoint(lg-up) {
+        padding-left: 200px;
+    }
+}
+
+.example-button {
+    &__description {
+        padding-bottom: 10px;
+    }
+}
+
+.example-colors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-gap: 10px;
+
+    li {
+        position: relative;
+        padding-top: 100%;
+        border: 1px solid color-use(primary);
+        border-radius: 3px;
+
+        &[role='button'] {
+            cursor: pointer;
+        }
+    }
+    code {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-radius: 2px 3px 3px;
+        height: 1.7em;
+        overflow: hidden;
+    }
+    li:hover code {
+        height: auto;
+    }
+}
+
+.example-colors-subgroup-title {
+    margin: calc(var(--spacing) * 0.5) 0;
+}
+.example-colors--subgroup {
+    margin-left: calc(var(--spacing) * 0.5);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    li {
+        flex: 0 0 300px;
+        min-width: 300px;
+        max-width: 150%;
+        padding-top: 60px;
+    }
+}
+
+/**
+ * Text sizes and search
+ */
+
+.example-text-sizes {
+    border-collapse: collapse;
+    width: 100%;
+
+    text-transform: none;
+
+    th,
+    td {
+        border: 0;
+    }
+    th {
+        text-align: right;
+        padding: 0 20px 1px;
+    }
+    td {
+        text-align: left;
+        background: color-use(background-alt);
+    }
+    thead th {
+        text-align: left;
+        color: color-use(small);
+    }
+    tbody th {
+        color: color-use(small);
+        background: color-use(background);
+        width: auto;
+    }
+    tbody th,
+    tbody td {
+        padding: 1px 20px;
+    }
+    tbody td,
+    tfoot td {
+        // box-shadow: -1px -1px 0 0 color-use(line), 1px 0px 0 0 color-use(line);
+        background: color-use(background);
+        box-shadow: 0 0 0 1px color-use(line), 0 0 0 1px color-use(background);
+    }
+
+    tr.highlighted {
+        position: relative;
+        border-radius: 2px;
+        box-shadow: 0 0 0 2px color-use(primary);
+
+        th {
+            background: color-use(primary);
+            color: color-use(background-alt);
+        }
+    }
+    td.highlighted {
+        background: color-use(heading);
+        color: color-use(background);
+    }
+
+    &__item {
+        display: block;
+        position: relative;
+    }
+
+    tfoot {
+        td {
+            padding: 1px 0 0;
+            background: none;
+            border: 0;
+
+            input {
+                background: color-use(background-alt);
+                padding: 10px;
+                border: 0;
+                border-radius: 5px;
+            }
+        }
+    }
+}
+
+.example-text-sizes-tooltip {
+    position: absolute;
+    z-index: 10;
+    left: -15px;
+    top: calc(100% + 5px);
+    background: color-use(background);
+    color: color-use(text);
+    pointer-events: none;
+    display: none;
+    white-space: nowrap;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 1px solid color-use(line);
+}
+
+td:hover .example-text-sizes-tooltip {
+    display: block;
+}
+
+.example-button-list {
+    li {
+        outline: 1px solid color-use(line);
+        outline-style: dashed;
+    }
+}
+
+/**
+ * Controls for text size, leading-trim and text baseline
+ */
+.example-text-controls {
+    &__range {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+}
+
+/**
+ * Create text style classnames
+ */
+@each $breakpoint, $values in $text-sizes {
+    @each $name, $value in $values {
+        .text-example-#{$name} {
+            @extend %text--size-#{$name};
+        }
+    }
+}

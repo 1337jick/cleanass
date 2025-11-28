@@ -1,0 +1,37 @@
+/**
+ * Link style placeholder classname generator
+ *
+ * For each link style defined in variables/_colors.scss creates
+ * a %link--style-NAME placeholder classname
+ *
+ * See variables/_colors.scss
+ *
+ * @example
+ *     a     { @extend %link--style-default; }
+ *     nav a { @extend %link--style-text; }
+ */
+
+
+/**
+ * link styles
+ *
+ * Itterates through $theme-colors link styles and generates placeholder classnames
+ */
+
+$_link-styles-defined: ();
+
+@each $theme, $theme-colors in $color-themes {
+    @if map-has-key($theme-colors, link) {
+        @each $style-name, $style-colors in map-get($theme-colors, link) {
+            // Check if list already doesn't contain it
+            @if index($_link-styles-defined, $style-name) == null {
+                $_link-styles-defined: append($_link-styles-defined, $style-name);
+
+                // Classname
+                %link--style-#{$style-name} {
+                    @include link-colors-variant($style-colors)
+                }
+            }
+        }
+    }
+}

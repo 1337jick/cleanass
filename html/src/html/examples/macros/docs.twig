@@ -1,0 +1,15 @@
+{% macro docs (list, title) %}
+    {% set docsTitle = title is defined and title ? title : 'Documentation' %}
+
+    <ul
+        class="my-example example-dependencies example-dependencies--no-icon"
+        data-title="{{ docsTitle }}"
+    >
+        {% for href, title in list %}
+            <li data-type="docs"><span>
+                {# Open GitLab link #}
+                <a href="{{ href }}" target="_blank" class="leading-trim">{{ title }}</a>
+            </span></li>
+        {% endfor %}
+    </ul>
+{% endmacro %}

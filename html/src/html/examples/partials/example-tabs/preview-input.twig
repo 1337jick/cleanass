@@ -1,0 +1,61 @@
+{#
+<label for="tabs-example-input" class="leading-trim">Tabs</label>
+<select name="tabs-example" id="tabs-example-input">
+    <option value="a-foo" selected>Tab 1</option>
+    <option value="a-bar">Tab 2</option>
+</select>
+#}
+
+<div class="my-example">
+    {% include 'partials/form/select.twig' with {
+        input: {
+            name: 'tabs-example',
+            label: 'Tabs',
+            options: [
+                { id: 'a-foo', title: 'Tab 1' },
+                { id: 'a-bar', title: 'Tab 2' },
+            ],
+        }
+    } %}
+</div>
+
+<div
+    data-plugin="tabs"
+    data-tabs-input-selector='[name="tabs-example"]'
+>
+
+    <div class="tabs-contents">
+        <div
+            class="tabs-contents__content ui-background"
+            id="a-foo" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="false"
+        >
+
+            <p class="leading-trim">Fugiat id mollit excepteur deserunt voluptate. Minim laboris adipisicing labore velit ad sint. Velit proident dolore ad aliqua officia sint.</p>
+
+            {% include 'partials/form/checkbox.twig' with {
+                input: {
+                    label: 'Checkbox',
+                }
+            } %}
+
+        </div>
+        <div
+            class="tabs-contents__content ui-background"
+            id="a-bar" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="true"
+        >
+
+            <p class="leading-trim">Excepteur duis sunt occaecat do excepteur. Do eiusmod consequat exercitation voluptate pariatur. Pariatur anim nulla magna sunt nisi officia voluptate dolor cillum deserunt. Tempor enim et quis aute proident aliquip fugiat dolor ex. Laborum est excepteur consequat fugiat dolore commodo excepteur minim ullamco ullamco aliquip. Id ut officia non eu anim sunt reprehenderit quis ea dolor dolor ullamco.</p>
+
+            {% include 'partials/form/checkbox.twig' with {
+                input: {
+                    label: 'Checkbox',
+                }
+            } %}
+
+        </div>
+    </div>
+</div>

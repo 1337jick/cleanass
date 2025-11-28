@@ -1,0 +1,19 @@
+/**
+ * Animation where icon is rotated by 90deg
+ */
+
+@mixin buttonAnimationRotoateIcon() {
+    .btn__icon {
+        @include transition-button();
+        transition-property: transform;
+        will-change: transform;
+        transform: rotate(0deg);
+        visibility: visible;
+    }
+
+    @include button-state('hover down') {
+        .btn__icon {
+            transform: rotate(90deg);
+        }
+    }
+}

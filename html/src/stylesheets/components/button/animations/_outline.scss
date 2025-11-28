@@ -1,0 +1,69 @@
+/**
+ * Animation where line is filled
+ */
+
+@mixin buttonOutline() {
+    border-radius: 0 !important;
+    will-change: initial;
+
+    &:before,
+    &:after {
+        opacity: 0;
+    }
+
+    // Using SVG for outline
+    .btn__outline {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+
+        // Chrome line visual fix
+        // transform: translateX(0.25px);
+
+        rect {
+            fill: none;
+            stroke-width: 1.25;
+            width: calc(100% - 2px);
+            height: calc(100% - 2px);
+
+            // Using 1 2 to prevent small portion of blue line being visible on
+            // retina displays
+            // Using CSS variables because pathLength doesn't work in older iOS and we use JS
+            // to set --path-length
+            stroke-dasharray: var(--path-length, 1000px) 2000px;
+            stroke-dashoffset: 0;
+
+            @extend %transition-button;
+            transition-property: stroke-dashoffset, transform;
+            transform-origin: 50% 50%;
+        }
+        rect + rect {
+            stroke-dashoffset: var(--path-length, 1000px);
+
+            // If there is no hover, hide this element immediatelly to prevent
+            // animation
+            .no-hover & {
+                display: none;
+            }
+        }
+    }
+
+    @include button-state('hover down') {
+        > svg rect {
+            stroke-dashoffset: calc(var(--path-length) * -1);
+        }
+        > svg rect + rect {
+            stroke-dashoffset: 0;
+        }
+    }
+    @include button-state('active') {
+        > svg rect + rect {
+            display: block;
+            stroke-dashoffset: 0;
+        }
+    }
+}

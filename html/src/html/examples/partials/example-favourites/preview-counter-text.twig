@@ -1,0 +1,9 @@
+{% from 'macros/button.twig' import button %}
+
+<div class="group">
+    <span data-plugin="favouriteCounter">
+        Favourite item count: <span class="js-favourite-counter-text">0</span>
+    </span>
+
+    {% include 'examples/partials/example-favourites/buttons-list.twig' %}
+</div>

@@ -1,0 +1,47 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Simple scrollable list',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/utilities-scss/scrollable': 'Docs / Utilities SCSS / Scrollable list',
+    },
+    dependencies: [
+        'stylesheets/components/_scrollable.scss',
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        {# Warning that example can be seen only on mobile #}
+        <p class="my-example is-hidden--sm-down example-error leading-trim">
+            Example can be seen only on mobile phones<br >
+            On tablet and desktop elements are unstyled.
+        </p>
+
+        <p class="leading-trim">
+            Scrollable is a simple component which adds scrollbars and allows to list of links, buttons, texts.<br>
+            For cards, images, etc. consider using <a href="/examples/example-mobile-scrollable">Mobile Scrollable</a>
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-scrollable/code-main.twig') }}
+
+        <div class="scrollable">
+            <ul class="group group--nowrap-mobile">
+                {% for item in scrollables %}
+                    <li>
+                        {{ button({
+                            element: "span",
+                            class: "btn--secondary",
+                            text: item.name,
+                        }) }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

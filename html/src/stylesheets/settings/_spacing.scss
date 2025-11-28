@@ -1,0 +1,31 @@
+// Mixins are loaded after the configuration, explicitly load required functions here
+// @import 'mixins/lib/map-get-deep';
+// @import 'mixins/lib/str-split';
+// @import 'mixins/helpers/media';
+
+/*
+ * From these values is created `--spacing` CSS variable
+ * @see html/src/stylesheets/base/_spacing.scss
+ */
+
+$spacing-css-variable: (
+    xs: 20px,
+    md: 50px,
+    xxxl: 80px,
+);
+
+/*
+ * Spacing utility classnames
+ * From these are generated classnames pt-0, pt-1, pt-2, pt-3, pb-, mt-, mb-, py-, my-, ...
+ * See settings/_utilities.scss
+ */
+
+$spacing-classname-list: (
+    '0': 0px,
+
+    '1': var(--spacing),
+    '2': calc(var(--spacing) * 2),
+    '3': calc(var(--spacing) * 3),
+    '4': calc(var(--spacing) * 4),
+    '5': calc(var(--spacing) * 5),
+);

@@ -1,0 +1,95 @@
+{#
+    Macro to output a Vimeo video
+
+    Example, inline video:
+        {{ videoVimeo('https://player.vimeo.com/video/1234567', {
+            width: 640,
+            height: 480,
+            lazy: true
+        }) }}
+    Example, background video covering whole screen:
+        {{ backgroundVideoVimeo('https://player.vimeo.com/video/1234567', {
+            width: 640,
+            height: 480,
+            lazy: false
+        }) }}
+    Example, background video on top with auto height:
+        {{ backgroundVideoVimeo('https://player.vimeo.com/video/1234567', {
+            width: 640,
+            height: 480,
+            class: 'background background--top',
+            lazy: true
+        }) }}
+#}
+
+{% macro videoVimeo(url, attrs) %}
+    {%- from 'macros/html-attributes.twig' import htmlAttributes %}
+    {%- from 'macros/image.twig' import lazyPicture %}
+
+    {%- set vimeoUrlParams = ['muted', 'autoplay', 'autopause', 'loop', 'background'] %}
+    {%- set iframeAttrs = ['width', 'height'] %}
+
+    {# HTML attributes + parameters for video #}
+    {%- set attrs = {
+        width: 16,
+        height: 9,
+        lazy: true
+    }|merge(attrs|default({})) %}
+
+    {# Video parameters #}
+    {%- set params = attrs|pick(vimeoUrlParams) %}
+
+    {%- for key, value in params %}
+        {%- set value = value ? '1' : '0' %}
+        {%- set url = url ~ ('?' in url ? '&' : '?') %}
+        {%- set url = url ~ key|e('url') ~ '=' ~ value|e('url') %}
+    {%- endfor %}
+
+    <div
+        {{ htmlAttributes(attrs|omit(vimeoUrlParams)|omit(iframeAttrs)|omit(['iframe', 'placeholder', 'lazy', 'fetchpriority'])) }}
+        {% if attrs.width and attrs.height %}style="{# --iframe-width: {{ attrs.width }}px; --iframe-height: {{ attrs.height }}px; #} --iframe-ratio: {{ attrs.width / attrs.height }}; --aspect-ratio: {{ attrs.width }} / {{ attrs.height }}"{% endif %}
+    >
+        {% if attrs.placeholder|default(null) is not null %}
+            {{ lazyPicture(attrs.placeholder, {
+                class: 'background__placeholder img-cover',
+                width: attrs.width,
+                height: attrs.height,
+                lazy: attrs.lazy,
+                img: {
+                    fetchpriority: attrs.fetchpriority|default(null),
+                },
+            }) }}
+        {% endif %}
+        <iframe
+            {{ htmlAttributes(attrs|pick(iframeAttrs)|merge(attrs.iframe|default({}))) }}
+            src="{{ url }}"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            title="Vimeo video"
+            loading="{{ attrs.lazy ? 'lazy' : 'eager' }}"
+            {% if attrs.lazy %}data-plugin="lazy"{% endif %}
+
+            {# In case Iframe loads before the lazy plugin has initialized we need to mark this as complete #}
+            onload="this.complete = true"
+            {# scrolling="no" #}
+        ></iframe>
+    </div>
+{% endmacro %}
+
+{% macro backgroundVideoVimeo (url, attrs) %}
+    {% import _self as helpers %}
+
+    {%- set attrs = {
+        class: 'background background--cover',
+        loop: true,
+        muted: true,
+        autoplay: true,
+        autopause: false,
+        background: true,
+        'data-plugin': 'iframeSize',
+        iframe: {},
+        placeholder: null,
+    }|merge(attrs) %}
+
+    {{- helpers.videoVimeo(url, attrs) -}}
+{% endmacro %}

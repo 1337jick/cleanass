@@ -1,0 +1,47 @@
+{% extends 'examples/layouts/example.twig' %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+
+{% set examplePageConfig = {
+    title: 'Accordion example with a scroll',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/accordion': 'Docs / Components and plugins / Accordion',
+    },
+    dependencies: [
+        'stylesheets/components/_accordion.scss',
+        'stylesheets/components/animations/_height.scss',
+        'javascripts/components/accordion.js',
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <p>
+            Scrolls automatically to make sure accordion content is visible on the screen
+        </p>
+
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-accordion-with-scroll/code.twig') }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-accordion-with-scroll/preview.twig' %}
+            </div>
+        </div>
+
+
+        <br><br><br><br><br><br><br><br><br><br>
+        <br><br><br><br><br><br><br><br><br><br>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-accordion-tabs.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-accordion-tabs.js") }}"></script>
+{% endblock %}

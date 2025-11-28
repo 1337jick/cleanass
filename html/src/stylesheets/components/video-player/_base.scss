@@ -1,0 +1,302 @@
+/**
+ * Embeded video with 16:9 ratio
+ * Preserves aspect ratio during resize
+ */
+
+.video-player {
+    --aspect-ratio: 16 / 9;
+    #{ --video-player-background }: color-use(background);
+
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    background: var(--video-player-background);
+    aspect-ratio: var(--aspect-ratio);
+
+    // The video tag and iframe in the case of vimeo
+    &__inner {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+
+        iframe {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    // Preview image
+    &__preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        background: var(--video-player-background);
+
+        .video-player--started & {
+            display: none;
+        }
+    }
+
+    // Play button when placeholder is specified
+    &__play {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    // Control Panel
+    &__panel {
+        position: absolute;
+        z-index: 1;
+
+        // Play/pause buttons
+        // Pause is hidden by default.
+        &__toggler {
+            position: relative;
+            pointer-events: all;
+
+            &__btn--pause {
+                display: none;
+            }
+        }
+
+        // Mute/unmute buttons
+        // Unmute is hidden by default.
+        &__mute {
+            &__inner--unmute {
+                display: none;
+            }
+        }
+
+        // Fullscreen/minimize buttons
+        // Minimize is hidden by default.
+        &__fullscreen {
+            position: relative;
+            pointer-events: all;
+
+            &__inner--minimize {
+                display: none;
+            }
+        }
+    }
+
+    // Hiding control panel due to inactivity
+    &.video-player--panel-hidden {
+        cursor: none;
+
+        .video-player__panel {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    }
+
+    // When the video is playing the play button is hidden and the pause button is shown
+    &.video-player--playing {
+        .video-player__panel {
+            &__toggler {
+                &__btn--play {
+                    display: none;
+                }
+
+                &__btn--pause {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    // When the video is muted the mute button is hidden and the unmute button is shown
+    &.video-player--muted {
+        .video-player__panel {
+            &__mute {
+                &__inner--mute {
+                    display: none;
+                }
+
+                &__inner--unmute {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    // When the video is shown in full screen, a button is shown that makes the video normal size
+    &:fullscreen {
+        .video-player__panel {
+            &__fullscreen {
+                &__inner--fullscreen {
+                    display: none;
+                }
+
+                &__inner--minimize {
+                    display: block;
+                }
+            }
+        }
+    }
+}
+
+/**
+ * When custom controls are enabled show overlay to prevent
+ * interaction with video / iframe elements
+ */
+.video-player--controls {
+    .video-player__inner {
+        pointer-events: none;
+    }
+}
+
+/**
+ * For fullscreen, set the dimensions equal to the screen size
+ */
+.video-player.video-player--fullscreen {
+    width: 100vw;
+    height: 100svh;
+}
+
+/**
+ * We set the video tag object-fit: cover
+ * For the frame we rely on the variables --iframe-height and --iframe-width, which are calculated by js
+ * and --ratio, which is set during initialization.
+ */
+.video-player--cover {
+    .video-player__inner {
+        object-fit: cover;
+
+        iframe {
+            width: unquote('max(100%, calc(var(--iframe-height) * calc(var(--ratio)) * 1px))');
+            height: unquote('max(100%, calc(var(--iframe-width) / calc(var(--ratio)) * 1px))');
+            aspect-ratio: unset;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
+
+
+/**
+ * Styles for the progress bar and everything inside it
+ */
+.video-player-progress {
+    #{ --video-player-progress-circle-size }: scaled(8px);
+    #{ --video-player-progress-circle-background }: color-use(primary);
+    #{ --video-player-progress-bar-height }: scaled(42px);
+    #{ --video-player-progress-bar-line-height }: scaled(2px);
+    #{ --video-player-progress-bar-background }: color-use(line);
+    #{ --video-player-progress-bar-moving }: color-use(primary);
+    #{ --video-player-progress-bar-hover }: color-use(heading);
+
+    position: relative;
+
+    // Displays the timer
+    &__timer {
+        position: absolute;
+        top: 0;
+        transform: translate(-50%, -100%);
+        width: max-content;
+    }
+
+    // Progress bar progress indicator circle
+    &__circle {
+        position: absolute;
+        background: var(--video-player-progress-circle-background);
+        width: var(--video-player-progress-circle-size);
+        height: var(--video-player-progress-circle-size);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        top: 50%;
+        left: 0;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    // Progress bar line
+    &__bar {
+        position: relative;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-grow: 1;
+        // height to create larger clickable zone
+        height: var(--video-player-progress-bar-height);
+        z-index: 1;
+        overflow: hidden;
+        cursor: pointer;
+
+        // Static background of progress bar
+        // parent creates clickable space around ::after line
+        &::after {
+            content: '';
+            position: absolute;
+            top: calc(50% - var(--video-player-progress-bar-line-height) / 2);
+            left: 0;
+            width: 100%;
+            height: var(--video-player-progress-bar-line-height);
+            background-color: var(--video-player-progress-bar-background);
+        }
+
+        // Progress bar line that shows the progress of watching the video
+        &__inner {
+            position: absolute;
+            top: calc(50% - var(--video-player-progress-bar-line-height) / 2);
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            border-top: var(--video-player-progress-bar-line-height) solid var(--video-player-progress-bar-moving);
+            z-index: 3;
+            @extend %transition;
+            transition-duration: 0.333s;
+            transition-timing-function: linear;
+            transition-property: transform;
+            will-change: width;
+            pointer-events: none;
+        }
+
+        // Progress bar line that shows at what point we rewind the video
+        // Shown when hovering over the progress bar
+        &__hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: all;
+
+            // hover line
+            &::after {
+                content: '';
+                position: absolute;
+                top: calc(50% - var(--video-player-progress-bar-line-height) / 2);
+                left: 0;
+                width: var(--mouseX);
+                height: var(--video-player-progress-bar-line-height);
+                background-color: var(--video-player-progress-bar-hover);
+                opacity: 0;
+                will-change: opacity;
+                pointer-events: none;
+            }
+
+            @include link-hover() {
+                &::after  {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{% set options = options|default({}) %}
+
+<div class="form-group">
+    {% include 'partials/form/text.twig' with {
+        input: {
+            label: 'Phone',
+            'data-plugin': 'inputMask',
+            'data-maska': '+#9999999999',
+            'data-maska-tokens': '9:[0-9]:optional',
+        }
+    } only %}
+</div>

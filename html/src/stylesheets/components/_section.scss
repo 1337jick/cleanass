@@ -1,0 +1,121 @@
+.section {
+    position: relative;
+
+    // We use using :where to reduce specificity of CSS selector, actual specificity is ".section"
+    // We use .section + section because section can be used as semantic wrapper around actual .section elements
+    &:where(:not(:first-child, .section--no-margin), .section + section:not(.section) > .section:first-child) {
+        // Fix blinking line between sections
+        margin-top: -1px;
+    }
+
+    &__content {
+        position: relative;
+        height: 100%;
+    }
+}
+
+/**
+ * Position section above other sections
+ * Useful when using parallax
+ */
+
+.section--top {
+    z-index: 1;
+}
+
+/**
+ * Prevent section overflow using clip-path
+ * This allows to use sticky elements while visually having section overflow
+ * It doesn't have performance improvements as "section--no-overflow" does.
+ *
+ * .section-no-overflow uses clipping if it detects .sticky
+ * .section--no-overflow-clip always uses clipping - use this if position: sticky is used inside the section but without .sticky class
+ */
+
+.no-scroll-smooth .section--no-overflow:where(:has(.sticky)),
+.no-scroll-smooth .section--no-overflow-clip {
+    clip-path: inset(0px 0px 0px 0px);
+    contain: content;
+
+    // We use :before and :after to force margin collapse
+    &:before,
+    &:after {
+        content: '';
+        display: block;
+        overflow: hidden;
+    }
+}
+
+/**
+ * Prevent section overflow
+ * This is a performance optimization
+ */
+
+.no-scroll-smooth .section--no-overflow:where(:not(:has(.sticky))),
+.has-scroll-smooth .section--no-overflow,
+.has-scroll-smooth .section--no-overflow-clip {
+    &,
+    .section__content {
+        overflow: hidden;
+        contain: content;
+    }
+}
+
+/**
+ * Overflow only when using smooth scroll
+ * This is needed for sections which have sticky content inside of them, because
+ * sticky only works if it's inside the `overflow: visible`
+ */
+
+// .has-scroll-smooth .section--no-overflow-smooth-scroll {
+//     &,
+//     .section__content {
+//         overflow: hidden;
+//         contain: content;
+//     }
+// }
+
+/**
+ * Section which is full viewport height
+ */
+
+.section--full-height {
+    // Performance optimization
+    content-visibility: auto;
+
+    &,
+    .section__content {
+        contain: strict;
+        width: 100%;
+        height: 100svh;
+    }
+
+    &:where(:first-child:not(:last-child)) {
+        // Prevent colored line at the bottom of the page on page load
+        // due to next section moving over the intro section
+        height: calc(100svh + 1px);
+    }
+}
+
+/**
+ * Performance optmimization, `transform` property is used by smooth scroll library
+ * to move elements
+ */
+
+.has-scroll-smooth [data-scroll] {
+    will-change: transform;
+}
+
+/**
+ * Chrome bug fix with elements disappearing when scrolling back to the top
+ * https://github.com/locomotivemtl/locomotive-scroll/issues/361
+ * https://github.com/locomotivemtl/locomotive-scroll/issues/353
+ *
+ * !IMPORTANT: Uncomment only if actually needed
+ */
+
+/*
+.has-scroll-smooth [data-scroll-section] {
+    perspective: 1px;
+}
+*/

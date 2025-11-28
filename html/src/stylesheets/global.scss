@@ -1,0 +1,51 @@
+/**
+ * @page styles Style Guide
+ * @group settings 0 Settings
+ * @group components 1 Components
+ * @group modules 2 Modules
+ *
+ * Global styles which are included in all pages
+ */
+
+@import 'normalize-scss/sass/normalize/import-now';
+
+@import 'imports';
+
+@import 'base/fonts';
+@import 'base/spacing';
+@import 'base/base';
+@import 'base/color';
+@import 'base/helpers';
+@import 'base/links';
+@import 'base/dev-tools';
+
+// @import 'generated/icons';
+@import 'components/icons';
+@import 'components/import-text';
+@import 'components/import-button';
+@import 'components/import-animations';
+// @import 'components/import-modal';
+// @import 'components/import-form';
+@import 'components/import-cookie-consent';
+
+@import 'components/themes';
+@import 'components/container';
+@import 'components/grid';
+@import 'components/utilities';
+@import 'components/hidden';
+@import 'components/group';
+
+@import 'components/smooth-scroll';
+@import 'components/section';
+
+// @import 'components/background';
+@import 'components/ajax-page-loader';
+@import 'components/preloader';
+@import 'components/scrollable';
+
+@import 'modules/header';
+@import 'modules/footer';
+@import 'modules/turn-message';
+
+// This is used to simulate old browser
+@import 'modules/browser-message/test';

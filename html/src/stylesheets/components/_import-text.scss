@@ -1,0 +1,20 @@
+/**
+ * @page components/text Text styles
+ * @parent components
+ */
+
+@import 'components/text/typography';
+@import 'components/text/styles';
+@import 'components/text/block';
+@import 'components/text/block-lists';
+@import 'components/text/block-table';
+@import 'components/text/code';
+@import 'components/text/hr';
+@import 'components/text/leading-trim';
+@import 'components/text/baseline';
+
+/**
+ * If using javascripts/components/table-mobile.js plugin then uncomment
+ * following line
+ */
+// @import 'components/text/block-table-mobile';

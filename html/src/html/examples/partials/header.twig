@@ -1,0 +1,61 @@
+{% from 'macros/html-attributes.twig' import htmlAttributes %}
+
+{# Header attribute defaults, can be overwritten for each page #}
+{% set headerAttrs = {
+    'class': 'ui-light',
+    'animated': false,
+    'sticky': true,
+    'themed': true,
+}|merge(headerAttrs|default({})) %}
+
+{# If header is sticky, then add class and plugin #}
+{% if headerAttrs.sticky %}
+    {% set headerAttrs = headerAttrs|merge({
+        'class': 'header--sticky ' ~ (headerAttrs.class|default('')),
+        'data-plugin': 'stickyHeader ' ~ (headerAttrs['data-plugin']|default('')),
+    }) %}
+{% endif %}
+
+{# If we are animating header on page load then add `reveal` plugin #}
+{% if headerAttrs.animated %}
+    {# @TODO Replace animation and delay as needed #}
+    {% set headerAttrs = headerAttrs|merge({
+        'data-plugin': 'reveal ' ~ (headerAttrs['data-plugin']|default('')),
+        'data-reveal-element-distance': '0',
+        'data-reveal-group-distance': '0',
+        'data-reveal-delay': 250,
+        'data-reveal': 'slide-in-top',
+    }) %}
+{% endif %}
+
+{# If header theme should change depending on element below it then add `themed` plugin #}
+{% if headerAttrs.sticky and headerAttrs.themed %}
+    {% set headerAttrs = headerAttrs|merge({
+        'data-plugin': 'themed ' ~ (headerAttrs['data-plugin']|default('')),
+    }) %}
+{% endif %}
+
+{# Header attributes output as HTML attributes #}
+{% set headerHTMLAttrs = headerAttrs|omit(['class', 'animated', 'sticky', 'themed']) %}
+
+
+<header
+    class="header is-hidden--print {{ headerAttrs.class }}"
+    {{ htmlAttributes(headerHTMLAttrs) }}
+>
+    <div class="header__background"></div>
+    <div class="header__content container-h-example">
+        <div class="group group--middle">
+            <a href="#example-menu" class="leading-trim">Menu</a>
+
+            {% if examplePageConfig.links and examplePageConfig.links|length %}
+            <div class="group group--middle group--example text-small">
+                {% for link in examplePageConfig.links %}
+                    <a href="{{ link.href }}" class="leading-trim">{{ link.title }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</header>
+

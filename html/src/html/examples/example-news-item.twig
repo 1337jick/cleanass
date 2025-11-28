@@ -1,0 +1,111 @@
+{# News item data #}
+{% set item = {
+    image: {
+        xs: { "src": "/assets/images/media/example-images/stock-landscape@xs.webp", "width": 720, "height": 1200 },
+        md: { "src": "/assets/images/media/example-images/stock-landscape@md.webp", "width": 1080, "height": 675 },
+        lg: { "src": "/assets/images/media/example-images/stock-landscape@lg.webp", "width": 1440, "height": 900 },
+        xxl: { "src": "/assets/images/media/example-images/stock-landscape@xxl.webp", "width": 1920, "height": 1200 },
+        xxxl: { "src": "/assets/images/media/example-images/stock-landscape@xxxl.webp", "width": 2400, "height": 1500 }
+    },
+    title: "Ad ea dolor exercitation dolore fugiat dolor",
+    description: "",
+    content: "<p>Ex ex laboris ullamco esse minim non sunt veniam anim. Culpa qui eu consequat eu duis mollit minim culpa exercitation minim veniam excepteur ipsum dolore.</p><p>Eu nisi eu labore cupidatat laborum. Aliquip anim nulla aliqua et velit id ad laboris.</p>",
+    url: "/examples/example-news-item",
+    dateDate: "February 22",
+    dateYear: "2021",
+    datePublished: "2021-02-22T00:00:00+02:00",
+    dateModified: "2021-02-22T00:00:00+02:00",
+} %}
+
+{# SEO / Meta title and description #}
+{% set title = item.title %}
+{% set description = item.description %}
+
+{# Current page path, used for canonical. Remove this line if Symfony is used #}
+{% set currentPagePath = item.url %}
+
+{# Breadcrumbs #}
+{% set breadcrumbs = [
+    { title: 'Homepage', url: '/' },
+    { title: 'News page example', url: '/examples/example-news' },
+    { title: item.title, url: item.url, disabled: true },
+] %}
+
+
+{% from 'macros/image.twig' import lazyPicture %}
+{% extends 'layouts/base.twig' %}
+
+
+{# Open graph image #}
+{% if item.image|default(false) %}
+    {% block image %}{{ host }}{{ item.image.xxxl.src }}{% endblock %}
+{% endif %}
+
+{# SEO schema#}
+{% block schemas %}
+    {% include 'partials/schemas/newsarticle-schema.twig' with {
+        host: host,
+        name: item.title,
+        description: item.description,
+        url: item.url,
+        image: item.image ? item.image.xxxl.src : null,
+        datePublished: item.datePublished,
+        dateModified: item.dateModified,
+        organization: organization,
+    } %}
+{% endblock %}
+
+{% block body %}
+    {# We use parent() for body only for example pages #}
+    {{ parent() }}
+
+    <section
+        class="section section--no-overflow ui-background"
+        data-scroll-section
+    >
+        <div class="container-h container-v pt-2">
+
+            {# Breadcrumbs list #}
+            {# Link to current page must be 'disabled': true #}
+            {% include 'partials/breadcrumbs.twig' with {
+                breadcrumbs: breadcrumbs,
+            } %}
+
+            {% if item.image|default(false) %}
+                <figure>
+                    {{ lazyPicture(item.image, {
+                        class: 'img-full',
+                        alt: item.title,
+                    }) }}
+                </figure>
+            {% endif %}
+
+            <h1 class="leading-trim">
+                {{ item.title }}
+            </h1>
+
+            <time datetime="{{ item.datePublished }}">
+                {{ item.dateDate }}, {{ item.dateYear }}
+            </time>
+
+            <div class="text">
+                {{ item.content|raw }}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-news.css") }}">
+{% endblock %}
+
+{# Scripts #}
+{% block javascriptsShared %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/shared.js") }}"></script>
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-ajaxlist.js") }}"></script>
+{% endblock %}

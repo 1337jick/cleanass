@@ -1,0 +1,27 @@
+{% raw %}
+<div
+    class="carousel carousel--md-up carousel--not-ready"
+    data-plugin="carousel"
+    data-carousel-enable-mq="md-up"
+    data-carousel-slides-per-view="1"
+>
+    ...
+
+    {# If there is no JS, then navigation buttons are useless, so we hide it #}
+    <div class="is-hidden--no-js">
+        {# To next / previous navigation buttons add "js-carousel-prev" and "js-carousel-next" #}
+        {{ button({
+            class: 'btn--primary js-carousel-prev',
+            text: 'Previous image',
+            element: 'span',
+            tabindex: false,
+        }) }}
+        {{ button({
+            class: 'btn--primary js-carousel-next',
+            text: 'Next image',
+            element: 'span',
+            tabindex: false,
+        }) }}
+    </div>
+</div>
+{% endraw %}

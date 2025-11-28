@@ -1,0 +1,38 @@
+{% raw %}
+<select name="tabs-example" id="tabs-example-input">
+    <option value="tab-1" selected>Tab 1</option>
+    <option value="tab-2">Tab 2</option>
+</select>
+
+<div
+    data-plugin="tabs"
+    data-tabs-input-selector='[name="tabs-example"]'
+>
+
+    <div class="tabs-contents">
+        {# First item is visible #}
+        <div
+            class="tabs-contents__content ui-background"
+            id="tab-1" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="false"
+        >
+
+            ...
+
+        </div>
+
+        {# All other items are hidden #}
+        <div
+            class="tabs-contents__content ui-background"
+            id="tab-2" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="true"
+        >
+
+            ...
+
+        </div>
+    </div>
+</div>
+{% endraw %}

@@ -1,0 +1,69 @@
+/*
+ * Example favourites styles
+ */
+
+@import 'imports';
+@import 'components/tabs';
+@import 'components/import-form';
+
+/*
+ * Example favourite card
+ */
+.example-card {
+    border: 2px dashed color-use(line);
+    border-radius: 4px;
+
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: scaled(200px);
+    height: scaled(150px);
+    padding: var(--spacing-example);
+
+    // Border color animation
+    @extend %transition;
+    transition-property: border-color, opacity;
+
+    // Title
+    &__title {
+        color: color-use(small);
+
+        // Text color animation
+        @extend %transition;
+        transition-property: color;
+    }
+
+    // In actual code should use BEM__element {}
+    .btn {
+        position: absolute;
+        right: var(--spacing-example-small);
+        bottom: var(--spacing-example-small);
+    }
+}
+
+.example-card--active {
+    border-color: color-use(primary);
+
+    .example-card__title {
+        color: color-use(primary);
+    }
+}
+
+.example-card--disabled {
+    opacity: 0.5;
+}
+
+/*
+ * Counter wrapper
+ */
+.example-counter {
+    border: 2px dashed color-use(line);
+    border-radius: 4px;
+
+    display: inline-block;
+    padding: var(--spacing-example-small);
+}
+
+.example-counter--active {
+    border-color: color-use(primary);
+}

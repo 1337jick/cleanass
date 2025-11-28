@@ -1,0 +1,172 @@
+/**
+ * Utility classnames to position background images, videos
+ * and iframes
+ *
+ * Additional styles for video and iframe in stylesheets/base/_base.scss
+ */
+
+.background {
+    position: absolute;
+    overflow: hidden;
+    overflow: clip; // for performance
+    left: 0;
+    top: 0;
+
+    iframe,
+    &__placeholder {
+        // Prevent mouse wheel and touch scroll from being hijacked by iframe
+        // NOTE: this prevents user from clicking it too
+        pointer-events: none;
+    }
+
+    // Overlay element to fix Safari iframe pointer-events not working
+    _::-webkit-full-page-media,
+    _:future,
+    &:has(iframe):after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+img.background,
+.background img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/**
+ * Positioned at the top of the container
+ */
+
+.background--top {
+    width: 100%;
+}
+
+/**
+ * Positioned at the bottom of the container
+ */
+
+.background--bottom {
+    width: 100%;
+    top: auto;
+    bottom: 0;
+}
+
+/**
+ * Background which covers whole area
+ * Iframe covers whole screen
+ */
+
+.background--cover {
+    // These can be overwritten by JS to make iframe
+    // cover some area instead of whole screen
+    --iframe-width: 100vw;
+    --iframe-height: 100svh;
+
+    width: 100%;
+    height: 100%;
+}
+
+.background--cover img,
+img.background--cover,
+.background--cover video,
+video.background--cover {
+    // Image and video elements can use object-fit
+    height: 100%;
+    object-fit: cover;
+
+    // Center
+    object-position: 50% 50%;
+
+    // Revert styles
+    aspect-ratio: unset;
+}
+
+.background--cover iframe,
+.background__placeholder {
+    position: absolute;
+
+    // Cover whole area
+    width: unquote('max(100%, calc(var(--iframe-height) * var(--iframe-ratio)))');
+    height: unquote('max(100%, calc(var(--iframe-width) / var(--iframe-ratio)))');
+
+    // Revert styles
+    aspect-ratio: unset;
+
+    // Center
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/**
+ * When we use sticky--full-height--scroll-through we need to increase
+ * background height and adjust position of the background
+ */
+
+.background--cover.background--scroll-through,
+.sticky--full-height--scroll-through .sticky__layer--sticky > .background--cover {
+    // Because we use sticky--full-height--scroll-through we need to increase
+    // background height
+    height: 105.7143%;
+    --iframe-height: 105.7143svh;
+
+    .background--cover {
+        --iframe-height: 105.7143svh;
+    }
+}
+.sticky--full-height--scroll-through:where(.sticky--under-previous) .sticky__layer--sticky > .background--cover {
+    top: -5.7143%;
+}
+.sticky--full-height--scroll-through:where(.sticky--under-previous.sticky--under-next) .sticky__layer--sticky > .background--cover {
+    top: -2.85715%;
+}
+
+/**
+ * Content alignment
+ *
+ * Each classname is .background--align-X-Y where are X and Y
+ * are number representing a percentage
+ *
+ * @example
+ *   .background--align-50-0 // center top
+ *   .background--align-100-100 // right bottom
+ */
+
+// @TODO Uncomment as needed
+$alignments: (
+    // Top
+    // '0-0': (x: 0%, y: 0%),
+    // '50-0': (x: 50%, y: 0%),
+    // '100-0': (x: 100%, y: 0%),
+    // Middle
+    // '0-50': (x: 0%, y: 50%),
+    // '100-50': (x: 100%, y: 50%),
+    // Bottom
+    // '0-100': (x: 0%, y: 100%),
+    // '50-100': (x: 50%, y: 100%),
+    // '100-100': (x: 100%, y: 100%),
+);
+
+@each $postfix, $position in $alignments {
+    .background--align-#{ $postfix } {
+        $x: map-get($position, x);
+        $y: map-get($position, y);
+
+        img,
+        video {
+            object-position: #{$x} #{$y};
+        }
+        iframe,
+        .background__placeholder {
+            left: $x;
+            top: $y;
+            transform: translate(#{$x * -1}, #{$y * -1});
+        }
+    }
+}

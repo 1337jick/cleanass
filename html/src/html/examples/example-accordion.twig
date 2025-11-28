@@ -1,0 +1,171 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Accordion example',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/accordion': 'Docs / Components and plugins / Accordion',
+    },
+    dependencies: [
+        'stylesheets/components/_accordion.scss',
+        'stylesheets/components/animations/_height.scss',
+        'javascripts/components/accordion.js',
+    ],
+    links: [
+        { href: '#simple', title: 'Simple' },
+        { href: '#mobile-only', title: 'Mobile only' },
+        { href: '#fixed-height', title: 'Fixed height' },
+        { href: '#only-one', title: 'Only one open' },
+        { href: '#at-least-one', title: 'At least one open' },
+        { href: '#inside-tabs', title: 'Inside tabs' },
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <div class="example-code-preview" id="simple">
+            {{ includeCodeFile('examples/partials/example-accordion/code-main.twig', {
+                collapsed: true,
+                tooltips: [
+                    { line: [11, 12], char: [13, 33], text: 'Example of first item expanded' },
+                    { line: [20, 21], char: [9, 45], text: 'Example of first item expanded' },
+                    { line: [33, 33], char: [13, 34], text: 'Example of second item collapsed' },
+                    { line: [41, 41], char: [9, 27], text: 'Example of second item collapsed' },
+                ],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-accordion/preview-main.twig' %}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="mobile-only">
+            Mobile only accordion
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-accordion/code-mobile-only.twig', {
+                highlight: [[4, 4]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-accordion/preview-mobile-only.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="fixed-height">
+            Fixed height accordion
+        </h2>
+
+        <p class="leading-trim">
+            Automatically set accordion height to the maximum size it can be to prevent accordion
+            from changing height when items are opened / closed
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-accordion/code-fixed-height.twig', {
+                highlight: [[4, 4]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-accordion/preview-fixed-height.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="only-one">
+            Only one item open at a time
+        </h2>
+
+        <p class="leading-trim">
+            Only one item can be opened at a time<br />
+            All other items will be closed when any other is opened
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-accordion/code-only-one.twig', {
+                highlight: [[4, 4]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-accordion/preview-only-one.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="at-least-one">
+            At least one item open
+        </h2>
+        <p class="leading-trim">
+            Prevent closing item if it's the only one opened<br>
+            At all times one item will be open
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-accordion/code-at-least-one.twig', {
+                highlight: [[4, 4]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-accordion/preview-at-least-one.twig' %}
+            </div>
+        </div>
+
+        <p class="leading-trim my-example">
+            Combine with <code class="simple">data-accordion-only-one="true"</code> to make only one accordion always visible.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-accordion/code-exactly-one.twig', {
+                highlight: [[4, 5]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-accordion/preview-exactly-one.twig' %}
+            </div>
+        </div>
+
+        <p class="leading-trim my-example">
+            Combine with <code class="simple">data-accordion-only-one="true"</code> to make only one accordion always visible.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-accordion/code-disable-heading.twig', {
+                highlight: [[6, 6]],
+                tooltips: [
+                    { line: [14, 14], char: [30, 41], text: 'Add class to the heading' },
+                ],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-accordion/preview-disable-heading.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="inside-tabs">
+            Accordion inside the tabs test
+        </h2>
+
+        <div class="example-preview">
+            {% include 'examples/partials/example-accordion/preview-tabs.twig' %}
+        </div>
+
+        <br><br><br><br><br>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-accordion-tabs.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-accordion-tabs.js") }}"></script>
+{% endblock %}

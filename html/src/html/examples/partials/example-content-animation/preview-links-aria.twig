@@ -1,0 +1,25 @@
+<div
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "fadeIn"},
+        "changeHide": {"name": "fadeOut"}
+    }'
+    data-content-animation-plugins="controller events height counter"
+>
+    <div class="content-animation">
+        {% for item in items %}
+            <div
+                id="links-aria-{{ item.id }}"
+                data-content-animation-item="{{ item.id }}"
+                class="ui-background {{ loop.first ? '' : 'is-hidden' }}"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                <p>
+                    {{ item.text|raw }}
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include 'examples/partials/example-content-animation/navigation-links-aria.twig' with { items: items, prefix: 'links-aria-' } %}
+</div>

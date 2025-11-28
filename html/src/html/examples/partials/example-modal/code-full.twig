@@ -1,0 +1,13 @@
+{% raw %}
+{% from 'macros/modal.twig' import modal, endModal %}
+
+{% block modal %}
+    {{ modal({
+        id: 'modal-center',
+        label: 'Full screen modal',
+        class: 'modal--full',
+    }) }}
+        ...
+    {{ endModal() }}
+{% endblock %}
+{% endraw %}

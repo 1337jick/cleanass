@@ -1,0 +1,73 @@
+/**
+ * Styles for parallax "imageMove" pattern
+ *
+ * Increases image size comparing to the container element, parallax
+ * "imageMove" pattern moves image by amount same as size difference
+ */
+
+$parallax-image-move-offset: 20%;
+
+.parallax-image-move {
+    overflow: hidden;
+
+    img {
+        display: block;
+        position: relative;
+        object-fit: cover;
+
+        /* prettier-ignore */
+        margin-bottom: adaptive-value(
+            (
+                xs: 0,
+                md: (1 - 100% / (100% + $parallax-image-move-offset)) * -100%, // so that picture is by 20% larger
+            )
+        );
+    }
+}
+
+.parallax-image-move.background--cover {
+    img {
+        margin-bottom: 0;
+        height: adaptive-value(
+            (
+                xs: 100%,
+                md: 100% + $parallax-image-move-offset,
+            )
+        );
+    }
+}
+
+.parallax-image-move.background--top-cover {
+    img {
+        margin-bottom: 0;
+        height: adaptive-value(
+            (
+                xs: auto,
+                md: 100% + $parallax-image-move-offset,
+            )
+        );
+    }
+}
+
+@include media-breakpoint(md-up) {
+    .sticky-slider {
+        .parallax-image-move img {
+            /* prettier-ignore */
+            margin-right: adaptive-value(
+                (
+                    xs: 0,
+                    md: (1 - 100% / (100% + $parallax-image-move-offset)) * -100%, // so that picture is by 20% larger
+                )
+            );
+            margin-bottom: 0;
+
+            height: auto;
+            width: 100% + $parallax-image-move-offset;
+        }
+        .parallax-image-move.background--cover img,
+        .parallax-image-move.background--top-cover img {
+            height: auto;
+            width: 100% + $parallax-image-move-offset;
+        }
+    }
+}

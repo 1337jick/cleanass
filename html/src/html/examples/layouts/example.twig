@@ -1,0 +1,80 @@
+{# This layout is used for "examples" page, DON'T USE FOR REGULAR WEBSITE PAGES #}
+{% extends 'examples/layouts/base.twig' %}
+
+{% from 'examples/macros/docs.twig' import docs %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+
+
+{# Add header placeholder, add title, create "examplePageContent" block #}
+{% block body %}
+    {% if examplePageConfig.headerPlaceholder %}
+        <div data-scroll-section>
+            <div class="header-sticky-placeholder is-hidden--print"></div>
+        </div>
+    {% endif %}
+
+    {# Output primary (first) theme #}
+    {% if examplePageConfig.withSection %}
+        <section
+            class="section {{ themes[0].class }} ui-background"
+            data-scroll-section
+            style="scroll-snap-type: y mandatory;"
+        >
+    {% endif %}
+        {% if not examplePageConfig.withSection %}
+            <section
+                class="section {{ themes[0].class }} ui-background"
+                data-scroll-section
+                style="scroll-snap-type: y mandatory;"
+            >
+        {% endif %}
+            {% set configDocs = examplePageConfig.docs|default([]) %}
+            {% set configConfig = examplePageConfig.config|default([]) %}
+            {% set configDependencies = examplePageConfig.dependencies|default([]) %}
+
+            {% if (examplePageConfig.title and examplePageConfig.showTitle) or configDocs|length or configConfig|length or configDependencies|length %}
+                <div class="container-h-example py-example">
+                    {% if examplePageConfig.title and examplePageConfig.showTitle %}
+                        <h1 class="leading-trim">
+                            {{ examplePageConfig.title }}
+                        </h1>
+                    {% endif %}
+
+                    {% if configDocs|length %}
+                        {{ docs(configDocs) }}
+                    {% endif %}
+                    {% if configConfig|length %}
+                        {{ dependencies(configConfig, getSourcePath(), 'Config') }}
+                    {% endif %}
+                    {% if configDependencies|length %}
+                        {{ dependencies(configDependencies, getSourcePath()) }}
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% if not examplePageConfig.withSection %}
+            </section>
+        {% endif %}
+
+        {% set isFirstTheme = true %}
+        {% block examplePageContent %}{% endblock %}
+    {% if examplePageConfig.withSection %}
+        </section>
+    {% endif %}
+
+    {# Output other themes #}
+    {% if examplePageConfig.themed %}
+        {% for theme in themes %}
+            {% if theme.class != 'ui-print' and not loop.first %}
+                <section
+                    class="section {{ theme.class }} ui-background"
+                    data-scroll-section
+                >
+                    <code>class="{{ theme.class }}"</code>
+                    {% set isFirstTheme = false %}
+                    {{ block('examplePageContent') }}
+                </section>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endblock %}
+

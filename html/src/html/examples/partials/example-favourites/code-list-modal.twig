@@ -1,0 +1,20 @@
+{% raw %}
+{% from 'macros/modal.twig' import modal, endModal %}
+
+{% block modal %}
+    {{ modal({
+        id: 'modal-favourites',
+        label: 'Favourites',
+        class: 'modal--full',
+    }) }}
+
+        <div
+            data-plugin="tabs favouriteList"
+            data-favourite-list-endpoint="/assets/json/favourite-list-tabs.json"
+        >
+            ...
+        </div>
+
+    {{ endModal() }}
+{% endblock %}
+{% endraw %}

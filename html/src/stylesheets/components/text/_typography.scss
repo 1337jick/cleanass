@@ -1,0 +1,116 @@
+/**
+ * @name Default text and font styles
+ *
+ * See extends/_text-styles.scss
+ * See extends/_text-sizes.scss
+ * See settings/_text.scss
+ *
+ * @example
+ *     <h1>Heading 1</h1>
+ *     <h2>Heading 2</h2>
+ *     <h3>Heading 3</h3>
+ *     <h4>Heading 4</h4>
+ *     <h5>Heading 5</h5>
+ *     <p>
+ *         Paragraph text
+ *     </p>
+ *     <p>
+ *         <small>Small paragraph text</small>
+ *     </p>
+ */
+
+html {
+    font-size: 62.5%; // 1rem === 10px
+}
+body {
+    // Fix anti-aliasing on OSX, other operating systems are not
+    // affected. By default "subpixel antialiasing" is used, but
+    // since 2018 in OSX it's disabled, so we need browser to match OSX
+    -webkit-font-smoothing: antialiased;
+
+    // Font smoothing, fixes too bold fonts in firefox + macos
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+input,
+textarea,
+button {
+    // Color
+    color: color-use(text);
+
+    // Fix awkward character spacing
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern' 1;
+    font-kerning: normal; // needed for Chrome
+
+    // Size
+    @extend %text--size-default;
+}
+
+small {
+    @extend %text--size-small;
+}
+
+cite {
+    font-style: inherit;
+}
+
+sup {
+    // normalize.scss resets line-height to 0, which is not correct
+    line-height: inherit;
+}
+
+/*
+ * Headings
+ */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: color-use(heading);
+}
+
+h1 {
+    @extend %text--size-h1;
+}
+h2 {
+    @extend %text--size-h2;
+}
+h3 {
+    @extend %text--size-h3;
+}
+h4 {
+    @extend %text--size-h4;
+}
+h5 {
+    @extend %text--size-h5;
+}
+
+/*
+ * Margins and paddings
+ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+hr,
+p,
+blockquote,
+table,
+iframe,
+object,
+pre,
+figure {
+    margin: 0;
+}
+
+:is(ul,ol):where([class]) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

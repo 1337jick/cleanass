@@ -1,0 +1,46 @@
+{% from 'macros/html-attributes.twig' import htmlAttributes %}
+{% from 'macros/icon.twig' import icon %}
+
+{# Radio input #}
+{% set input = input|default({}) %}
+
+{% set inputAttrs = {
+    'id': 'radio-' ~ random(999999),
+    'name': '',
+    'value': null,
+    'checked': false,
+    'label': '',
+    'class': '',
+    'type': 'radio',
+    'data-plugin': '',
+    'safe': false,
+}|merge(input) %}
+
+{# Value comes from 'checked' and as a fallback allow also { input: { checked: ... } } #}
+{% set checked = checked|default(inputAttrs.checked) %}
+
+<label
+    class="form-control form-control-radio form-control-radio--checkmark {{ inputAttrs.class }}"
+    for="{{ inputAttrs.safe ? inputAttrs.id|raw : inputAttrs.id }}"
+    {% if inputAttrs['data-plugin'] %}
+        data-plugin="{{ inputAttrs['data-plugin'] }}"
+    {% endif %}
+>
+    <input {{ htmlAttributes(inputAttrs|omit(['label', 'class', 'data-plugin', 'error', 'safe', 'checked'])|merge({ checked: checked }), { safe: inputAttrs.safe }) }}>
+
+    <span class="form-control-radio__label">
+        <span class="form-control-radio__label-text leading-trim">
+            {{ inputAttrs.label|raw }}
+        </span>
+    </span>
+    <span class="form-control-radio__icon">
+        {{ icon('example-checkbox', {
+            width: 17,
+            height: 12,
+        }) }}
+    </span>
+</label>
+
+{% include 'partials/form/partials/error.twig' with {
+    attrs: inputAttrs,
+} only %}

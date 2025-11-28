@@ -1,0 +1,31 @@
+{#
+    Returns value which is different for different resolutions
+    Copy of SCSS version html/src/stylesheets/mixins/helpers/_adaptive-value.scss
+#}
+{% macro adaptiveValue (values) -%}
+    {%- spaceless %}
+        {% set mediaBreakpoints = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'xxxl', 'xxxxl'] %}
+        {% set prevValue = null %}
+        {% set out = '' %}
+
+        {% for breakpoint in mediaBreakpoints %}
+            {% if values[breakpoint] is defined %}
+                {% set value = values[breakpoint] %}
+
+                {% if value != prevValue %}
+                    {% if breakpoint == 'xs' %}
+                        {% set out = value %}
+                    {% else %}
+                        {% if out %}
+                            {% set out = ', ' ~ out %}
+                        {% endif %}
+
+                        {% set out = 'var(--' ~ breakpoint ~ ', ' ~ value ~ ') var(--n-' ~ breakpoint ~ ' ' ~ out ~ ')' %}
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    {% endspaceless -%}
+
+    {{ out }}
+{%- endmacro %}

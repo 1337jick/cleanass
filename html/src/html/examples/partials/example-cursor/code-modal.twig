@@ -1,0 +1,17 @@
+{% raw %}
+{% from 'macros/modal.twig' import modal, endModal %}
+
+{{ modal({
+    id: 'cursor-modal',
+    label: 'Cursor in modal',
+    class: 'modal--full ui-dark ui-background',
+}) }}
+    <div class="example-cursor-full-screen"
+        data-plugin="cursor"
+    >
+        <div class="cursor js-cursor-button"></div>
+        <div class="js-cursor-hidden-spot">hidden-spot</div>
+        <div class="js-cursor-hidden-spot">hidden-spot</div>
+    </div>
+{{ endModal() }}
+{% endraw %}

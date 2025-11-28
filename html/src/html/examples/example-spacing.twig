@@ -1,0 +1,66 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Spacing example',
+    themed: false,
+    config: [
+        'stylesheets/settings/_spacing.scss',
+    ],
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/configuration/layout/spacings': 'Docs / Configuration / Layout / Spacings'
+    },
+    dependencies: [
+        'stylesheets/base/_spacing.scss',
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="pt-example">
+        <div class="container-h-example">
+            {% set spacingSettings = getSpacingSettings() %}
+
+            <p class="h2 my-example leading-trim">
+                Spacing values
+            </p>
+
+            <p class="my-example-small leading-trim">
+                CSS variable <code>--spacing</code> values:
+            </p>
+
+            {% for breakpoint, value in spacingSettings.variable %}
+                <dl class="example-spacing-var">
+                    <dt><code>{{ breakpoint }}</code></dt>
+                    <dd><code>{{ value }}</code></dd>
+                </dl>
+            {% endfor %}
+
+
+            <p class="h2 my-example leading-trim">
+                Spacing classname preview
+            </p>
+
+            <div class="group group--example mt-example pb-2">
+                {% for postfix in spacingSettings.classnamePostfixes %}
+                    <div class="example-spacing-box {% if postfix == '0' %}example-spacing-box--empty{% endif %} pt-{{ postfix }} pl-{{ postfix }}">
+                        <div class="example-spacing-box__title example-tooltip" tabindex="0" data-plugin="exampleSpacingSize">
+                            <div class="leading-trim">{{ postfix }}</div>
+                            <span class="example-tooltip__content js-example-spacing-size"></span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-spacing.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-spacing.js") }}"></script>
+{% endblock %}

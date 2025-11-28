@@ -1,0 +1,256 @@
+{# Theme color is used for mobile device bar color #}
+{# Background color is used to prevent flash of unstyled content #}
+{% set themeColor = '#25c2a0' %}
+{% set backgroundColor = '#ffffff' %}
+
+{# Current page path, used for canonical #}
+{% set currentPagePath = path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) %}
+
+{#
+    Configure structured data in line with the https://outline.videinfra.net/doc/structured-data-templates-cgAEFLd8p9
+    Update the schema templates in line with the data available:
+    1. Exclude schema if the infomration is not available (Organization)
+    2. Update the schema files according to the information available (languages, persons, founders & etc)
+#}
+{% set organization = {
+    name: "Example Ltd",
+    description: "The best company in the world",
+    taxId: "DE123123123123",
+    address: {
+        street: "Some street",
+        city: "City",
+        postalCode: "Code",
+        country: "US"
+    },
+    contactPoint: {
+        phone: "+49 26-494-949",
+        email: "info@example.com",
+        contactType: "sales",
+        areaServed: "global",
+        language: app.request.locale,
+    },
+    sameAs: {
+        "https://facebook.com/example",
+        "https://linekdin.com/example",
+    },
+    foundingDate: "1998",
+    founder: "John Smith"
+} %}
+
+{% set websiteSchemaName = websiteSchemaName|default('Organization/Project name') %}
+
+{# Meta / SEO tags, should be overwritten in the page templates as needed #}
+{% set title = title|default('@TODO Replace title html/src/html/layouts/base.twig') %}
+{% set description = description|default('@TODO Replace description html/src/html/layouts/base.twig') %}
+{% set breadcrumbs = breadcrumbs|default([]) %}
+
+<!DOCTYPE html>
+<html dir="ltr" lang="{{ app.request.locale }}" class="has-hover no-js not-ready">
+<head>
+    {# Highest priority meta tags #}
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+        <title>{% block title %}{{ title }}{% endblock %}</title>
+
+    {# Webworker file preconnect #}
+        <link rel="preconnect" href="https://storage.googleapis.com" crossorigin>
+
+    {# Faster loading of Google and other Analytics #}
+        {% include "partials/analytics/google-preconnect.twig" %}
+        {% include "partials/analytics/yandex-preconnect.twig" %}
+        {% include "partials/analytics/facebook-preconnect.twig" %}
+
+    {# Custom fonts #}
+        {% include 'partials/head/custom-fonts.twig' %}
+
+    {# Fix for flash of unstyled content #}
+        {% block flashOfUnstyledContentFix %}
+            <style>
+                body { background: {{ backgroundColor }}; color: {{ backgroundColor }}; }
+                a { color: {{ backgroundColor }}; }
+                .js.not-ready, .js.not-ready * { transition: none !important; }
+            </style>
+        {% endblock %}
+
+    {# CSS #}
+        <link rel="stylesheet" href="{{ asset("/assets/stylesheets/global.css") }}">
+        {% block stylesheets %}{% endblock %}
+
+    {# Mark JS as active, this is important for UI to prevent content jumping #}
+        <script>
+            document.documentElement.classList.remove('no-js');
+            document.documentElement.classList.add('js');
+
+            if (navigator.platform.toUpperCase().indexOf('WIN') >= 0) {
+                document.documentElement.classList.add('is-win');
+            }
+        </script>
+
+    {# Manifest #}
+        {% include 'partials/head/manifest.twig' %}
+
+    {# Other meta tags #}
+        {% block meta %}{% endblock %}
+        {% set description %}{% block description %}{{ description }}{% endblock %}{% endset %}
+        <meta name="description" content="{{ description|escape('html') }}">
+        {# <meta name="keywords" content=""> #}
+        {# <meta name="Author" content=""> #}
+        <meta name="format-detection" content="telephone=no">
+
+    {# Canonical, used in blog and other pages #}
+        <link rel="canonical" href="{% block canonical %}{{ host ~ currentPagePath }}{% endblock %}">
+
+    {# Social share meta tags; docs: http://ogp.me/ #}
+        {# <meta property="fb:app_id" content="1234567890..."> #}
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ host ~ currentPagePath }}">
+        <meta property="og:title" content="{{ block('title')|escape('html') }}">
+        <meta property="og:description" content="{{ block('description')|escape('html') }}">
+        <meta property="og:locale" content="{{ app.request.locale }}_{{ app.request.locale == 'ru' ? 'RU' : 'US' }}">
+        <meta property="og:image" content="{% block image %}{{ host }}/assets/manifest/og.png{% endblock %}">
+
+        {# <meta name="twitter:site" content="@twitter-username"> #}
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ block('title')|escape('html') }}">
+        <meta name="twitter:description" content="{{ block('description')|escape('html') }}">
+        <meta name="twitter:image" content="{% block twitterImage %}{{ host }}/assets/manifest/og-twitter.png{% endblock %}">
+
+    {# Schemas #}
+        {% block baseSchemas %}
+            {% include 'partials/schemas/organization-schema.twig' with {
+                host: host,
+                organization: organization,
+            } %}
+            {% include 'partials/schemas/website-schema.twig' with {
+                host: host,
+                name: websiteSchemaName,
+                organization: organization,
+            } %}
+            {% include 'partials/schemas/breadcrumb-schema.twig' with {
+                host: host,
+                breadcrumbs: breadcrumbs,
+            } %}
+        {% endblock %}
+
+        {% block schemas %}{% endblock %}
+
+    {# Analytics #}
+        {% include "partials/analytics/google.twig" %}
+        {% include "partials/analytics/google-tag-manager.twig" %}
+        {% include "partials/analytics/yandex.twig" %}
+</head>
+<body data-barba="wrapper">
+    {# ARIA link to skip to main content #}
+    <a href="#top" class="sr-only sr-only--focusable">
+        {% if app.request.locale == 'en' %}
+            Skip to main content
+        {% elseif app.request.locale == 'ru' %}
+            Перейти к основному содержанию
+        {% endif %}
+    </a>
+
+    {# Preloader, must be placed before everything else #}
+    {# Note that these preloaders are shared between all pages, for page specific preloader (eg. landing page ) add it to the page #}
+    {% block preloader %}
+        {# Use preloader only for page transitions #}
+        {% include "partials/preloader.twig" %}
+
+        {# Use preloader for page transitions and on page load, comment out previous code and uncomment following code #}
+        {#
+        {% include "partials/preloader.twig" with {
+            preloader: {
+                visible: true,
+            }
+        } %}
+        #}
+
+        {# Use preloader for on page load only, uncomment following code #}
+        {#
+        {% include "partials/preloader.twig" with {
+            preloader: {
+                visible: true,
+                pageTransition: false,
+            }
+        } %}
+        #}
+    {% endblock %}
+
+    {# Analytics #}
+    {% include "partials/analytics/facebook.twig" %}
+
+    {% include "partials/analytics/google-tag-manager-noscript.twig" %}
+    {% include "partials/analytics/yandex-noscript.twig" %}
+    {% include "partials/analytics/facebook-noscript.twig" %}
+
+    {# Ajax page content, everything inside this element will be reloaded using AJAX #}
+    <div
+        class="page-content-wrapper {% block bodyClassName %}ui-light-background{% endblock %}"
+        data-barba="container" data-barba-namespace="page"
+
+        data-plugin="
+            {# Saves utm tags #}
+            utmSave
+
+            {# Reveal animations, uncomment to enable #}
+            {# reveal #}
+        "
+    >
+        {# Header #}
+        {% block header %}
+            {% include "partials/header.twig" %}
+        {% endblock %}
+
+        {# This is actually scrollable element #}
+        <div class="page-content-wrapper__inner js-page-content-wrapper">
+            {# @TODO Place header here if it's not sticky / fixed #}
+
+            {% block content %}
+                {# .js-page-content is used for modal mobile fixes (see modal.js) and smooth scrolling #}
+                <div class="page-content js-page-content">
+                    <main id="top" class="page-content__overflow-fix">
+                        {% block body %}{% endblock %}
+                    </main>
+
+                    {% block footer %}
+                        {% include "partials/footer.twig" %}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+
+            {# Modal #}
+            <div class="js-modal">
+                {# Modals which are needed for all pages, eg. menu, callback form #}
+                {% block baseModals %}{% endblock %}
+
+                {# Page specific modals #}
+                {% block modal %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    {# Cookie consent #}
+    {% block cookieConsent %}
+        {% include "partials/cookie-consent/simple.twig" %}
+    {% endblock %}
+
+    {# Message to turn device #}
+    {% block turnMessage %}
+        {% include "partials/turn-message.twig" %}
+    {% endblock %}
+
+    {# Javascripts #}
+    {% block javascriptsShared %}
+        <script fetchpriority="low" src="{{ asset("/assets/javascripts/shared.js") }}"></script>
+    {% endblock %}
+
+    {% block javascriptsForm %}{% endblock %}
+
+    {% block javascripts %}
+        <script fetchpriority="low" src="{{ asset("/assets/javascripts/blank.js") }}"></script>
+    {% endblock %}
+
+    {# JS for browser message #}
+    <script fetchpriority="low" async src="{{ asset("/assets/javascripts/browser-message/browser-message.js") }}"></script>
+</body>
+</html>

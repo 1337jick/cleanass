@@ -1,0 +1,51 @@
+<div
+    class="example-preview-highlight example-preview-highlight--additional"
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "title"},
+        "changeHide": {"name": "fadeOut", "duration": "fast"}
+    }'
+    data-content-animation-plugins="controller height"
+    data-content-animation-controller-selector=":root .js-example-content-animation-controller"
+>
+    <div class="content-animation">
+        {% for item in items %}
+            <div
+                {# ID of the item #}
+                data-content-animation-item="{{ loop.index0 }}"
+
+                {# Classname, only first item visible #}
+                class="{{ loop.first ? '' : 'is-hidden' }}"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                <h2><b class="example-preview-highlight__title">Additional:</b> {{ item.title }}</h2>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div
+    class="js-example-content-animation-controller example-preview-highlight mt-example"
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "text"},
+        "changeHide": {"name": "fadeOut", "duration": "fast"}
+    }'
+    data-content-animation-plugins="controller events height counter"
+>
+    <div class="content-animation">
+        {% for item in items %}
+            <div
+                data-content-animation-item="{{ loop.index0 }}"
+                class="{{ loop.first ? '' : 'is-hidden' }}"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                <p>
+                    <b class="example-preview-highlight__title">Main:</b> {{ item.text|raw }}
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include 'examples/partials/example-content-animation/navigation.twig' with { items: items } %}
+</div>

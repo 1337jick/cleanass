@@ -1,0 +1,126 @@
+.plan {
+    // CSS variables to set cover style and position
+    --plan-fit: contain; // contain or cover
+    --plan-position: 50% 50%;
+
+    // CSS variable to set plan ratio, this is needed to
+    // prevent layout shift
+    --plan-ratio: unset;
+
+    // We use grid so that elements are on top of each
+    // other, this is needed so that each layer size affects
+    // other layers
+    display: grid;
+    grid-auto-rows: 1fr;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: 'layer';
+
+    position: relative;
+
+    // Set ratio
+    aspect-ratio: var(--plan-ratio);
+
+    &:has(.plan__layer) {
+        aspect-ratio: unset;
+    }
+
+    &__layer {
+        grid-area: layer;
+        position: relative;
+        height: 100%;
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: var(--plan-ratio);
+
+        &:where(:not(.plan__layer--svg)) {
+            // In iOS Safari layer for some reason is above the SVG markers
+            z-index: -1;
+        }
+    }
+    &__layer ~ .plan__layer {
+        // In iOS Safari layer with disappear if there is more than 1 layer and both are -1
+        z-index: 0;
+    }
+
+    &__layer--image picture,
+    &__layer--image img,
+    &__layer--svg svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    &__layer--image img {
+        object-fit: var(--plan-fit);
+        object-position: var(--plan-position);
+    }
+
+    &__layer--svg {
+        pointer-events: none;
+    }
+
+    // Anchor, this is only used to position elements
+    &__layer--svg :where([data-anchor]) {
+        visibility: hidden;
+    }
+
+    // Hoverable, until there's an item it's hidden
+    &__layer--svg :where([data-hoverable]) {
+        visibility: hidden;
+    }
+
+    // Prevent interaction with all non-hoverable elements
+    &__layer--svg :where(:not(.plan-hoverable)) {
+        pointer-events: none;
+    }
+
+    // Links inside the SVG are added by JS to allow clicking on a path
+    &__layer--svg a {
+        outline: none;
+
+        // Cursor will be set on .plan-hoverable element
+        cursor: default;
+    }
+}
+
+/**
+ * Plan modifier to make it cover the area and clip SVG and image
+ */
+
+.plan--cover {
+    --plan-fit: cover;
+}
+
+/**
+ * Plan modifier to center the plan
+ */
+
+.plan--center {
+    .plan__layer {
+        height: #{'min(100%, 100svh)'};
+        width: #{'min(100%, 100vw)'};
+    }
+}
+
+/**
+ * Horizontally scrollable plan on mobile
+ */
+
+.plan--mobile-scroll {
+    @include media-breakpoint(sm-down) {
+        overflow-x: scroll;
+        -webkit-overflow-scrolling: touch;
+
+        // Native smooth scrolling when animating scroll position
+        scroll-behavior: smooth;
+
+        .plan__layer,
+        .plan__layer svg {
+            height: 100svh;
+            width: auto;
+        }
+    }
+}
+
+@import 'components/plan/hoverable';
+@import 'components/plan/marker';

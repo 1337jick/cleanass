@@ -1,0 +1,657 @@
+{% from 'macros/button.twig' import button %}
+{% from 'macros/image.twig' import lazyPicture %}
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+{% block title %}Section animation example page{% endblock %}
+
+{% block body %}
+    {# We use parent() for body only for example pages #}
+    {{ parent() }}
+
+    <section
+        class="section section--no-overflow ui-light ui-background"
+        data-scroll-section
+    >
+        <div class="container-h-example container-v-example">
+
+            <h2 id="hero-berzarina" class="mt-example-2 leading-trim">
+                Hero
+            </h2>
+            <p class="mt-example-small mb-example">
+                <code>reference: hero-berzarina</code>
+            </p>
+
+            <div class="row row--pad">
+                <div class="col col--xs-12 col--md-6">
+                    <div class="example-section-animation-iframe">
+                        <iframe src="/examples/example-section-animation/hero-berzarina" class="js-hero-berzarina-iframe"></iframe>
+                    </div>
+                </div>
+                <div class="col col--xs-12 col--md-6">
+                    <p class="leading-trim mb-example">
+                        Hero section from Berzarina / Makeeva projects.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Sticky:</b> full height <code>sticky--full-height</code> + moves under next section <code>sticky--under-next</code>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Berzarina background:</b> image has scale parallax <code>imageScale</code> (scaled from 1.05 to 1) + movement parallax <code>backgroundMoveRegular</code> (moved from 0 to -20%)<br>
+                        <b>Makeeva background:</b> image has scale parallax <code>imageScale</code> (scaled from 1.05 to 1) + movement parallax <code>backgroundMoveRegular</code> (moved from 0 to -10%)
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Title:</b> doesn't move. We don't have any animation here because we don't need to replicate actual animation from Berzarina.
+                    </p>
+                    <p class="leading-trim mb-example-small">
+                        <b>Content:</b> in Berzarina moves using parallax (moved from 0svh to -25svh).
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-section-animation/code-hero-berzarina.twig', {
+                        collapsed: true,
+                        tooltips: [
+                            {
+                                line: [5, 5],
+                                char: [44, 62],
+                                text: 'This section moves under next section',
+                            },
+                            {
+                                line: [18, 18],
+                                char: [47, 68],
+                                text: 'Background moves on scroll, but faster than regular backgroundMove',
+                            },
+                            {
+                                line: [18, 18],
+                                char: [69, 84],
+                                text: 'Background scaled on scroll',
+                            },
+                            {
+                                line: [32, 33],
+                                char: [17, 76],
+                                text: 'Custom parallax rules',
+                            },
+                        ]
+                    }) }}
+
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyLayer"
+                        data-toggle-sticky-layer-target=".js-hero-berzarina-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'With sticky content (toggles sticky__layer--sticky class)',
+                            },
+                            checked: true,
+                        } %}
+                    </div>
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyScrollThrough"
+                        data-toggle-sticky-scroll-through-target=".js-hero-berzarina-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'Extra scroll through area (toggles sticky--full-height--scroll-through class)',
+                            },
+                            checked: false,
+                        } %}
+                    </div>
+                </div>
+            </div>
+
+
+            {# Sticky + background movement #}
+            {# -------------------------------------------------------------------------------------------------------------------------------------------- #}
+
+            <h2 id="sticky-full-prev-next-move" class="mt-example-2 leading-trim">
+                Sticky prev + next + movement animation
+            </h2>
+            <p class="mt-example-small mb-example">
+                <code>reference: sticky-full-prev-next-move</code>
+            </p>
+
+            <div class="row row--pad">
+                <div class="col col--xs-12 col--md-6">
+                    <div class="example-section-animation-iframe">
+                        <iframe src="/examples/example-section-animation/sticky-full-next-prev-move" class="js-sticky-full-next-prev-move-iframe"></iframe>
+                    </div>
+                </div>
+                <div class="col col--xs-12 col--md-6">
+                    <p class="leading-trim mb-example">
+                        Springs / Makeeva sticky full height with background movement.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Sticky:</b> full height <code>sticky--full-height</code> + moves under previous section <code>sticky--under-previous</code> + moves under next section <code>sticky--under-next</code>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Background:</b> movement parallax <code>backgroundMove</code> (moved from -10% to -10%)<br>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Content:</b> sticky and moves using parallax (moves from 20svh to -20svh).
+                    </p>
+
+                    <p class="example-info leading-trim ui-background">
+                        Note: <code>backgroundMove</code> and <code>backgroundMoveRegular</code> parallax patterns can be applied only to background or whole sticky element to also move content.
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-section-animation/code-sticky-full-next-prev-move.twig', {
+                        collapsed: true,
+                        tooltips: [
+                            {
+                                line: [5, 5],
+                                char: [44, 62],
+                                text: 'This section moves under next section',
+                            },
+                            {
+                                line: [5, 5],
+                                char: [63, 85],
+                                text: 'This section moves under previous section',
+                            },
+                            {
+                                line: [17, 17],
+                                char: [47, 61],
+                                text: 'Background moves on scroll',
+                            },
+                            {
+                                line: [28, 32],
+                                char: [17, 74],
+                                text: 'Content moves on scroll',
+                            },
+                        ]
+                    }) }}
+
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyLayer"
+                        data-toggle-sticky-layer-target=".js-sticky-full-next-prev-move-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'With sticky content (toggles sticky__layer--sticky class)',
+                            },
+                            checked: true,
+                        } %}
+                    </div>
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyScrollThrough"
+                        data-toggle-sticky-scroll-through-target=".js-sticky-full-next-prev-move-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'Extra scroll through area (toggles sticky--full-height--scroll-through class)',
+                            },
+                            checked: false,
+                        } %}
+                    </div>
+                </div>
+            </div>
+
+
+            <h2 id="sticky-full-prev-move" class="mt-example-2 leading-trim">
+                Sticky prev + movement animation
+            </h2>
+            <p class="mt-example-small mb-example">
+                <code>reference: sticky-full-prev-move</code>
+            </p>
+
+            <div class="row row--pad">
+                <div class="col col--xs-12 col--md-6">
+                    <div class="example-section-animation-iframe">
+                        <iframe src="/examples/example-section-animation/sticky-full-prev-move" class="js-sticky-full-prev-move-iframe"></iframe>
+                    </div>
+                </div>
+                <div class="col col--xs-12 col--md-6">
+                    <p class="leading-trim mb-example">
+                        Springs sticky full height with background movement, but moves only under previous section.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Sticky:</b> full height <code>sticky--full-height</code> + moves under previous section <code>sticky--under-previous</code>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Background:</b> movement parallax <code>backgroundMove</code> (moved from -10% to -10%)<br>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Content:</b> sticky and moves using parallax (moves from 20svh to -20svh).
+                    </p>
+
+                    <p class="example-info leading-trim ui-background">
+                        Note: <code>backgroundMove</code> and <code>backgroundMoveRegular</code> parallax patterns can be applied only to background or whole sticky element to also move content.
+                    </p>
+
+                    <p class="example-error leading-trim ui-background mt-example-small">
+                        Problem with this solution is that content at the top is visible for very short time and user can easily scroll past it.<br>
+                        Consider adding <code>sticky--full-height--scroll-through</code> class.
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-section-animation/code-sticky-full-prev-move.twig', {
+                        collapsed: true,
+                        tooltips: [
+                            {
+                                line: [5, 5],
+                                char: [44, 66],
+                                text: 'This section moves under previous section',
+                            },
+                            {
+                                line: [17, 17],
+                                char: [47, 61],
+                                text: 'Background moves on scroll',
+                            },
+                            {
+                                line: [28, 32],
+                                char: [17, 74],
+                                text: 'Content moves on scroll',
+                            },
+                        ]
+                    }) }}
+
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyLayer"
+                        data-toggle-sticky-layer-target=".js-sticky-full-prev-move-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'With sticky content (toggles sticky__layer--sticky class)',
+                            },
+                            checked: true,
+                        } %}
+                    </div>
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyScrollThrough"
+                        data-toggle-sticky-scroll-through-target=".js-sticky-full-prev-move-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'Extra scroll through area (toggles sticky--full-height--scroll-through class)',
+                            },
+                            checked: false,
+                        } %}
+                    </div>
+                </div>
+            </div>
+
+
+            <h2 id="sticky-full-next-move" class="mt-example-2 leading-trim">
+                Sticky next + movement animation
+            </h2>
+            <p class="mt-example-small mb-example">
+                <code>reference: sticky-full-next-move</code>
+            </p>
+
+            <div class="row row--pad">
+                <div class="col col--xs-12 col--md-6">
+                    <div class="example-section-animation-iframe">
+                        <iframe src="/examples/example-section-animation/sticky-full-next-move" class="js-sticky-full-next-move-iframe"></iframe>
+                    </div>
+                </div>
+                <div class="col col--xs-12 col--md-6">
+                    <p class="leading-trim mb-example">
+                        Springs sticky full height with background movement, but moves only under next section.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Sticky:</b> full height <code>sticky--full-height</code> + moves under next section <code>sticky--under-next</code>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Background:</b> movement parallax <code>backgroundMove</code> (moved from -10% to -10%)<br>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Content:</b> sticky and moves using parallax (moves from 20svh to -20svh).
+                    </p>
+
+                    <p class="example-info leading-trim ui-background">
+                        Note: <code>backgroundMove</code> and <code>backgroundMoveRegular</code> parallax patterns can be applied only to background or whole sticky element to also move content.
+                    </p>
+
+                    <p class="example-error leading-trim ui-background mt-example-small">
+                        Problem with this solution is that content at the bottom is visible for very short time and user can easily scroll past it.<br>
+                        Consider adding <code>sticky--full-height--scroll-through</code> class.
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-section-animation/code-sticky-full-next-move.twig', {
+                        collapsed: true,
+                        tooltips: [
+                            {
+                                line: [5, 5],
+                                char: [44, 62],
+                                text: 'This section moves under next section',
+                            },
+                            {
+                                line: [17, 17],
+                                char: [47, 61],
+                                text: 'Background moves on scroll',
+                            },
+                            {
+                                line: [28, 32],
+                                char: [17, 74],
+                                text: 'Content moves on scroll',
+                            },
+                        ]
+                    }) }}
+
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyLayer"
+                        data-toggle-sticky-layer-target=".js-sticky-full-next-move-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'With sticky content (toggles sticky__layer--sticky class)',
+                            },
+                            checked: true,
+                        } %}
+                    </div>
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyScrollThrough"
+                        data-toggle-sticky-scroll-through-target=".js-sticky-full-next-move-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'Extra scroll through area (toggles sticky--full-height--scroll-through class)',
+                            },
+                            checked: false,
+                        } %}
+                    </div>
+                </div>
+            </div>
+
+
+            {# Sticky + background scaling #}
+            {# -------------------------------------------------------------------------------------------------------------------------------------------- #}
+
+            <h2 id="sticky-full-prev-next-scale" class="mt-example-2 leading-trim">
+                Sticky prev + next + scaling animation
+            </h2>
+            <p class="mt-example-small mb-example">
+                <code>reference: sticky-full-prev-next-scale</code>
+            </p>
+
+            <div class="row row--pad">
+                <div class="col col--xs-12 col--md-6">
+                    <div class="example-section-animation-iframe">
+                        <iframe src="/examples/example-section-animation/sticky-full-next-prev-scale" class="js-sticky-full-next-prev-scale-iframe"></iframe>
+                    </div>
+                </div>
+                <div class="col col--xs-12 col--md-6">
+                    <p class="leading-trim mb-example">
+                        Springs / Ostrov-X sticky full height with background scaling.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Sticky:</b> full height <code>sticky--full-height</code> + moves under previous section <code>sticky--under-previous</code> + moves under next section <code>sticky--under-next</code>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Background:</b> scale parallax <code>backgroundScale</code> (scaled from 1.2 to 1.0)<br>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Content:</b> no parallax animation for content.
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-section-animation/code-sticky-full-next-prev-scale.twig', {
+                        collapsed: true,
+                        tooltips: [
+                            {
+                                line: [5, 5],
+                                char: [44, 62],
+                                text: 'This section moves under next section',
+                            },
+                            {
+                                line: [5, 5],
+                                char: [63, 85],
+                                text: 'This section moves under previous section',
+                            },
+                            {
+                                line: [17, 17],
+                                char: [47, 62],
+                                text: 'Background scales on scroll',
+                            },
+                        ]
+                    }) }}
+
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyLayer"
+                        data-toggle-sticky-layer-target=".js-sticky-full-next-prev-scale-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'With sticky content (toggles sticky__layer--sticky class)',
+                            },
+                            checked: true,
+                        } %}
+                    </div>
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyScrollThrough"
+                        data-toggle-sticky-scroll-through-target=".js-sticky-full-next-prev-scale-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'Extra scroll through area (toggles sticky--full-height--scroll-through class)',
+                            },
+                            checked: false,
+                        } %}
+                    </div>
+                </div>
+            </div>
+
+
+            <h2 id="sticky-full-prev-scale" class="mt-example-2 leading-trim">
+                Sticky prev + scaling animation
+            </h2>
+            <p class="mt-example-small mb-example">
+                <code>reference: sticky-full-prev-scale</code>
+            </p>
+
+            <div class="row row--pad">
+                <div class="col col--xs-12 col--md-6">
+                    <div class="example-section-animation-iframe">
+                        <iframe src="/examples/example-section-animation/sticky-full-prev-scale" class="js-sticky-full-prev-scale-iframe"></iframe>
+                    </div>
+                </div>
+                <div class="col col--xs-12 col--md-6">
+                    <p class="leading-trim mb-example">
+                        Springs / Ostrov-X sticky full height with background scaling.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Sticky:</b> full height <code>sticky--full-height</code> + moves under previous section <code>sticky--under-previous</code>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Background:</b> scale parallax <code>backgroundScale</code> (scaled from 1.2 to 1.0)<br>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Content:</b> no parallax animation for content.
+                    </p>
+
+                    <p class="example-error leading-trim ui-background mt-example-small">
+                        Problem with this solution is that content at the top is visible for very short time and user can easily scroll past it.<br>
+                        Consider adding <code>sticky--full-height--scroll-through</code> class.
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-section-animation/code-sticky-full-prev-scale.twig', {
+                        collapsed: true,
+                        tooltips: [
+                            {
+                                line: [5, 5],
+                                char: [44, 66],
+                                text: 'This section moves under previous section',
+                            },
+                            {
+                                line: [17, 17],
+                                char: [47, 62],
+                                text: 'Background scales on scroll',
+                            },
+                        ]
+                    }) }}
+
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyLayer"
+                        data-toggle-sticky-layer-target=".js-sticky-full-prev-scale-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'With sticky content (toggles sticky__layer--sticky class)',
+                            },
+                            checked: true,
+                        } %}
+                    </div>
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyScrollThrough"
+                        data-toggle-sticky-scroll-through-target=".js-sticky-full-prev-scale-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'Extra scroll through area (toggles sticky--full-height--scroll-through class)',
+                            },
+                            checked: false,
+                        } %}
+                    </div>
+                </div>
+            </div>
+
+
+            <h2 id="sticky-full-next-scale" class="mt-example-2 leading-trim">
+                Sticky next + scaling animation
+            </h2>
+            <p class="mt-example-small mb-example">
+                <code>reference: sticky-full-next-scale</code>
+            </p>
+
+            <div class="row row--pad">
+                <div class="col col--xs-12 col--md-6">
+                    <div class="example-section-animation-iframe">
+                        <iframe src="/examples/example-section-animation/sticky-full-next-scale" class="js-sticky-full-next-scale-iframe"></iframe>
+                    </div>
+                </div>
+                <div class="col col--xs-12 col--md-6">
+                    <p class="leading-trim mb-example">
+                        Springs / Ostrov-X sticky full height with background scaling.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Sticky:</b> full height <code>sticky--full-height</code> + moves under next section <code>sticky--under-next</code>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Background:</b> scale parallax <code>backgroundScale</code> (scaled from 1.2 to 1.0)<br>
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Content:</b> no parallax animation for content.
+                    </p>
+
+                    <p class="example-error leading-trim ui-background mt-example-small">
+                        Problem with this solution is that content at the bottom is visible for very short time and user can easily scroll past it.<br>
+                        Consider adding <code>sticky--full-height--scroll-through</code> class.
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-section-animation/code-sticky-full-next-scale.twig', {
+                        collapsed: true,
+                        tooltips: [
+                            {
+                                line: [5, 5],
+                                char: [44, 62],
+                                text: 'This section moves under next section',
+                            },
+                            {
+                                line: [17, 17],
+                                char: [47, 62],
+                                text: 'Background scales on scroll',
+                            },
+                        ]
+                    }) }}
+
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyLayer"
+                        data-toggle-sticky-layer-target=".js-sticky-full-next-scale-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'With sticky content (toggles sticky__layer--sticky class)',
+                            },
+                            checked: true,
+                        } %}
+                    </div>
+                    <div
+                        class="mt-example-small"
+                        data-plugin="toggleStickyScrollThrough"
+                        data-toggle-sticky-scroll-through-target=".js-sticky-full-next-scale-iframe"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                label: 'Extra scroll through area (toggles sticky--full-height--scroll-through class)',
+                            },
+                            checked: false,
+                        } %}
+                    </div>
+                </div>
+            </div>
+
+
+            {# Sticky + movement easing #}
+            {# -------------------------------------------------------------------------------------------------------------------------------------------- #}
+
+            <h2 id="sticky-full-next-scale" class="mt-example-2 leading-trim">
+                Sticky with movement easing animation
+            </h2>
+            <p class="mt-example-small mb-example">
+                <code>reference: sticky-section-easing</code>
+            </p>
+
+            <div class="row row--pad">
+                <div class="col col--xs-12 col--md-6">
+                    <div class="example-section-animation-iframe">
+                        <iframe src="/examples/example-section-animation/sticky-full-section-easing" class="js-sticky-section-easing-iframe"></iframe>
+                    </div>
+                </div>
+                <div class="col col--xs-12 col--md-6">
+                    <p class="leading-trim mb-example">
+                        Madar sticky for left side with easing animation.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Sticky:</b> full height <code>sticky--full-height</code> with parallax <code>easeSection</code> and <code>easeSectionInverse</code> easings.
+                    </p>
+                    <p class="leading-trim mb-example">
+                        <b>Content:</b> no parallax animation for content.
+                    </p>
+
+                    <p class="example-info leading-trim ui-background mt-example-small">
+                        Parallax can be skipped, but that would cause sticky elements to visually start / stop moving instantly.<br>
+                        To avoid that parallax with <code>easeSection</code> and <code>easeSectionInverse</code> easings is used.
+                    </p>
+
+                    {{ includeCodeFile('examples/partials/example-section-animation/code-sticky-section-easing.twig', {
+                        collapsed: true,
+                        tooltips: [
+                            {
+                                line: [12, 20],
+                                char: [17, 105],
+                                text: 'Parallax for easing',
+                            },
+                        ]
+                    }) }}
+                </div>
+            </div>
+
+        </div>
+    </section>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-section-animation.css") }}">
+{% endblock %}
+
+{# Scripts #}
+{% block javascriptsShared %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/shared.js") }}"></script>
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-section-animation.js") }}"></script>
+{% endblock %}

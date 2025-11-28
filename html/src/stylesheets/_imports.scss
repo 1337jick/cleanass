@@ -1,0 +1,65 @@
+/*
+ * Throw an error if _imports.scss is important more than once
+ * Needed because it breaks animations
+ */
+$import-once: false !default;
+@if $import-once {
+    @error "_imports.scss should be loaded only once";
+}
+$import-once: true;
+
+/*
+ * Styles, which don't generate any output and can be safely imported from
+ * all root level stylesheets
+ */
+
+@import 'mixins/helpers/font-weights';
+
+// Settings
+@import 'settings/debug';
+@import 'settings/paths';
+@import 'settings/animations';
+@import 'settings/colors';
+@import 'settings/text';
+@import 'settings/layout';
+@import 'settings/breakpoints';
+@import 'settings/spacing';
+@import 'settings/scaled';
+@import 'settings/utilities';
+
+// Mixins
+// Some of the mixins are needed only in specific files, so those are imported there
+// Import only mixins which needed globally
+// @import 'mixins/lib/strip-unit';
+@import 'mixins/lib/list-css-nth';
+// @import 'mixins/lib/list-remove-nth';
+@import 'mixins/lib/breakpoint';
+@import 'mixins/lib/map-get-deep';
+@import 'mixins/lib/map-set-deep';
+@import 'mixins/lib/str-replace';
+@import 'mixins/lib/str-split';
+// @import 'mixins/lib/math';
+// @import 'mixins/lib/svg-to-data-url';
+// @import 'mixins/lib/omit';
+// @import 'mixins/lib/pick';
+
+@import 'mixins/helpers/media';
+// @import 'mixins/helpers/responsive-property';
+// @import 'mixins/helpers/responsive-value';
+@import 'mixins/helpers/adaptive-value';
+@import 'mixins/helpers/scaled';
+@import 'mixins/helpers/margins';
+@import 'mixins/helpers/paddings';
+@import 'mixins/helpers/color';
+// @import 'mixins/helpers/text-outline';
+
+// @import 'mixins/components/grid';
+// @import 'mixins/components/button-styles';
+// @import 'mixins/components/button-sizes';
+@import 'mixins/components/link';
+
+// Extends
+@import 'extends/animation';
+@import 'extends/layout';
+@import 'extends/text-sizes';
+@import 'extends/links';

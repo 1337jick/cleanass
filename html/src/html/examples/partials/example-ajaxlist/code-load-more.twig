@@ -1,0 +1,15 @@
+{% raw %}
+<div
+    data-plugin="ajaxlist"
+    data-ajaxlist-endpoint="/assets/json/ajaxlist-example.json"
+    data-ajaxlist-endpoint-method="GET"
+>
+    ...
+
+    {# To the button or link add "js-load-more" classname #}
+    {{ button({
+        class: 'btn--primary js-load-more',
+        text: 'Load more',
+    }) }}
+</div>
+{% endraw %}

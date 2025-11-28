@@ -1,0 +1,116 @@
+/*
+ * Link normal state style mixin
+ *
+ * Sets styles to link normal state
+ */
+
+@mixin link-normal() {
+    @content;
+}
+
+/*
+ * Link hover state style mixin
+ *
+ * Sets styles to link hover state
+ */
+
+@mixin link-hover() {
+    .has-hover &:hover {
+        // if hover events are supported
+        @content;
+    }
+}
+
+/*
+ * Link active state style mixin
+ *
+ * Sets styles to link active state
+ */
+
+@mixin link-active() {
+    .has-hover &:hover:active,
+    &.is-active {
+        // prevent hover styles overwriting active
+        @content;
+    }
+}
+
+/*
+ * Link hover and active state style mixin
+ *
+ * Sets styles to link hover and active states
+ */
+
+@mixin link-hover-active() {
+    .has-hover &:hover, // if hover events are supported
+    .has-hover &:hover:active,
+    &.is-active {
+        @content;
+    }
+}
+
+/*
+ * Link disabled state style mixin
+ *
+ * Sets styles to link disabled state
+ */
+
+@mixin link-disabled() {
+    &.is-disabled,
+    &[disabled] {
+        @content;
+    }
+}
+
+/**
+ * Link focus-visible state style mixin
+ * Sets styles to link when focus should be made evident on the element
+ *
+ * @example
+ *     @include link-focus-visible () {
+ *         outline: 2px;
+ *     }
+ */
+
+@mixin link-focus-visible() {
+    &:focus-visible {
+        @content;
+    }
+}
+
+/**
+ * Link style mixin
+ * Sets normal, hover, active, focus, disabled styles
+ */
+
+@mixin link-colors-variant($link-style) {
+    @if map-has-key($link-style, normal) {
+        @include link-normal() {
+            color: map-get($link-style, normal);
+        }
+    }
+
+    @if map-has-key($link-style, hover) {
+        @include link-hover() {
+            color: map-get($link-style, hover);
+        }
+    }
+
+    @if map-has-key($link-style, focus) {
+        @include link-focus-visible() {
+            color: map-get($link-style, focus);
+        }
+    }
+
+    @if map-has-key($link-style, active) {
+        @include link-active() {
+            color: map-get($link-style, active);
+        }
+    }
+
+    @if map-has-key($link-style, disabled) {
+        @include link-disabled() {
+            color: map-get($link-style, disabled);
+        }
+    }
+}

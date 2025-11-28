@@ -1,0 +1,70 @@
+<div data-plugin="tabs">
+    <div class="group group--nowrap group--small" role="tablist" aria-labelledby="accordion-content-7">
+        {# data-tab-id value same as for aria-controls #}
+        {{ button({
+            'aria-controls': 'b-foo',
+            'aria-selected': true,
+            role: 'tab',
+            class: 'btn--primary btn--square is-active',
+            text: '01',
+        }) }}
+
+        {{ button({
+            'aria-controls': 'b-bar',
+            role: 'tab',
+            class: 'btn--primary btn--square',
+            text: '02',
+        }) }}
+    </div>
+
+    <div class="tabs-contents">
+        <div
+            class="tabs-contents__content ui-background"
+            id="b-foo"
+            role="tabpanel"
+            aria-hidden="false"
+        >
+
+            {# Expanded item #}
+            <article class="accordion py-example" data-plugin="accordion">
+                <header class="accordion__heading h4 py-example-0">
+                    <h3 class="leading-trim">
+                        <a role="button" aria-expanded="true" aria-controls="accordion-content-7" id="accordion-heading-7" href="#accordion-content-7" class="is-active">
+                            Expanded item heading
+                        </a>
+                    </h3>
+                </header>
+                <div role="region" aria-labelledby="accordion-heading-7" id="accordion-content-7" aria-hidden="false" class="accordion__content is-active"><div>
+                    <p class="leading-trim">
+                        Accordion content
+                    </p>
+                </div></div>
+            </article>
+
+        </div>
+        <div
+            class="tabs-contents__content ui-background"
+            id="b-bar"
+            role="tabpanel"
+            aria-hidden="true"
+        >
+
+            {# Collapsed item #}
+            <article class="accordion py-example" data-plugin="accordion">
+                <header class="accordion__heading h4 py-example-0">
+                    <h3 class="leading-trim">
+                        <a role="button" aria-expanded="false" aria-controls="accordion-content-8" id="accordion-heading-8" href="#accordion-content-8">
+                            Collapsed item heading
+                        </a>
+                    </h3>
+                </header>
+                <div role="region" aria-labelledby="accordion-heading-8" id="accordion-content-8" aria-hidden="true" class="accordion__content"><div>
+                    <p class="leading-trim">
+                        Accordion content
+                    </p>
+                </div></div>
+            </article>
+
+        </div>
+    </div>
+</div>

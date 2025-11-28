@@ -1,0 +1,423 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% from 'examples/macros/docs.twig' import docs %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Buttons example',
+    themed: true,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/buttons/overview': 'Docs / Components and plugins / Buttons / Overview'
+    },
+    config: [
+        'stylesheets/settings/_colors.scss',
+        'stylesheets/components/button/_sizes.scss',
+        'stylesheets/components/button/_animations.scss',
+    ],
+    dependencies: [
+        'html/macros/button.twig',
+        'stylesheets/components/_import-button.scss',
+    ],
+    links: [
+        { href: '#styles', title: 'Styles' },
+        { href: '#container', title: 'Container' },
+        { href: '#small-buttons', title: 'Small buttons' },
+        { href: '#clone', title: 'Clone animation' },
+        { href: '#rotation', title: 'Rotation animation' },
+        { href: '#sizes', title: 'Sizes' },
+        { href: '#icons', title: 'Icons' },
+    ],
+} %}
+
+{# List of button styles and whether those styles can be used with icons #}
+{% set buttonStyles = [
+    {title: 'Primary',   class: 'btn--primary',                               useWithIcon: true },
+    {title: 'Secondary', class: 'btn--secondary',                             useWithIcon: true },
+    {title: 'Outline',   class: 'btn--outline',                               useWithIcon: true },
+    {title: 'Link',      class: 'btn--link',                                  useWithIcon: false },
+    {title: 'Underline', class: 'btn--link btn--underline',                   useWithIcon: false },
+    {title: 'Underline', class: 'btn--link btn--link-heading btn--underline', useWithIcon: false },
+] %}
+
+{# List of button sizes #}
+{% set buttonSizes = [
+    {class: '',                   title: 'Default'},
+    {class: 'btn--sm',            title: 'Small'},
+    {class: 'btn--lg',            title: 'Large'},
+] %}
+
+{# List of icons #}
+{% set buttonIcons = [
+    {
+        id: 'example-arrow',
+        class: '',
+        width: 20,
+        height: 20,
+    },
+    {
+        id: 'example-close',
+        class: '',
+        width: 40,
+        height: 40,
+    },
+    {
+        id: 'example-zoom-in',
+        class: '',
+        width: 24,
+        height: 24,
+    },
+    {
+        id: 'example-zoom-out',
+        class: '',
+        width: 24,
+        height: 24,
+    },
+] %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        {% if isFirstTheme %}
+            <p class="leading-trim">
+                It's preferred to use <code>button({...})</code> macro to create buttons.<br>
+                Macro options:
+            </p>
+
+            <br>
+            <div class="text">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>type</th>
+                            <th>default</th>
+                            <th>description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code class="inline">class</code></td>
+                            <td><code class="inline">string</code></td>
+                            <td><code class="inline">""</code></td>
+                            <td>button style, use to change style and size, eg. <code class="inline">"btn--primary btn--sm"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline">text</code></td>
+                            <td><code class="inline">string</code></td>
+                            <td><code class="inline">""</code></td>
+                            <td>button text</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline">href</code></td>
+                            <td><code class="inline">string</code></td>
+                            <td><code class="inline">""</code></td>
+                            <td>href attribute</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline">label</code></td>
+                            <td><code class="inline">string</code></td>
+                            <td><code class="inline">""</code></td>
+                            <td>aria-label attribute</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline">icon</code></td>
+                            <td><code class="inline">object</code></td>
+                            <td><code class="inline">null</code></td>
+                            <td>icon object <code class="inline">{id: '...', width: ..., height: ...}</code></td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline">element</code></td>
+                            <td><code class="inline">string</code></td>
+                            <td><code class="inline">"a"</code></td>
+                            <td>element which to use for a button</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline">target</code></td>
+                            <td><code class="inline">string</code></td>
+                            <td><code class="inline">""</code></td>
+                            <td>target attribute, eg. <code class="inline">"blank"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline">download</code></td>
+                            <td><code class="inline">boolean</code></td>
+                            <td><code class="inline">false</code></td>
+                            <td>adds download attribute</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-buttons/code-default.twig', {
+                }) }}
+                <div class="example-preview example-preview--no-label">
+                    {{ button({
+                        class: 'btn--primary',
+                        'text': 'Text',
+                    }) }}
+                </div>
+            </div>
+
+            {# <hr> #}
+        {% endif %}
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" {% if isFirstTheme %}id="styles"{% endif %}>
+            Styles
+        </h2>
+
+        {% for style in buttonStyles %}
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-buttons/code-styles.twig', {
+                    variables: {
+                        first: loop.first,
+                        class: style.class,
+                    }
+                }) }}
+                <div class="example-preview group group--middle group--example">
+                    {{ button({
+                        class: style.class,
+                        text: style.title,
+                    }) }}
+                    {{ button({
+                        class: style.class ~ ' is-active',
+                        text: 'Active state',
+                    }) }}
+                    {{ button({
+                        class: style.class ~ ' is-disabled',
+                        text: 'Disabled state',
+                    }) }}
+                </div>
+            </div>
+        {% endfor %}
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" {% if isFirstTheme %}id="container"{% endif %}>
+            Buttons inside the <code>&lt;a class="btn-container"&gt;</code>
+        </h2>
+
+        {{ docs({
+            'https://website-starter-docs.ab.videinfra.net/docs/components/buttons/trigger': 'Docs / Components and plugins / Buttons / Hover / active trigger',
+        }) }}
+
+        {{ dependencies([
+            'javascripts/components/button.js',
+            'stylesheets/components/button/animations/_clone.scss',
+        ], getSourcePath()) }}
+
+        <p class="leading-trim">
+            When interacting with <code>btn-container</code> element button children styles will change as if user is interacting
+            with button itself.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-buttons/code-container.twig', {
+                highlight: [[3, 3], [5, 5], [10, 10], [14, 14]],
+            }) }}
+            <div class="example-preview">
+                <a role="button" tabindex="0" class="btn-container group group--middle group--example">
+                    {% for style in buttonStyles %}
+                        {{ button({
+                            'element': 'span',
+                            class: style.class,
+                            text: style.title,
+                        }) }}
+                    {% endfor %}
+                </a>
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" {% if isFirstTheme %}id="small-buttons"{% endif %}>
+            Small buttons
+        </h2>
+
+        <p class="leading-trim mb-example">
+            Inline buttons which have smaller size than line height of containing element can have small space above and below the buttons which causes
+            visually not aligned buttons and/or visual extra space between buttons.
+            <br>
+            To fix this you can use <code>btn--block</code> class.
+        </p>
+
+        <p class="leading-trim mb-example">
+            Usual use-case for this is list of links in the footer and menu.<br>
+            Below is an example of buttons inside the <code>UL</code> where each <code>LI</code> is highlighted with dashed outline.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-buttons/code-btn-block.twig', {
+                highlight: [[4, 4]],
+            }) }}
+            <div class="example-preview">
+                <div class="row row--pad">
+                    <div class="col col--xs-6 col--md-3">
+                        <p class="leading-trim mb-example-small">
+                            Without <code>btn--block</code>
+                        </p>
+                        {% include 'examples/partials/example-buttons/preview-btn-block.twig' with {
+                            class: '',
+                        } %}
+                    </div>
+                    <div class="col col--xs-6 col--md-3">
+                        <p class="leading-trim mb-example-small">
+                            With <code>btn--block</code>
+                        </p>
+                        {% include 'examples/partials/example-buttons/preview-btn-block.twig' with {
+                            class: 'btn--block',
+                        } %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" {% if isFirstTheme %}id="clone"{% endif %}>
+            Cloned text animation
+        </h2>
+
+        {{ dependencies([
+            'javascripts/components/button.js',
+            'stylesheets/components/button/animations/_clone.scss',
+        ], getSourcePath()) }}
+
+        {% set clones = ['', 'left', 'right', 'down'] %}
+
+        {% for cloneType in clones %}
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-buttons/code-clone.twig', {
+                    variables: {
+                        cloneType: cloneType
+                    }
+                }) }}
+                <div class="example-preview group group--middle group--example">
+                    {% for size in buttonSizes %}
+                        {{ button({
+                            class: 'btn--primary btn--clone ' ~ (cloneType ? 'btn--clone-' ~ cloneType ~ ' ' : '') ~ size.class,
+                            text: size.title,
+                        }) }}
+                        {{ button({
+                            class: 'btn--primary btn--clone ' ~ (cloneType ? 'btn--clone-' ~ cloneType ~ ' ' : '') ~ size.class ~ ' ' ~ buttonIcons[0].class ~ ' btn--square',
+                            icon: buttonIcons[0],
+                            label: size.title,
+                        }) }}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" {% if isFirstTheme %}id="rotation"{% endif %}>
+            Icon rotation animation
+        </h2>
+
+        {{ dependencies([
+            'stylesheets/components/button/animations/_rotate-icon.scss',
+        ], getSourcePath()) }}
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-buttons/code-rotation.twig', {
+            }) }}
+            <div class="example-preview group group--middle group--example">
+                {% for size in buttonSizes %}
+                    {{ button({
+                        class: 'btn--primary btn--rotation ' ~ size.class ~ ' ' ~ buttonIcons[1].class ~ ' btn--square',
+                        icon: buttonIcons[1],
+                        label: size.title,
+                    }) }}
+                {% endfor %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" {% if isFirstTheme %}id="sizes"{% endif %}>
+            Sizes
+        </h2>
+
+        {{ dependencies([
+            'stylesheets/components/button/_sizes.scss',
+        ], getSourcePath()) }}
+
+        {% for size in buttonSizes %}
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-buttons/code-sizes.twig', {
+                    variables: size,
+                }) }}
+                <div class="example-preview group group--middle group--example">
+                    {{ button({
+                        class: 'btn--primary ' ~ size.class,
+                        text: size.title,
+                    }) }}
+                    {{ button({
+                        class: 'btn--primary ' ~ size.class ~ ' ' ~ buttonIcons[0].class ~ ' btn--square',
+                        icon: buttonIcons[0],
+                        label: size.title,
+                    }) }}
+                </div>
+            </div>
+        {% endfor %}
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" {% if isFirstTheme %}id="icons"{% endif %}>
+            Icons
+        </h2>
+
+        <p class="mt-example leading-trim">
+            For list of icons see <a href="/examples/example-icons">Icons page</a>
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {% for icon in buttonIcons %}
+                    {% set iconCodeOutputed = false %}
+                    {% for style in buttonStyles %}
+                        {% if not iconCodeOutputed and style.useWithIcon|default(false) %}
+                            {% set iconCodeOutputed = true %}
+                            {{ includeCodeFile('examples/partials/example-buttons/code-icons.twig', {
+                                collapsed: true,
+                                variables: {
+                                    style: style,
+                                    icon: icon,
+                                },
+                            }) }}
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+
+            <div class="example-preview">
+                {% for icon in buttonIcons %}
+                    <p class="group group--middle group--example my-example-small">
+                        {% for style in buttonStyles %}
+                            {% if style.useWithIcon|default(false) %}
+                                {{ button({
+                                    class: style.class ~ ' ' ~ icon.class ~ ' btn--square',
+                                    icon: icon,
+                                    label: style.title,
+                                }) }}
+                            {% endif %}
+                        {% endfor %}
+                    </p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-button.js") }}"></script>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-text.css") }}">
+{% endblock %}

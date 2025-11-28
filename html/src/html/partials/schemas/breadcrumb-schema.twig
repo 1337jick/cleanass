@@ -1,0 +1,24 @@
+{% set breadcrumbs = breadcrumbs|default([]) %}
+
+{% if breadcrumbs and breadcrumbs|length %}
+    {% set breadcrumbList = [] %}
+    {% for item in breadcrumbs %}
+        {% set breadcrumbList = breadcrumbList | merge([{
+            "@context": "https://schema.org",
+            "@type": "ListItem",
+            "position": loop.index,
+            "item": host ~ item.url,
+            "name": item.title
+        }]) %}
+    {% endfor %}
+
+    {% set breadcrumb_schema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": breadcrumbList
+    } %}
+
+    <script type="application/ld+json">
+        {{ breadcrumb_schema|json_encode|raw }}
+    </script>
+{% endif %}

@@ -1,0 +1,14 @@
+/**
+ * When filters change, make the list and empty message semi-transparent
+ * while loading
+ */
+.ajaxlist-list,
+.ajaxlist-empty {
+    @extend %transition-slow;
+    transition-property: opacity;
+
+    .is-loading &,
+    &.is-loading {
+        opacity: .25;
+    }
+}

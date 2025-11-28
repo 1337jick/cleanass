@@ -1,0 +1,20 @@
+/*
+ * Example table mobile styles
+ */
+
+@import 'imports';
+@import 'components/text/block-table-mobile';
+
+.mobile-table {
+    @include media-breakpoint(sm-down) {
+        tr:not(.mobile-table__hide) ~ tr {
+            margin-top: 20px;
+        }
+        td[data-th]:first-child {
+            border-top: 0;
+        }
+        td[data-th]:before {
+            // @TODO Style like heading
+        }
+    }
+}

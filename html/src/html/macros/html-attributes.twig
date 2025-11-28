@@ -1,0 +1,70 @@
+{#
+    Macro to output html attribute with option to omit
+    certain attributes by name
+#}
+{% macro htmlAttributes (attrs, options) %}
+    {%- set options = options|default({}) %}
+    {%- set safe = options.safe|default(false) %}
+
+    {%- for name, value in attrs %}
+        {%- if value is iterable %}
+            {{ name }}="{{ value|json_encode|escape('html_attr') }}"
+        {%- else %}
+            {%- set outputValue = value %}
+            {%- set outputAttribute = true %}
+            {%- set withValue = true %}
+
+            {#- Boolean values #}
+            {%- if (value is same as(true)) or (value is same as (false)) %}
+                {%- if
+                    name == 'disabled' or name == 'readonly' or name == 'required' or
+                    name == 'download' or
+                    name == 'checked' or
+                    name == 'loop' or name == 'muted' or name == 'controls' or name == 'playsinline' or name == 'disablePictureInPicture' or name == 'autoplay' or
+                    name == 'autofocus' or
+                    name == 'multiple'
+                %}
+                    {#- Value is not outputed for these attributes, only attribute name #}
+                    {%- set withValue = false %}
+                    {%- if not value %}
+                        {%- set outputAttribute = false %}
+                    {%- endif %}
+                {%- elseif name == 'autocomplete' or name == 'autocapitalize' %}
+                    {#- Convert to string "on" / "off" #}
+                    {%- set outputValue = value is same as(true) ? "on" : "off" %}
+                {%- else %}
+                    {#- Convert to string "true" / "false" #}
+                    {%- set outputValue = value is same as(true) ? "true" : "false" %}
+                {%- endif %}
+            {%- endif %}
+
+            {%- if not value and (name == 'name' or name == 'id' or name == 'for' or name == 'class' or name == 'placeholder') %}
+                {#- Don't output if there is no value #}
+                {%- set outputAttribute = false %}
+            {%- endif %}
+
+            {%- if (value is same as(null)) %}
+                {#- Skip #}
+                {%- set outputAttribute = false %}
+            {%- endif %}
+
+            {%- if outputAttribute %}
+                {%- if withValue %}
+                    {%- if safe %}
+                        {#- We cast to string otherwise in TWIGJS numbers are outputed as [Object object] #}
+                        {{ name|raw }}="{{ ('' ~ outputValue)|raw }}"
+                    {%- else %}
+                        {{ name|e }}="{{ ('' ~ outputValue)|e }}"
+                    {%- endif %}
+                {%- else %}
+                    {#- Attribute without a value #}
+                    {%- if safe %}
+                        {{ name|raw }}
+                    {%- else %}
+                        {{ name|e }}
+                    {%- endif %}
+                {%- endif %}
+            {%- endif %}
+        {%- endif %}
+    {%- endfor %}
+{%- endmacro %}

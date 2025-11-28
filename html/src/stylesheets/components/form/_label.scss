@@ -1,0 +1,102 @@
+/**
+ * Form label
+ *
+ * @example
+ *     <label class="form-label">Form label<label>
+ */
+
+.form-label {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    // padding: ...;
+
+    // Prevent text selection when clicked twice
+    user-select: none;
+
+    // Styles
+    // @extend %text--size-input;
+    // color: color-use(text);
+
+    // Disabled label
+    input[disabled] + &,
+    textarea[disabled] + &,
+    select[disabled] + & {
+        opacity: 0.5;
+    }
+
+    // Extended :hover area
+    &:before {
+        content: '';
+        @extend %layout-position-overlay-extended;
+    }
+
+    // Hover styles
+    // .has-hover input:hover ~ & {
+    //     color: color-use(primary);
+    // }
+
+    // Error styles
+    // .has-error &,
+    // .has-hover .has-error input:hover ~ & {
+    //     color: color-use(error);
+    // }
+}
+
+/**
+ * Form label which is always visible
+ * and is over the input while input is empty and not focused
+ *
+ * @example
+ *     <div class="form-control form-control--float ..." data-plugin="inputState">
+ *         ...
+ *         <label class="form-label">Form label<label>
+ *     </div>
+ */
+
+.form-control--float {
+    position: relative;
+}
+.form-control--float .form-label {
+    position: absolute;
+    padding: 0;
+    width: auto;
+    left: 0;
+    top: 0;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+
+    @extend %transition;
+    transform-origin: 0 0;
+    transition-property: transform, color;
+}
+
+.form-control--float input,
+.form-control--float textarea {
+    &::placeholder {
+        // We use placeholder to detect when it's not shown to move label
+        // but we don't want to actually show it to the user
+        color: transparent !important;
+    }
+}
+
+// Move label when input is focused or has value
+$label-float-normal-font-size: 14;
+$label-float-minified-font-size: 20;
+$label-float-minified-offset: -18px;
+
+@mixin floatingLabelStyle() {
+    transform: translate(0, #{$label-float-minified-offset}) scale(#{$label-float-normal-font-size / $label-float-minified-font-size});
+    // color: ...;
+}
+
+// We use :is() because it's forgiving selector; invalid selectors are ok in it
+.form-control--float :is(input, textarea):is(:focus, :not(:placeholder-shown), :autofill) ~ .form-label,
+.form-control--float.is-not-empty .form-label,
+.form-control--float.is-focused:not(.form-control--select) .form-label {
+    @include floatingLabelStyle();
+}

@@ -1,0 +1,18 @@
+/**
+ * Animation where hover background scales in from center
+ */
+
+@mixin buttonAnimationScaleFromCenter() {
+    will-change: transform;
+
+    &:before {
+        transform: scale(0);
+    }
+
+    @include button-state('hover down') {
+        &:before {
+            $scale: 60 / 60;
+            transform: scale($scale);
+        }
+    }
+}

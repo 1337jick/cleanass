@@ -1,0 +1,38 @@
+{% extends 'layouts/base.twig' %}
+
+{% block javascriptsForm %}
+    <script>
+        {# Localized error messages, these overwrite $.validator.messages, all are optional #}
+        {# Defaults for these error messages are in English #}
+        {# For more information see ajax-form.js #}
+        var LOCALES = {
+            {% if app.request.locale == 'ru' %}
+                'errors': {
+                    'email': 'Пожалуйста, введите действительный адрес электронной почты',
+                    'required': 'Это поле обязательно к заполнению',
+                    'tel': 'Пожалуйста, введите действующий телефонный номер',
+                    'minlength': 'Пожалуйста, введите не менее {0} символов',
+
+                    'generic': 'Ошибка подключения, пожалуйста, попробуйте еще раз',
+                    'genericCode': 'Произошла ошибка, пожалуйста, попробуйте еще раз',
+
+                    // Passwords don't match
+                    'equalTo': 'Пароль не совпадает'
+                }
+            {% elseif app.request.locale == 'en' %}
+                'errors': {
+                    'email': 'Please enter a valid email address',
+                    'required': 'Please complete this field',
+                    'tel': 'Please enter a valid phone number',
+                    'minlength': 'Please enter at least {0} characters',
+
+                    'generic': 'Connection error, please try again',
+                    'genericCode': 'Error occurred, please try again',
+
+                    // Passwords don't match
+                    'equalTo': 'Passwords don\'t match'
+                }
+            {% endif %}
+        };
+    </script>
+{% endblock %}

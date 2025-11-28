@@ -1,0 +1,45 @@
+/*
+ * Example carousel styles
+ */
+
+@import 'imports';
+
+@import 'components/carousel';
+@import 'components/mobile-scrollable';
+
+/**
+ * Box to display carousel slide size
+ */
+
+.example-carousel-box {
+    height: 200px;
+    border: 1px solid color-use(line);
+
+    // Center text
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/**
+ * Highlight column
+ */
+
+.example-column {
+    border: 2px dashed color-use(line);
+}
+
+/**
+ * Overlay for carousel with text inside tabs example
+ */
+
+/*
+.example-carousel-overlay {
+    position: absolute;
+    right: var(--spacing);
+    top: var(--spacing);
+    width: scaled(400px);
+    height: scaled(400px);
+    padding: var(--spacing);
+}
+*/

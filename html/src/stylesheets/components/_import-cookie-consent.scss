@@ -1,0 +1,10 @@
+/**
+ * @page components/cookie-consent Cookie consent styles
+ * @parent components
+ */
+
+@import 'components/cookie-consent/base';
+
+// @TODO Only one ecookie consent style must be used, pick one, comment out another one.
+@import 'components/cookie-consent/full';
+@import 'components/cookie-consent/simple';

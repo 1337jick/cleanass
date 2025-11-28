@@ -1,0 +1,65 @@
+/*
+ * TWIG feature test page
+ */
+
+@import 'imports';
+
+.test-ok {
+    color: color-use(primary);
+    white-space: nowrap;
+}
+.test-fail {
+    color: color-use(error);
+    white-space: nowrap;
+}
+
+.test-table {
+    font-size: 1.4rem;
+    white-space: nowrap;
+
+    td {
+        width: 100% * 1 / 8;
+    }
+    td:last-child {
+        width: 100% * 7 / 8;
+        padding-right: 0;
+    }
+    td:not(:first-child),
+    th:not(:first-child) {
+        border-left: 1px solid color-use(line);
+        padding-left: calc(18px + 1.8rem);
+        padding-right: 10px;
+    }
+}
+
+.test-diff {
+    position: relative;
+    margin-left: calc(-11px - 1.8rem);
+
+    [data-type] {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        &:before {
+            display: block;
+            content: attr(data-type);
+            font: 1rem monospace;
+            padding: 3px;
+            border-radius: 2px;
+            background: color-use(small, 0.25);
+            color: color-use(heading);
+            width: calc(6px + 1.8rem);
+            text-align: center;
+        }
+
+        &.test-ok:before {
+            background: color-use(primary);
+            color: color-use(background);
+        }
+        &.test-fail:before {
+            background: color-use(error);
+            color: color-use(background);
+        }
+    }
+}

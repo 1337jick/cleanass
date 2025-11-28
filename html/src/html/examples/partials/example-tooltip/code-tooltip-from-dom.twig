@@ -1,0 +1,18 @@
+{% raw %}
+{# Trigger element #}
+<div
+    data-plugin="tooltip"
+    aria-describedby="tooltip-element"
+    tabindex="0"
+>
+    Trigger<br> element
+</div>
+
+{# Tooltip #}
+<div id="tooltip-element" class="tooltip ui-dark" role="tooltip">
+    <span class="tooltip__triangle"></span>
+    <div class="tooltip__content">
+        <p class="leading-trim">I'm a tooltip element</p>
+    </div>
+</div>
+{% endraw %}

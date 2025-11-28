@@ -1,0 +1,20 @@
+{% raw %}
+<div class="form-group">
+    {% include 'partials/form/radio-checkmark.twig' with {
+        input: {
+            label: 'Red',
+            name: 'color',
+            value: 'red',
+        },
+        checked: true,
+    } %}
+    {% include 'partials/form/radio-checkmark.twig' with {
+        input: {
+            label: 'Blue',
+            name: 'color',
+            value: 'blue',
+        },
+        checked: false,
+    } %}
+</div>
+{% endraw %}

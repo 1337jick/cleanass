@@ -1,0 +1,158 @@
+{% from 'macros/image.twig' import picture, lazyPicture %}
+{% from 'macros/button.twig' import button %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Generated image list',
+    themed: false,
+    dependencies: [
+        '../config/config-images-sizes.js',
+    ]
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <div
+            class="list-layout"
+            data-plugin="generatedImageList"
+            data-generated-image-list-config='{{ getGeneratedImageListConfig().resize|json_encode }}'
+        >
+            <ol class="list-layout__left image-list js-list"></ol>
+            <div class="list-layout__right js-info">
+                <script type="text/template" data-template-variable="item">
+                    <% if (item.pictures.length) { %>
+                        <% each(item.pictures, (picture, index) => { %>
+                            <div class="image-item mt-example">
+                                <% if (picture.comment) { %>
+                                    <p class="leading-trim text-color-heading"><%= picture.comment %></p>
+                                <% } %>
+
+                                <div class="example-code">
+                                    <div class="example-code__links">
+                                        <a
+                                            role="button"
+                                            tabindex="0"
+                                            class="example-code__link example-code__link--copy leading-trim"
+                                            data-plugin="exampleCodeCopy"
+                                            data-example-code-copy-code="<%- picture.copyCode || picture.code %>"
+                                        >
+                                            <span class="example-code__link-title js-example-code-copy-label">Copy code</span>
+                                        </a>
+                                    </div>
+                                    <pre class="example-code__block"><code><%= picture.code %></code></pre>
+                                </div>
+
+                                <div class="list-image-preview">
+                                    <%= lazyPicture(item.info.responsive[index]) %>
+                                </div>
+                            </div>
+                        <% }) %>
+                    <% } %>
+
+                    <% if (item.images.length) { %>
+                        <% each(item.images, (image, index) => { %>
+                            <div class="image-item mt-example">
+                                <% if (image.comment) { %>
+                                    <p class="leading-trim text-color-heading"><%= image.comment %></p>
+                                <% } %>
+
+                                <div class="example-code">
+                                    <div class="example-code__links">
+                                        <a
+                                            role="button"
+                                            tabindex="0"
+                                            class="example-code__link example-code__link--copy leading-trim"
+                                            data-plugin="exampleCodeCopy"
+                                            data-example-code-copy-code="<%- image.copyCode || image.code %>"
+                                        >
+                                            <span class="example-code__link-title js-example-code-copy-label">Copy code</span>
+                                        </a>
+                                    </div>
+                                    <pre class="example-code__block"><code><%- image.code %></code></pre>
+                                </div>
+
+                                <div class="list-image-preview">
+                                    <%= lazyImage(item.info.standalone[index]) %>
+                                </div>
+                            </div>
+                        <% }) %>
+                    <% } %>
+
+                    <% if (item.rules && item.rules.length) { %>
+                        <div class="mt-example-2">
+                            <h2 class="leading-trim">Matching config-images-sizes rules</h2>
+                            <% each(item.rules, (rule) => { %>
+                                <div class="image-rule my-example">
+                                    <p class="image-rule__title"><small><%- rule.pattern %></small></p>
+                                    <pre class="image-rule__code"><code><%= JSON.stringify(rule.rule, null, 4) %></code></pre>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } %>
+
+                    <% if (item.liip && item.liip.length) { %>
+                        <div class="mt-example-2">
+                            <h2 class="leading-trim">LIIP Imagine rules</h2>
+                            <% each(item.liip, (rule) => { %>
+                                <div class="example-code">
+                                    <div class="example-code__links">
+                                        <a
+                                            role="button"
+                                            tabindex="0"
+                                            class="example-code__link example-code__link--copy leading-trim"
+                                            data-plugin="exampleCodeCopy"
+                                            data-example-code-copy-code="<%- rule.code %>"
+                                        >
+                                            <span class="example-code__link-title js-example-code-copy-label">Copy code</span>
+                                        </a>
+                                    </div>
+                                    <pre class="example-code__block"><code><%= rule.code %></code></pre>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } %>
+
+                    {#
+                    <% if (item.pictures.length) { %>
+                        <div class="mt-example-2">
+                            <h2 class="leading-trim">Generated image sizes</h2>
+
+                            <% each(item.pictures, (picture, index) => { %>
+                                <div class="mt-example">
+                                    <% each(picture.sizes, (size, index) => { %>
+                                        <div style="padding: 5px 0 0;">
+                                            <div class="example-code" style="margin: 0;">
+                                                <div class="example-code__links">
+                                                    <a
+                                                        href="<%- size.src %>"
+                                                        target="_blank"
+                                                        class="example-code__link example-code__link--copy leading-trim"
+                                                        data-example-code-copy-code="<%- picture.code %>"
+                                                    >
+                                                        <span class="example-code__link-title">Open image</span>
+                                                    </a>
+                                                </div>
+                                                <pre class="example-code__block"><code><%- size.breakpoint %>: { src: "<%- size.src %>", width: <%- size.width %>, height: <%- size.height %> }</code></pre>
+                                            </div>
+                                        </div>
+                                    <% }) %>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } %>
+                    #}
+                </script>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-generated-image-list.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-generated-image-list.js") }}"></script>
+{% endblock %}

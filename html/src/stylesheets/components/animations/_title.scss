@@ -1,0 +1,182 @@
+/**
+ * Animate text character by character
+ *
+ * @param {number} duration Character animation duration
+ * @param {number} stagger Character animation delay
+ * @param {string} easing Easing
+ */
+@mixin charAnimation($opts) {
+    $duration: map-get-deep($opts, duration);
+    $stagger: map-get-deep($opts, stagger);
+    $easing: map-get-deep($opts, easing);
+
+    // We are not actually animating border color, we are using this to set
+    // transition-duration which is used by $.fn.transition plugin to figure out
+    // how long animation takes because it can't know which child elements are animated
+    transition: border-color !important;
+    transition-duration: calc(var(--char-total) * #{$stagger} + #{$duration}) !important;
+
+    .char {
+        transition: transform $easing $duration, opacity $easing $duration;
+        transition-delay: calc(var(--char-index) * #{$stagger});
+    }
+
+    &--inactive {
+        border-color: #fff;
+
+        .char {
+            transform: translateY(calc(100% + var(--word-margin)));
+            opacity: 0;
+        }
+    }
+}
+
+/**
+ * Animate text line by line, whole line at the same time
+ *
+ * @param {number} duration Line animation duration
+ * @param {number} stagger Line animation delay
+ * @param {string} easing Easing
+ */
+@mixin lineAnimation($opts) {
+    $duration: map-get-deep($opts, duration);
+    $stagger: map-get-deep($opts, stagger);
+    $easing: map-get-deep($opts, easing);
+
+    // We are not actually animating border color, we are using this to set
+    // transition-duration which is used by $.fn.transition plugin to figure out
+    // how long animation takes because it can't know which child elements are animated
+    transition: border-color !important;
+    transition-duration: calc(var(--line-total) * #{$stagger} + #{$duration}) !important;
+
+    .word-wrap {
+        transition: transform $easing $duration, opacity $easing $duration;
+        transition-delay: calc(var(--line-index) * #{$stagger});
+    }
+
+    &--inactive {
+        border-color: #fff;
+
+        .word-wrap {
+            transform: translateY(calc(100% + var(--word-margin)));
+            opacity: 0;
+        }
+    }
+}
+
+/**
+ * Title & text animation
+ * Animate each line by moving from bottom to top
+ */
+
+.animation--title {
+    @include charAnimation(
+        (
+            duration: $animation-title-duration,
+            stagger: $animation-title-duration-stagger,
+            easing: $animation-title-easing,
+        )
+    );
+}
+.animation--text {
+    @include lineAnimation(
+        (
+            duration: $animation-text-duration,
+            stagger: $animation-text-duration-stagger,
+            easing: $animation-text-easing,
+        )
+    );
+}
+
+/**
+ * Force 3D acceleration
+ */
+
+.animation-title-acceleration {
+    .char {
+        will-change: transform;
+    }
+}
+.animation-text-acceleration {
+    .word-wrap {
+        will-change: transform;
+    }
+}
+
+/**
+ * Adjust text position when content is split into words and chars
+ * Used by title and text animations
+ */
+
+.splitting .word,
+.splitting .word-wrap,
+.splitting .char {
+    display: inline-block;
+}
+.splitting .word {
+    // Extra space around the word for clipping because
+    // 1. letters can be slightly larger than the line height
+    // 2. extra movement distance looks nicer
+    --word-margin: 0.16em;
+    clip-path: inset(calc(var(--word-margin) * -1) calc(var(--word-margin) * -1) calc(var(--word-margin) * -1) calc(var(--word-margin) * -1));
+}
+
+.word {
+    white-space: nowrap;
+}
+
+/**
+ * Classname which is added to the word if &shy; is found
+ * This is needed to allow text wrapping when there is &shy; in the text
+ */
+.word--shy {
+    white-space: normal;
+}
+
+/**
+ * Used on empty span between two text-nowrap elements
+ * to fix lines not wrapping in Firefox
+ */
+.word-nowrap-spacer {
+    display: inline-block;
+}
+
+.whitespace {
+    // Prevent double space, one created by :before and another
+    // one naturally by actual space symbol
+    display: inline-block;
+
+    &:before {
+        content: '\00a0'; // &nbsp;
+    }
+}
+.whitespace--thin:before {
+    content: '\202F'; // think non-breaking space
+}
+
+.words a {
+    // Make sure links are clickable and not covered by words from next line
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.words.animation--title--inactive a,
+.words.animation--text--inactive a {
+    // Position needs to be static for 'splitting' to work correctly
+    position: static;
+    overflow: visible;
+}
+
+/**
+ * Classname applied while words are being split, reset properties
+ */
+.is-splitting sup {
+    top: inherit;
+    line-height: inherit;
+    vertical-align: inherit;
+
+    // Splitting uses .offsetTop, which is affected by elements with position: relative
+    position: static;
+}

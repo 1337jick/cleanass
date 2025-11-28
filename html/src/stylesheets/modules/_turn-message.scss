@@ -1,0 +1,49 @@
+/**
+ * Message asking user to rotate the device
+ */
+.turn-message {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: $z-index-browser-message;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100svh;
+    width: 100%;
+    padding-top: 40px;
+
+    &__header {
+        display: flex;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    &__text {
+        padding-bottom: 20px;
+    }
+
+    @include media-breakpoint(md-up) {
+        padding-top: 60px;
+
+        &__text {
+            padding-bottom: 40px;
+        }
+    }
+
+    // Classes to show / hide elements on large tablet
+    @include media-breakpoint('max-width: 959px') {
+        &__is-hidden-small {
+            display: none !important;
+        }
+    }
+    @include media-breakpoint('min-width: 960px') {
+        &__is-hidden-large {
+            display: none !important;
+        }
+    }
+}

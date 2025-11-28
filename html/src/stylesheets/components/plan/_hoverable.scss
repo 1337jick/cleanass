@@ -1,0 +1,43 @@
+/**
+ * Hoverable customizable styles, overwrite as needed
+ */
+.plan-hoverable {
+    // Disabled state styles
+    &--disabled {
+        fill: color-use(small);
+    }
+    // Hovered state styles
+    &--hovered {
+        fill: color-use(background);
+    }
+    // Active state styles
+    &--active {
+    }
+
+    // All custom states will add `plan-hoverable--...` classname
+}
+
+/**
+ * Hoverable base styles
+ */
+.plan-hoverable {
+    @extend %transition;
+    transition-property: fill, stroke, opacity;
+
+    // Hoverable element can be hovered
+    pointer-events: all;
+    visibility: visible;
+
+    &--hovered {
+    }
+    &--active {
+    }
+    &--disabled {
+    }
+    &--hidden {
+        opacity: 0;
+    }
+    &--clickable {
+        cursor: pointer;
+    }
+}

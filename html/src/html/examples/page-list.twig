@@ -1,0 +1,47 @@
+{% extends 'examples/layouts/example.twig' %}
+
+{% set examplePageConfig = {
+    title: 'Example page list',
+    themed: false,
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        {# List of pages can be edited in html/src/html/data/example-page-list.js #}
+        <ul class="example-nav-list">
+            {% for group in examplePageList %}
+                <li class="mb-example">
+                    <h2 class="h3 leading-trim">{{ group.title }}</h2>
+
+                    <div class="text mt-example">
+                        <ol>
+                            {% for link in group.links %}
+                                <li>
+                                    {% if link.title|default(false) %}
+                                        <a href="{{ link.href }}" {% if link['data-ajax-page-ignore'] %}data-ajax-page-ignore{% endif %}>
+                                            {{ link.title }}
+                                        </a>
+                                    {% endif %}
+
+                                    {% if link.links|default(false) %}
+                                        {% for sublink in link.links %}
+                                            {% if sublink.title|default(false) %}
+                                                <a href="{{ sublink.href }}" {% if sublink['data-ajax-page-ignore'] %}data-ajax-page-ignore{% endif %}>
+                                                    {{ sublink.title }}
+                                                </a>
+                                            {% endif %}
+                                            {% if not loop.last%},{% endif %}
+                                        {% endfor %}
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+{% endblock %}

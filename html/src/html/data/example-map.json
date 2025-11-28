@@ -1,0 +1,7 @@
+{
+    "exampleMapLocations": [
+        {"lat": 55.713513,  "lng": 37.612699,  "icon": "default", "label": ""},
+        {"lat": 55.7188153, "lng": 37.6081163, "icon": "metro",   "label": ""},
+        {"lat": 55.7095971, "lng": 37.6226512, "icon": "metro",   "label": ""}
+    ]
+}

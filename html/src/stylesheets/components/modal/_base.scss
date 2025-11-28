@@ -1,0 +1,152 @@
+/**
+ * Modal component
+ *
+ * 1. Setting to transparent instead of outline: none for high contrast mode
+ */
+
+.modal {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    outline-color: transparent; // 1.
+    z-index: $z-index-modal;
+    overflow: hidden;
+}
+
+.modal--under-header {
+    z-index: $z-index-under-header;
+}
+
+/**
+ * Modal toggle when JS is disabled
+ */
+
+.no-js .modal:target {
+    display: block !important;
+}
+
+/**
+ * Close icon
+ */
+
+.modal__close {
+    position: absolute;
+    z-index: $z-index-header;
+    right: var(--spacing);
+    top: var(--spacing);
+}
+
+/**
+ * Scrollable content
+ */
+
+.modal__scroller {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+
+    // Prevent toolbar from hiding on Android
+    height: 100svh;
+    overflow: hidden;
+
+    &__scrollable {
+        height: 100svh;
+
+        // Enable content scroll
+        overflow: hidden;
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+
+        // Android: if content is smaller than viwport height this prevents
+        // user from scrolling down -> up -> down which causes toolbar to hide -> show -> hide
+        overscroll-behavior: none;
+
+        // Native smooth scrolling when animating scroll position
+        scroll-behavior: smooth;
+    }
+
+    .disable-smooth-scrolling &,
+    .has-scroll-smooth & {
+        scroll-behavior: initial;
+    }
+}
+
+.has-scroll-smooth .modal--with-scrollable-content .modal__scroller__scrollable {
+    // Custom scrolling is enabled, disable native one
+    overflow: hidden;
+}
+
+/**
+ * Solid background
+ */
+
+.modal__background {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100svh;
+
+    // @TODO Design specific
+    background: color-use(black);
+
+    // IMPORTANT!!! Background must be non-transparent and transparency
+    // must be set using "opacity", this is needed for hash link navigation
+    // animation where background becomes non-transparent and scroll happens
+    // instantly
+    opacity: 0.85;
+}
+
+/**
+ * Modal layout, cover whole screen
+ *
+ * This element is used to center modal content + add paddings
+ * between modal content and viewport which are needed if modal
+ * content is scrollable
+ */
+
+.modal__content-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+
+    // Reset .container pseudo elements
+    &:before,
+    &:after {
+        display: none;
+    }
+}
+
+/**
+ * Content, center all content
+ */
+
+.modal__content {
+    // @TODO Project specific styles
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    background: color-use(background);
+}
+
+/**
+ * Animation settings
+ */
+.animation--modal-out {
+    // When modal is animating out of view allow user to click through modal
+    // Needed because when animation is close to the end and main content is already visible
+    // clicks shouldn't be captured by modal
+    pointer-events: none;
+}
+
+/**
+ * Fake modal out animation, we don't animated anything
+ * This is used when changing one modal to another using modal-fade page transition
+ */
+.animation--modal-out-fake {
+    @extend %transition;
+    transition-property: opacity;
+}

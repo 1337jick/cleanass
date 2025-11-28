@@ -1,0 +1,64 @@
+{% set plans = plans|default([]) %}
+{% set prefix = prefix|default('') %}
+{% set postfix = postfix|default('') %}
+
+{# Link cache, to prevent same link being outputed multiple times #}
+{% set cachedSEOLinks = [] %}
+{% set links = [] %}
+
+{# Find unique links #}
+{% for plan in plans %}
+    {% set config = plan.config|default({}) %}
+
+    {% for item in plan.items|default([]) %}
+        {% set data = item.data|default({}) %}
+        {% set markers = item.markers|default([]) %}
+        {% set popovers = item.popovers|default([]) %}
+        {% set tooltips = item.tooltips|default([]) %}
+
+        {% for marker in markers %}
+            {% set markerInfo = config.marker|default({})|merge(data)|merge(marker) %}
+
+            {% if markerInfo.href|default(false) and markerInfo.href not in cachedSEOLinks %}
+                {% set cachedSEOLinks = cachedSEOLinks|merge([markerInfo.href]) %}
+                {% set links = links|merge([{
+                    href: markerInfo.href,
+                    title: prefix ~ ' ' ~ (markerInfo.title|default(markerInfo.nr|default(''))) ~ ' ' ~ postfix,
+                }]) %}
+            {% endif %}
+        {% endfor %}
+
+        {% for popover in popovers %}
+            {% set popoverInfo = config.popover|default({})|merge(data)|merge(popover) %}
+
+            {% if popoverInfo.href|default(false) and popoverInfo.href not in cachedSEOLinks %}
+                {% set cachedSEOLinks = cachedSEOLinks|merge([popoverInfo.href]) %}
+                {% set links = links|merge([{
+                    href: popoverInfo.href,
+                    title: prefix ~ ' ' ~ (popoverInfo.title|default(popoverInfo.nr|default(''))) ~ ' ' ~ postfix,
+                }]) %}
+            {% endif %}
+        {% endfor %}
+
+        {% for tooltip in tooltips %}
+            {% set tooltipInfo = config.tooltip|default({})|merge(data)|merge(tooltip) %}
+
+            {% if tooltipInfo.href|default(false) and tooltipInfo.href not in cachedSEOLinks %}
+                {% set cachedSEOLinks = cachedSEOLinks|merge([tooltipInfo.href]) %}
+                {% set links = links|merge([{
+                    href: tooltipInfo.href,
+                    title: prefix ~ ' ' ~ (tooltipInfo.title|default(tooltipInfo.nr|default(''))) ~ ' ' ~ postfix,
+                }]) %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+{% endfor %}
+
+{# Output plan links for SEO #}
+{% if links|length %}
+    <nav class="sr-only">
+        {% for link in links %}
+            <a href="{{ link.href }}">{{ link.title }}</a>
+        {% endfor %}
+    </nav>
+{% endif %}

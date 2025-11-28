@@ -1,0 +1,12 @@
+{% from 'macros/button.twig' import button %}
+
+{{ button({
+    class: 'btn--primary',
+    href: '#favourites',
+    label: 'Favourites',
+    text: '0',
+    'data-plugin': 'favouriteCounter',
+    'data-favourite-counter': {
+        inactiveClass: 'is-hidden',
+    }
+}) }}

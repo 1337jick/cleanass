@@ -1,0 +1,103 @@
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Custom template rendering on client-side example',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/utilities-js/client-side-templates': 'Docs / Utilities JS / Client side templates',
+    },
+    dependencies: [
+        'javascripts/util/template/jquery.template.js',
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <p>
+            Example form which on change will trigger client-side template re-rendering.<br>
+            <small>JS source in: modules/example/example-client-side-templates/component.js</small>
+        </p>
+
+        <div class="example-preview">
+            {# Example template component from modules/example/example-client-side-templates/component.js #}
+            <form data-plugin="exampleTemplateComponent">
+
+                {# Form #}
+                <div class="row row--pad">
+                    <div class="col col--xs-auto">
+                        {% include 'partials/form/text.twig' with {
+                            input: {
+                                id: 'example-form-first_name-' ~ loop.index,
+                                name: 'name',
+                                label: 'Name',
+                            }
+                        } only %}
+                    </div>
+                    <div class="col col--xs-auto">
+                        {% include 'partials/form/select.twig' with {
+                            input: {
+                                name: 'rooms',
+                                label: 'Room count',
+                                options: [
+                                    { id: '0', title: '0' },
+                                    { id: '1', title: '1' },
+                                    { id: '2', title: '2' },
+                                    { id: '4', title: '4' },
+                                    { id: '12', title: '12' },
+                                    { id: '100', title: '100' },
+                                ]
+                            }
+                        } %}
+                    </div>
+                </div>
+
+                {# Template output #}
+                <div class="my-example">
+                    {# Server-side template, visible on page load #}
+                    <h2>Hello</h2>
+                    <p>No rooms selected</p>
+
+                    {# Client-side template, rendered on form change #}
+                    <script type="text/template" data-template-variable="values">
+                        <h2>Hello <%- values.name %></h2>
+                        <p>
+                            <% if (values.rooms == 0) { %>
+                                No rooms selected
+                            <% } else { %>
+                                {# Using `transchoice` to pluralize text, based on symphony `transchoice` #}
+                                <%- transchoice(values.rooms, [
+                                '%count% комнат',  // 0
+                                '%count% комната', // 1, 21, ...
+                                '%count% комнаты', // 2, 3, 4, 22, 23, ...
+                                '%count% комнат'   // ...
+                                ]) %>
+                                <br>
+
+                                <%- transchoice(values.rooms, [
+                                '%count% rooms',  // 0
+                                '%count% room',   // 1, 21, ...
+                                '%count% rooms',  // 2, 3, 4, 22, 23, ...
+                                '%count% rooms'   // ...
+                                ]) %>
+                            <% } %>
+                        </p>
+                    </script>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-form.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-client-side-templates.js") }}"></script>
+{% endblock %}
+

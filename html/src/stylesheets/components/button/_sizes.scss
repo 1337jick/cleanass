@@ -1,0 +1,105 @@
+/**
+ * Button Sizes
+ *
+ * Use button sizes to define the hierarhchy between the actions in your page.
+ * You may want to move font-size into separate classnames if button size and text size
+ * is not related in the design.
+ *
+ * @example
+ *     {{ button({
+ *         text: 'Default button',
+ *     }) }}
+ * @example
+ *     {{ button({
+ *         class: 'btn--sm',
+ *         text: 'Small button'
+ *     }) }}
+ * @example
+ *     {{ button({
+ *         class: 'btn--lg',
+ *         text: 'Large button'
+ *     }) }}
+ */
+
+.btn {
+    $sizes: (
+        xs: (
+            'height':          32px,
+            'padding':         0 9px,
+            'border-radius':   3px,
+        ),
+        md: (
+            'height':          36px,
+            'padding':         0 18px,
+        ),
+    );
+
+    @include button-sizes($sizes);
+}
+
+// Small button size modifier
+.btn--sm {
+    $sizes: (
+        xs: (
+            'height':          24px,
+            'padding':         0 8px,
+            'border-radius':   3px,
+        ),
+    );
+
+    @include button-sizes($sizes);
+}
+
+// Large button size modifier
+.btn--lg {
+    $sizes: (
+        xs: (
+            'height':          36px,
+            'padding':         0 8px,
+            'border-radius':   3px,
+        ),
+        md: (
+            'height':          64px,
+            'padding':         0 22px,
+        ),
+    );
+
+    @include button-sizes($sizes);
+}
+
+/*
+ * Button text sizes
+ *
+ * @example
+ *     {{ button({
+ *         class: 'btn--text-small',
+ *         text: 'Button with small text size',
+ *     }) }}
+ */
+
+// .btn--text-small {
+//     @extend %text--size-small;
+// }
+
+/*
+ * Spacing between text and icon
+ *
+ * @example
+ *     {{ button({
+ *         class: 'btn--icon-spacing-small',
+ *         text: 'Small icon spacing',
+ *         icon: { id: 'example-arrow', width: 20, height: 20 },
+ *     }) }}
+ */
+
+.btn {
+    #{ --btn-icon-spacing }: adaptive-value((
+        xs: 10px,
+    ));
+}
+
+// .btn--icon-spacing-small {
+//     #{ --btn-icon-spacing }: adaptive-value((
+//         xs: 5px,
+//     ));
+// }

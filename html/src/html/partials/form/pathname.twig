@@ -1,0 +1,8 @@
+{% set attrs = attrs|default({}) %} {# Attributes added to the outter element #}
+{% set input = input|default({}) %} {# Attributes added to the input #}
+
+{% set inputAttrs = {
+    'name': 'currentPageLink',
+}|merge(attrs)|merge(input) %}
+
+<input data-plugin="pagePathname" type="hidden" name="{{ inputAttrs.name }}" value="">

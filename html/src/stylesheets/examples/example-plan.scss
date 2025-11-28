@@ -1,0 +1,106 @@
+/*
+ * Example plan styles
+ * Tooltip SCSS already imported from example.scss
+ */
+
+@import 'imports';
+
+@import 'components/content-animation';
+@import 'components/plan/plan';
+
+.example-ref {
+    border: 2px dashed color-use(line);
+    width: fit-content;
+    aspect-ratio: 1/1;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 10px;
+    place-content: center;
+    text-align: center;
+}
+
+.example-position-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    width: fit-content;
+    margin: 0 auto;
+
+    .example-ref {
+        padding: 10px;
+        width: 120px;
+        height: 80px;
+        aspect-ratio: unset;
+    }
+}
+
+.example-ref-wrapper {
+    position: relative;
+    border: 2px dashed color-use(line);
+    border-radius: 10px;
+    padding: 20px;
+
+    > p {
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 20px;
+    }
+}
+
+/**
+ * Filter playground item
+ */
+
+.example-playground-item {
+    border: 2px solid color-use(turquoise);
+    border-left-width: 10px;
+    margin-bottom: 5px;
+
+    display: flex;
+    flex-wrap: nowrap;
+
+    .example-playground-item__matching {
+        background: color-use(turquoise, 0.5);
+        border-radius: 3px;
+    }
+    .example-playground-item__not-matching {
+        background: color-use(error, 0.5);
+        border-radius: 3px;
+    }
+}
+.example-playground-item--not-matching {
+    border-color: color-use(error);
+}
+
+/**
+ * Rainbox tooltip for example page
+ */
+
+.tooltip--rainbox {
+    #{ --tooltip-background }: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet, red);
+    #{ --tooltip-color }: #000;
+    #{ --tooltip-arrow-background }: red;
+
+    // Invert text color based on background below it
+    .tooltip__content {
+        > p {
+            filter: invert(1);
+            mix-blend-mode: difference;
+        }
+    }
+}
+
+
+/**
+ * Popover customizable styles, overwrite as needed
+ * This is used
+ */
+
+.tooltip--popover-corner {
+    // Distance between trigger and tooltip
+    #{ --tooltip-distance }: 0;
+
+    // Other styles
+    #{ --tooltip-border-radius }: 0;
+}

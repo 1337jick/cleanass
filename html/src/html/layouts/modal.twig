@@ -1,0 +1,15 @@
+{% extends 'layouts/base.twig' %}
+
+{# We don't need all this stuff in modal #}
+{% block flashOfUnstyledContentFix %}{% endblock %}
+{% block bodyClassName %}{% endblock %}
+{% block cookieConsent %}{% endblock %}
+{% block turnMessage %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block baseModals %}{% endblock %}
+
+{% block body %}
+    {# We need this to make sure smooth scroll still works #}
+    <section data-scroll-section></section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% raw %}
+{# Trigger element #}
+<div
+    data-plugin="popover"
+    data-popover-placement="right"
+    data-popover-interactive="true"
+    aria-describedby="popover-element"
+    tabindex="0"
+>
+    Trigger<br> element
+</div>
+
+{# Popover #}
+<div id="popover-element" class="tooltip tooltip--popover ui-dark" role="tooltip">
+    <span class="tooltip__triangle"></span>
+    <div class="tooltip__content">
+        <p class="leading-trim">I'm a popover element</p>
+    </div>
+</div>
+{% endraw %}

@@ -1,0 +1,474 @@
+{% from 'macros/image.twig' import picture, lazyPicture %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Favourites example',
+    themed: false,
+    dependencies: [
+        'javascripts/components/favourite/favourite.js',
+        'javascripts/components/favourite/favourite-counter.js',
+        'javascripts/components/favourite/favourite-list.js',
+        'javascripts/components/favourite/favourite-download.js',
+        'javascripts/components/favourite/favourite-form.js',
+        'html/partials/favourite-button.twig',
+    ],
+    links: [
+        { href: '#button', title: 'Button' },
+        { href: '#counter', title: 'Counter' },
+        { href: '#pdf', title: 'PDF Download' },
+        { href: '#list', title: 'List' },
+        { href: '#send-to-email', title: 'Send to email' },
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <p class="my-example-2 leading-trim">
+            Collecion of plugins for working with "Favourites" functionality.<br>
+            List of favourites is saved into local storage and restored on page load or when items are added to the page.<br>
+            <br>
+            Favourite buttons with the same <code class="simple">id</code> are always synced.
+        </p>
+
+        <h2 class="h1 mt-example mb-example leading-trim" id="button">
+            Simple favourite button
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-main.twig') }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-main.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Custom active/inactive button classnames
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-custom.twig') }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-custom.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Favourite button inside the wrapper
+        </h2>
+
+        <p class="mt-example leading-trim">
+            Using <code class="simple">wrapperActiveClass</code> and/or <code class="simple">wrapperInactiveClass</code> properties
+            classnames will be added and removed from <code class="simple">.js-favourite-wrapper</code> element depending if item
+            is favourited or not.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-wrapper.twig', {
+                highlight: [1, 7],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-wrapper.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim" id="wrapper-hide">
+            Hide card when item is removed from favourites
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-wrapper-hide.twig', {
+                highlight: [8],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-wrapper-hide.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Remove card when item is removed from favourites
+        </h2>
+
+        <p class="mt-example leading-trim">
+            If hiding card is not enough and it's important that element is removed, then
+            add <code class="simple">wrapperRemoveInactive</code> attribute.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-wrapper-remove.twig', {
+                highlight: [8],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-wrapper-remove.twig' %}
+            </div>
+        </div>
+
+
+        {# ------------------------------------------------------ Favourite counter ------------------------------------------------------ #}
+
+
+        <hr class="my-example">
+        <h2 class="h1 mt-example mb-example leading-trim" id="counter">
+            Favourite counter
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-counter.twig') }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-counter.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-counter-button.twig', {
+                highlight: [[5, 6]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-counter-button.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Hide counter when it's inactive
+        </h2>
+
+        <p class="mt-example leading-trim">
+            Using <code class="simple">data-favourite-counter-active-class</code> and/or <code class="simple">data-favourite-counter-inactive-class</code> attributes,
+            classnames will be added and removed from the element depending if there are favourited items or not.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-counter-hide.twig', {
+                highlight: [3],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-counter-hide.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-counter-button-hide.twig', {
+                highlight: [[7, 9]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-counter-button-hide.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Favourite counter inside the wrapper
+        </h2>
+
+        <p class="mt-example leading-trim">
+            Using <code class="simple">data-favourite-counter-wrapper-active-class</code> and/or <code class="simple">data-favourite-counter-wrapper-inactive-class</code> attributes,
+            classnames will be added and removed from <code class="simple">.js-favourite-counter-wrapper</code> element depending if there are favourited items or not.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-counter-wrapper.twig', {
+                highlight: [1, 4],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-counter-wrapper.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Favourite counter text selector
+        </h2>
+
+        <p class="mt-example leading-trim">
+            Counter searches for element with class <code class="simple">js-favourite-counter-text</code> inside the counter which then will be used to change text. If not found counter will use counter element itself.
+            <br>
+            Using <code class="simple">data-favourite-counter-text-selector=".js-favourite-counter-text"</code> attribute element selector can be changed.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-counter-text.twig', {
+                highlight: [2],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-counter-text.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Using counter to disable button
+        </h2>
+
+        <p class="mt-example leading-trim">
+            By unsetting <code class="simple">js-favourite-counter-text</code> attribute, counter will only change classnames, which we can use to disable button.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-counter-button-disable.twig', {
+                highlight: [6, 7],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-counter-button-disable.twig' %}
+            </div>
+        </div>
+
+
+        {# ------------------------------------------------------ PDF download link ------------------------------------------------------ #}
+
+
+        <hr class="my-example">
+        <h2 class="h1 mt-example mb-example leading-trim" id="pdf">
+            PDF download link
+        </h2>
+
+        <p class="mt-example leading-trim">
+            Uses <a href="/examples/example-protected-link">protectedLink</a> plugin.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-download.twig', {
+                highlight: [[5, 6]],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-download.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Hide PDF download link when there are no favourites
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-download-hide.twig', {
+                highlight: [7],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-download-hide.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-download-hide-wrapper.twig', {
+                highlight: [1, 9],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-download-hide-wrapper.twig' %}
+            </div>
+        </div>
+
+
+        {# ------------------------------------------------------ Favourite list ------------------------------------------------------ #}
+
+
+        <hr class="my-example">
+        <h2 class="h1 mt-example mb-example leading-trim" id="list">
+            Favourite list
+        </h2>
+
+        <p class="mt-example leading-trim">
+            Favourite list is using <code class="simple">inview</code> plugin and reloadeds / rerenders when it becomes visible to the user.<br>
+            In this example to see changes scroll up and then back to this list.<br>
+            <br>
+            In this example if you unfavourite an item then cards are shown as faded out because button has <code class="simple">wrapperInactiveClass: 'example-card--disabled',</code><br>
+            <br>
+            In actual website only favourited items will appear in the list on load, but because there is no backend some of the card may appear as unfavourited in the list on load.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-favourites/code-list.twig', {}) }}
+                {{ includeCodeFile('examples/partials/example-favourites/code-list-json.twig', {
+                    collapsed: true,
+                    title: 'favourite-list-simple.json',
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-list.twig' %}
+            </div>
+        </div>
+
+
+        {# <hr class="my-example"> #}
+        <h2 class="mt-example mb-example leading-trim">
+            Favourite empty message
+        </h2>
+
+        <p class="mt-example leading-trim">
+            Empty message is optional element. If it doesn't exist then list will be shown instead.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-list-empty.twig', {
+                highlight: [[7, 10]],
+            }) }}
+            <div class="example-preview"></div>
+        </div>
+
+
+        {# <hr class="my-example"> #}
+        <h2 class="mt-example mb-example leading-trim">
+            Favourite loading screen
+        </h2>
+
+        <p class="mt-example leading-trim">
+            Loading screen is optional element. If it doesn't exist then either empty message or list will be shown instead.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-list-loading.twig', {
+                highlight: [[7, 10]],
+            }) }}
+            <div class="example-preview"></div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Favourite list where items are removed
+        </h2>
+
+        <p class="mt-example leading-trim">
+            In this example unfavourited cards are removed because button has <code class="simple">wrapperRemoveInactive: true,</code>
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-favourites/code-list-remove.twig', {
+                highlight: [21],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-list-remove.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Filtered Favourite list in tabs
+        </h2>
+
+        <p class="mt-example leading-trim">
+            In each tab must be a separate <code class="simple">js-favourite-list-list</code> element with optional message and loading screen.<br>
+            To display different elements in each tab, <code class="simple">js-favourite-list-list</code> element must have
+            <code class="simple">data-favourite-list-filter="...json..."</code> attribute which will be used to filter items.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-favourites/code-list-tabs.twig', {
+                    highlight: [19],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-favourites/code-list-tabs-json.twig', {
+                    highlight: [8, 14, 20, 26, 32],
+                    collapsed: true,
+                    title: 'favourite-list-tabs.json',
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-list-tabs.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Filtered Favourite list in tabs with wrapper elements
+        </h2>
+
+        <p class="mt-example leading-trim">
+            In previous example when there are no items in each of the is shown a message, but tabs themselves are visible.<br>
+            <br>
+            If tabs themselves needs to be hidden when there are no items in any of the tabs then additional elemnets with following classnames can be used:<br>
+            <code class="simple">js-favourite-list-wrapper-list</code> - element which is added around the tabs<br>
+            <code class="simple">js-favourite-list-wrapper-empty</code> - optional element for empty message when wrapper list is hidden<br>
+            <code class="simple">js-favourite-list-wrapper-loading</code> - optional element for loading view
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-favourites/code-list-tabs-wrapper.twig', {
+                    highlight: [[5, 7], 11, [13, 18], [20, 25]],
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-list-tabs-wrapper.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example">
+        <h2 class="mt-example mb-example leading-trim">
+            Filtered Favourite list in modal with tabs
+        </h2>
+
+        <p class="mt-example leading-trim">
+            There is no special markup or styles needed when placing favourite list inside the modal.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-favourites/code-list-modal.twig', {
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-list-modal.twig' %}
+            </div>
+        </div>
+
+
+        {# ------------------------------------------------------ Send to email ------------------------------------------------------ #}
+
+
+        <hr class="my-example">
+        <h2 class="h1 mt-example mb-example leading-trim" id="send-to-email">
+            Send to email
+        </h2>
+
+        <p class="mt-example leading-trim">
+            <code class="simple">favouriteForm</code> plugin adds inputs to the form with IDs of favourited items.<br>
+            Plugin doesn't depend on <code class="simple">ajaxForm</code> or <code class="simple">recaptcha</code>.
+        </p>
+
+        <p class="mt-example leading-trim">
+            Input name can be changed by using <code class="simple">data-favourite-form-input-name="ids[]"</code>, by default
+            input name is <code class="simple">ids[]</code>
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-favourites/code-form.twig', {
+                    highlight: [[5, 5]],
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-favourites/preview-form.twig' %}
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-favourites.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-favourites.js") }}"></script>
+{% endblock %}

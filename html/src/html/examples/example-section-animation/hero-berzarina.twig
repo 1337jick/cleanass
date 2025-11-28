@@ -1,0 +1,31 @@
+{% from 'macros/button.twig' import button %}
+{% from 'macros/image.twig' import lazyPicture %}
+{% extends 'layouts/base.twig' %}
+
+{% block title %}Section animation example page{% endblock %}
+
+{% block body %}
+    {# We use parent() for body only for example pages #}
+    {{ parent() }}
+
+    {% include 'examples/partials/example-section-animation/preview-hero-berzarina.twig' %}
+
+    <section class="section section--no-overflow ui-background" data-scroll-section style="height: 100svh;"></section>
+{% endblock %}
+
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-section-animation.css") }}">
+{% endblock %}
+
+{# Scripts #}
+{% block javascriptsShared %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/shared.js") }}"></script>
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-section-animation.js") }}"></script>
+{% endblock %}

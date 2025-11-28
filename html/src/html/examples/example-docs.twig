@@ -1,0 +1,205 @@
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/docs.twig' import docs %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Documentation',
+    links: [
+        { href: '#config', title: 'Configuration' },
+        { href: '#code', title: 'Code' },
+        { href: '#list', title: 'List' },
+        { href: '#table', title: 'Table' },
+        { href: '#messages', title: 'Messages' },
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <p class="leading-trim my-example">
+            Documentation how to create example pages.
+        </p>
+
+        <h2 class="mt-example-2 my-example leading-trim" id="config">
+            Configuration
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-docs/code-config.twig') }}
+            <div class="example-preview">
+                <p class="leading-trim my-example">
+                    In the documentation TWIG file configuration for specific documentation page is set in <code class="simple">examplePageConfig</code> variable.
+                </p>
+
+                <table class="example-table">
+                    <thead><tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Default value</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr>
+                            <td><code>title</code></td>
+                            <td>Page title</td>
+                            <td><code>''</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>showTitle</code></td>
+                            <td>Show page title at the top of the page</td>
+                            <td><code>true</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>themed</code></td>
+                            <td>
+                                Show example page in all themes<br>
+                                See <a href="/examples/example-buttons">Buttons example</a> page
+                            </td>
+                            <td><code>false</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>headerPlaceholder</code></td>
+                            <td>
+                                Reserve space for header to prevent content being covered by it
+                            </td>
+                            <td><code>true</code></td>
+                        </li>
+                        <tr>
+                            <td><code>links</code></td>
+                            <td>Links in the header to page sections</td>
+                            <td><code>[]</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>docs</code></td>
+                            <td>Links to documentation pages</td>
+                            <td><code>[]</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>config</code></td>
+                            <td>Links to source files where configuration can be changed</td>
+                            <td><code>[]</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>dependencies</code></td>
+                            <td>Links to source files</td>
+                            <td><code>[]</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>withSection</code></td>
+                            <td>
+                                Add <code class="simple">&lt;section&gt;</code> element around content<br>
+                                Used when content needs to cover whole viewport
+                            </td>
+                            <td><code>true</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 my-example leading-trim" id="code">
+            Code
+        </h2>
+
+        <h3 class="mt-example-2 mb-example leading-trim">
+            Inline
+        </h3>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-docs/code-code-inline.twig') }}
+            <div class="example-preview">
+                <div class="example-preview-highlight">
+                    <p>
+                        Inline <code>code</code> with monospaced text.
+                    </p>
+                    <p>
+                        Inline <code class="simple">code</code> with regular text.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="mt-example-2 mb-example leading-trim">
+            Block
+        </h3>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-docs/code-code-block.twig') }}
+                {{ includeCodeFile('examples/partials/example-docs/code-code-block-test-code.twig', {
+                    title: 'code-test.twig',
+                }) }}
+                {{ includeCodeFile('examples/partials/example-docs/preview-code-block-test-code.twig', {
+                    title: 'preview-test.twig',
+                }) }}
+            </div>
+            <div class="example-preview">
+                <div class="example-preview-highlight">
+                    <div class="example-code-preview">
+                        {{ includeCodeFile('examples/partials/example-docs/code-code-block-test-code.twig', {
+                            title: 'code-test.twig',
+                        }) }}
+                        <div class="example-preview">
+                            {% include 'examples/partials/example-docs/preview-code-block-test-code.twig' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 my-example leading-trim" id="list">
+            List
+        </h2>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 my-example leading-trim" id="table">
+            Table
+        </h2>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 my-example leading-trim" id="messages">
+            Error / warning / info messages
+        </h2>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-docs/code-message-error.twig') }}
+            </div>
+            <div class="example-preview">
+                <p class="example-error leading-trim">
+                    Message
+                </p>
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-docs/code-message-warn.twig') }}
+            </div>
+            <div class="example-preview">
+                <p class="example-warn leading-trim">
+                    Message
+                </p>
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-docs/code-message-info.twig') }}
+            </div>
+            <div class="example-preview">
+                <p class="example-info leading-trim">
+                    Message
+                </p>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}

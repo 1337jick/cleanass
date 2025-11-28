@@ -1,0 +1,32 @@
+{% raw %}
+<section
+    class="section section--no-overflow-clip ui-background"
+    data-scroll-section
+>
+    <div class="sticky sticky--full-height sticky--under-next sticky--under-previous">
+        <div
+            class="sticky__layer sticky__layer--sticky"
+            data-scroll
+            data-scroll-sticky
+        >
+            {{ lazyPicture({
+                ...
+            }, {
+                class: 'background background--cover',
+                'img': {
+                    'data-plugin': 'parallax',
+                    'data-parallax-pattern': 'backgroundScale',
+                    'data-parallax-mobile-smooth': true,
+                }
+            }) }}
+        </div>
+        <div
+            class="sticky__layer sticky__layer--sticky"
+            data-scroll
+            data-scroll-sticky
+        >
+            ... content ...
+        </div>
+    </div>
+</section>
+{% endraw %}

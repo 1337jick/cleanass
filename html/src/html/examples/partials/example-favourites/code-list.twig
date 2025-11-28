@@ -1,0 +1,32 @@
+{% raw %}
+<div
+    data-plugin="favouriteList"
+    data-favourite-list-endpoint="/assets/json/favourite-list-simple.json"
+>
+    {# List of items #}
+    {# Initially should be hidden only if there is loading screen or empty message #}
+    <ul class="js-favourite-list-list is-hidden">
+        {# JS template for item #}
+        {# In favourite list all items are active #}
+        <script type="text/template" data-template-variable="item">
+            <li>
+                <a class="example-card js-favourite-wrapper" href="<%- item.url %>">
+                    <span class="example-card__title">
+                        <%- item.title %>
+                    </span>
+
+                    {# Favourite button to allow user to remove item from favourites #}
+                    {% include 'partials/favourite-button.twig' with {
+                        favourite: {
+                            id: '<%- item.id %>',
+                            wrapperInactiveClass: 'example-card--disabled',
+                            safe: true,
+                            active: true,
+                        }
+                    } %}
+                </a>
+            </li>
+        </script>
+    </ul>
+</div>
+{% endraw %}

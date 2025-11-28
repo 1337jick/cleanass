@@ -1,0 +1,38 @@
+@import 'mixins/helpers/text-baseline';
+
+/**
+ * Text baseline
+ *
+ * @example
+ *     <p class="text-baseline">
+ *         Text baseline
+ *     </p>
+ */
+.text-baseline {
+    @include text-baseline();
+}
+
+/**
+ * Responsive text baseline
+ *
+ * @example
+ *     <p class="text-baseline:md">
+ *         Text baseline on desktop with 2 lines
+ *     </p>
+ *     <p class="text-baseline:md text-baseline--none:xxxl">
+ *         Text baseline with responsive line count
+ *     </p>
+ */
+@each $breakpoint in $utilities-breakpoints {
+    // Generate media query if needed
+    @if is-valid-media-breakpoint('#{ $breakpoint }-up') {
+        @include media-breakpoint('#{ $breakpoint }-up') {
+            .text-baseline\:#{ $breakpoint } {
+                @include text-baseline();
+            }
+            .text-baseline--none\:#{ $breakpoint } {
+                @include text-baseline-unset();
+            }
+        }
+    }
+}

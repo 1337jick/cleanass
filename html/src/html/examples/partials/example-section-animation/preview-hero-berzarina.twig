@@ -1,0 +1,63 @@
+{% from 'macros/image.twig' import lazyPicture %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+
+<section
+    class="section ui-dark ui-background"
+    data-scroll-section
+>
+    <div class="sticky sticky--full-height sticky--under-next js-toggle-sticky">
+        <div
+            class="sticky__layer sticky__layer--sticky "
+            data-scroll
+            data-scroll-sticky
+        >
+            {{ lazyPicture({
+                xs: {
+                    src: asset('/assets/images/media/example-images/section-animation/background-dark-1.webp'),
+                    width: 760,
+                    height: 1560,
+                },
+                lg: {
+                    src: asset('/assets/images/media/example-images/section-animation/background-dark-1.webp'),
+                    width: 1460,
+                    height: 780,
+                },
+            }, {
+                class: 'background background--cover example-section-animation-bg',
+                'img': {
+                    'data-plugin': 'parallax',
+                    'data-parallax-pattern': 'backgroundMoveRegular backgroundScale',
+                    'data-parallax-mobile-smooth': true,
+                }
+            }) }}
+        </div>
+        <div
+            class="sticky__layer sticky__layer--sticky js-toggle-sticky-layer"
+            data-scroll
+            data-scroll-sticky
+        >
+            {# Content inside the sticky element #}
+            <div class="example-section-animation-cover">
+                <div class="px-1 py-1">
+                    <h1 class="leading-trim mb-1">
+                        Berzarina/Makeeva HERO section
+                    </h1>
+                </div>
+                <div
+                    class="example-section-animation-card ui-dark ui-background px-1 py-1"
+                    data-plugin="parallax"
+                    data-parallax-measure-selector=".sticky__layer"
+                    data-parallax-0-0='{ "transform": "translateY(0svh)" }'
+                    data-parallax-0-100='{ "transform": "translateY(-25svh)" }'
+                >
+                    <h2 class="leading-trim mb-1">
+                        Lorem ipsum dolor sit
+                    </h2>
+                    <p class="leading-trim text-color-heading">
+                        Content card moves by 25svh on scroll using parallax.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

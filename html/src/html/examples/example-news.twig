@@ -1,0 +1,102 @@
+{# SEO / Meta title and description #}
+{% set title = 'News page example' %}
+{% set description = 'Example description' %}
+
+{# Current page path, used for canonical. Remove this line if Symfony is used #}
+{% set currentPagePath = '/examples/example-news' %}
+
+{# Breadcrumbs #}
+{% set breadcrumbs = [
+    { title: 'Homepage', url: '/' },
+    { title: 'News page example', url: '/examples/example-news' },
+] %}
+
+
+{% from 'macros/button.twig' import button %}
+{% extends 'layouts/base.twig' %}
+
+
+{% block body %}
+    {# We use parent() for body only for example pages #}
+    {{ parent() }}
+
+    <section
+        class="section section--no-overflow ui-background"
+        data-scroll-section
+    >
+        <div class="container-h container-v pt-2">
+
+            {# Breadcrumbs list #}
+            {# Link to current page must be 'disabled': true #}
+            {% include 'partials/breadcrumbs.twig' with {
+                'breadcrumbs': [
+                    {
+                        'url': '/',
+                        'title': 'Home',
+                    },
+                    {
+                        'url': '/examples/example-news',
+                        'title': 'News list',
+                        'disabled': true,
+                    }
+                ]
+            } %}
+
+            <h1 class="leading-trim py-1">
+                News list
+            </h1>
+
+            <div data-plugin="ajaxlist"
+                data-ajaxlist-endpoint="/assets/json/news-example.json"
+                data-ajaxlist-endpoint-method="GET"
+                data-ajaxlist-reload-on-filter-change="true"
+                data-ajaxlist-remove-siblings="true"
+            >
+
+                {# Filters #}
+                <div class="js-ajax-filters">
+                    <label for="news-year">Year</label>
+                    <select name="year" id="news-year">
+                        <option value="">All</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                    </select>
+                </div>
+
+                <ol class="example-news-list my-1 ajaxlist-list js-ajax-list">
+                    {# Server-side template #}
+                    {% for item in exampleNews.list %}
+                        {% include 'examples/partials/cards/news-item.twig' with { item: item } %}
+                    {% endfor %}
+
+                    {# Client-side template #}
+                    {% include 'examples/partials/cards/news-item-js.twig' %}
+                </ol>
+
+                {# "Load more" button #}
+                {% if exampleNews.hasMore|default(false) %}
+                    {{ button({
+                        class: 'btn--primary js-load-more',
+                        text: 'Load more',
+                    }) }}
+                {% endif %}
+            </div>
+
+        </div>
+    </section>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-news.css") }}">
+{% endblock %}
+
+{# Scripts #}
+{% block javascriptsShared %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/shared.js") }}"></script>
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-ajaxlist.js") }}"></script>
+{% endblock %}

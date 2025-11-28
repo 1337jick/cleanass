@@ -1,0 +1,33 @@
+{% extends 'layouts/pdf.twig' %}
+
+{% block body %}
+    <section class="section section--pdf-page ui-background example-pdf">
+        <div class="example-pdf__side">
+            <p>
+                Sidebar
+            </p>
+        </div>
+        <div class="example-pdf__content">
+            <p>
+                This page is designed to be converted into PDF which is in size of A4 paper<br>
+                Apply styles as if this page is 1440x1017.<br>
+                <br>
+                Use <code>var(--vw)</code> or <code>var(--vw100)</code> to get page width.<br>
+                Use <code>100lvh</code> to get page height.<br>
+                <br>
+                For additional styles see <code>stylesheets/base/_pdf.scss</code>
+            </p>
+        </div>
+    </section>
+
+    <section class="section ui-background">
+        <p>
+            Page 2
+        </p>
+    </section>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ host ~ asset("/assets/stylesheets/examples/example-pdf.css") }}">
+{% endblock %}
+

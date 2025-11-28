@@ -1,0 +1,67 @@
+{% from 'macros/button.twig' import button %}
+
+{# Translations #}
+{% set favouriteAddText = 'Добавить квартиру в избранное' %}
+{% set favouriteRemoveText = 'Удалить квартиру из избранного' %}
+
+{% if app.request.locale == 'en' %}
+    {% set favouriteAddText = 'Add apartment to favourites' %}
+    {% set favouriteRemoveText = 'Remove apartment from favourites' %}
+{% endif %}
+
+{#
+    Parameters passed in using `with {...}`:
+        id - apartment ID
+
+        activeClass - classname added to the button when it's active / item is favourited
+        inactiveClass - classname added to the button when it's inactive / item is not favourited
+
+        wrapperSelector - CSS selector for wrapper element
+        wrapperActiveClass - classname added to the wrapper when it's active / item is favourited
+        wrapperInactiveClass - classname added to the wrapper when it's inactive / item is not favourited
+
+        wrapperRemoveInactive - removes parent .js-favourite-wrapper element when item is removed from favourites
+
+        labelActive - aria-label when item is in favourites
+        labelInactive - aria-label when item is not in favourites
+
+        safe - used for button when included from JS template to output `id` without escaping it
+#}
+{% set favourite = {
+    id: '',
+    active: false,
+
+    activeClass: 'favourite--active is-active',
+    inactiveClass: '',
+
+    wrapperSelector: '.js-favourite-wrapper',
+    wrapperActiveClass: '',
+    wrapperInactiveClass: '',
+
+    wrapperRemoveInactive: false,
+
+    labelActive: favouriteRemoveText,
+    labelInactive: favouriteAddText,
+
+    safe: false,
+}|merge(favourite|default({})) %}
+
+{# Button, active state is added by JS plugin if needed, not in TWIG #}
+{# We use span + role="button" + tabindex="0" instead of just using A to allow placing button inside A element #}
+{# @TODO Customize style and icon #}
+{{ button({
+    class: 'btn--primary btn--square favourite ' ~ (favourite.active ? favourite.activeClass : favourite.inactiveClass),
+    label: (favourite.active ? favouriteRemoveText : favouriteAddText),
+    element: 'span',
+    role: 'button',
+    tabindex: '0',
+    safe: favourite.safe,
+    icon: {
+        id: 'example-favourite',
+        width: 20,
+        height: 20,
+    },
+
+    'data-plugin': 'favourite',
+    'data-favourite': favourite|omit(['safe', 'active']),
+}) }}

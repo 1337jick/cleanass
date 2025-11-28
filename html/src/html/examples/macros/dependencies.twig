@@ -1,0 +1,29 @@
+{% macro dependencies (list, sourcePath, title) %}
+    {% set dependenciesTitle = title is defined and title ? title : 'Depdencies' %}
+
+    <ul
+        class="my-example example-dependencies"
+        data-title="{{ dependenciesTitle }}"
+    >
+        {% for fileName in list %}
+            {% set type = '' %}
+            {% if '.scss' in fileName %}
+                {% set type = 'scss' %}
+            {% elseif '.js' in fileName %}
+                {% set type = 'js' %}
+            {% elseif '.twig' in fileName %}
+                {% set type = 'twig' %}
+            {% endif %}
+
+            <li data-type="{{ type }}"><span>
+                {% if sourcePath %}
+                    {# Open VS Code when there is sourcePath, it exists only in development mode #}
+                    <a href="vscode://file{{ sourcePath[0] == '/' ? '' : '/' }}{{ sourcePath }}/{{ fileName }}" class="leading-trim">{{ fileName }}</a>
+                {% else %}
+                    {# Open GitLab link #}
+                    <a href="https://git.videinfra.net/vig/website-starter/-/blob/master/html/src/{{ fileName }}" target="_blank" class="leading-trim">{{ fileName }}</a>
+                {% endif %}
+            </span></li>
+        {% endfor %}
+    </ul>
+{% endmacro %}

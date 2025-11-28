@@ -1,0 +1,42 @@
+{# Honeypot field is special field user to detect BOTS #}
+{# Bots probably will try to fill this field because it looks like regular required field, backend will reject form submission if input is filled. #}
+{# For users we make this field invisible and keyboard inaccessible by using JS. #}
+{# JS plugin is called "inputBear" not "inputHoneypot" to prevent trigging any automated detection. #}
+
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/html-attributes.twig' import htmlAttributes %}
+
+{# Text input #}
+{% set attrs = attrs|default({}) %} {# Attributes added to the outter element #}
+{% set input = input|default({}) %} {# Attributes added to the input #}
+{% set value = value|default('') %}
+
+{% set inputAttrs = {
+    'id': 'text-' ~ random(999999),
+    'name': 'message',
+    'label': 'Message',
+    'type': 'text',
+    'required': true,
+    'readonly': false,
+    'disabled': false,
+    'data-plugin': 'inputBear',
+}|merge(input) %}
+
+
+{# HTML attributes on <input> element #}
+{% set htmlAttrs = inputAttrs|omit(['label', 'labelFloat', 'class', 'requiredIndicator', 'data-plugin', 'error', 'statusIndicator']) %}
+
+{# JS plugins #}
+{% set plugins = (inputAttrs['data-plugin']|default('')) %}
+{% set plugins = plugins ~ ' ' ~ (attrs['data-plugin']|default('')) %}
+
+<div
+    class="sr-only"
+    {{ htmlAttributes(attrs|merge({ 'data-plugin': plugins })) }}
+>
+    {% include 'partials/form/partials/label.twig' with {
+        attrs: inputAttrs
+    } only %}
+
+    <input {{ htmlAttributes(htmlAttrs|merge({ value: value })) }}>
+</div>

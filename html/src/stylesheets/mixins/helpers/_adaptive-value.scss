@@ -1,0 +1,79 @@
+@import 'mixins/helpers/scaled';
+
+// When browser message test is enabled we disable use of CSS variables
+// instead returning empty value
+$browser-message-test: false !default;
+
+/**
+ * Returns value which is different for different resolutions
+ *
+ * @property {map} List of (breakpoint: value)
+ * @property {string} $cssVariableName CSS variable name which to use for scaling
+ * @returns {string} CSS value
+ *
+ * @example
+ *    padding: adaptive-value((
+ *        xs: 10px 0,
+ *        xl: 10px 0,
+ *    ));
+ *
+ *    font-size: adaptive-value((
+ *        xs: 10px,
+ *        xl: 20px,
+ *    ), '--scale-text');
+ */
+
+@function adaptive-value($values, $cssVariableName: '--scale') {
+    @if $browser-message-test {
+        @return unquote(' ');
+    } @else {
+        $values: scaled($values, $cssVariableName, true);
+        @return adaptive-value-to-string($values);
+    }
+}
+
+/**
+ * Converts map with breakpoints to string
+ *
+ * @property {map} Map with breakpoints and values
+ * @returns {string} CSS value
+ */
+@function adaptive-value-to-string($values) {
+    $quoted: false;
+    $type: type-of($values);
+    $out: '';
+
+    // Convert map with only 'xs' into simple value
+    @if $type == 'map' and length($values) == 1 and map-has-key($values, 'xs') {
+        $values: map-get($values, 'xs');
+        $type: type-of($values);
+    }
+
+    @if $type == 'map' {
+        @if not map-has-key($values, xs) {
+            @error "adaptive-value 'xs' breakpoint is required";
+        }
+
+        @each $breakpoint, $value in $values {
+            @if $breakpoint == 'xs' {
+                $out: $value;
+            } @else {
+                @if $out {
+                    $out: ', #{ $out }';
+                }
+                $out: 'var(--#{ $breakpoint }, #{ $value }) var(--n-#{ $breakpoint } #{ $out })';
+                $quoted: true;
+            }
+        }
+    } @else {
+        $out: $values;
+    }
+
+    @if $quoted {
+        // Multiple values were concatanated into single string
+        // Unquote them
+        @return #{$out};
+    } @else {
+        @return $out;
+    }
+}

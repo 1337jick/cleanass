@@ -1,0 +1,109 @@
+{% from 'macros/image.twig' import picture %}
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/code.twig' import includeCode %}
+{% extends 'examples/layouts/example.twig' %}
+
+{% set examplePageConfig = {
+    title: 'Scroll snap points',
+    themed: false,
+    headerPlaceholder: false,
+    showTitle: false,
+} %}
+
+{% block examplePageContent %}
+    <div class="ui-light ui-background example-section">
+        <p class="px-example py-example-2 text-color-heading">
+            No snapping in this section.
+        </p>
+    </div>
+    <div
+        class="ui-dark ui-background example-section"
+        style="scroll-snap-align: start;"
+        data-scroll-snap-point='[
+            { "viewport": 0, "element": 0 }
+        ]'
+    >
+        <p class="px-example pt-example-2 text-color-heading">
+            Snap at the top of the section.<br>
+            Scrolling above this section there will be no snapping because this is first snap point.
+        </p>
+
+        <div class="px-example">
+            {% set scrollSnapCode %}
+<div data-scroll-snap-point='[
+    { "viewport": 0, "element": 0 }
+]'>
+            {% endset %}
+            {{ includeCode(scrollSnapCode) }}
+        </div>
+    </div>
+    <div
+        class="ui-light ui-background example-section"
+        style="height: 150dvh; scroll-snap-align: start;"
+        data-scroll-snap-point='[
+            { "viewport": 0, "element": 0, "scrollable": true }
+        ]'
+    >
+        <p class="px-example pt-example-2 text-color-heading">
+            Scrollable section with snap point.<br>
+            <code class="inline">scrollable: true</code> will allow scrolling while inside this section, should be used if scrolling is needed for sections larger than viewport.
+        </p>
+
+        <div class="px-example">
+            {% set scrollSnapCode %}
+<div data-scroll-snap-point='[
+    { "viewport": 0, "element": 0, "scrollable": true }
+]'>
+            {% endset %}
+            {{ includeCode(scrollSnapCode) }}
+        </div>
+    </div>
+    <div
+        class="ui-dark ui-background example-section"
+        data-scroll-snap-point='[
+            { "viewport": 0, "element": 0 },
+            { "viewport": 0, "element": 50, "direction": "down" }
+        ]'
+    >
+        <p class="px-example pt-example-2 text-color-heading">
+            Snap at the top
+        </p>
+        <p class="px-example pt-example-small text-color-heading">
+            Snap in middle of the section, but only when scrolling down <code class="inline">"direction": "down"</code>. If user scrolls up, then there is no snapping and scroll works as free scroll.
+        </p>
+
+        <div class="px-example">
+            {% set scrollSnapCode %}
+<div data-scroll-snap-point='[
+    { "viewport": 0, "element": 0 },
+    { "viewport": 0, "element": 50, "direction": "down" }
+]'>
+            {% endset %}
+            {{ includeCode(scrollSnapCode) }}
+        </div>
+    </div>
+    <div
+        class="ui-light ui-background example-section"
+        data-scroll-snap-point='[
+            { "viewport": 0, "element": 0 }
+        ]'
+    >
+        <p class="px-example pt-example-2 text-color-heading">
+            Snap at the top of the section
+        </p>
+
+        <div class="px-example">
+            {% set scrollSnapCode %}
+<div data-scroll-snap-point='[
+    { "viewport": 0, "element": 0 }
+]'>
+            {% endset %}
+            {{ includeCode(scrollSnapCode) }}
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-snap-points.css") }}">
+{% endblock %}

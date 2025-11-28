@@ -1,0 +1,20 @@
+{% raw %}
+<div
+    data-plugin="ajaxlist"
+    data-ajaxlist-endpoint="/assets/json/ajaxlist-example.json"
+    data-ajaxlist-endpoint-method="GET"
+>
+    <ol class="ajaxlist-list js-ajax-list">
+        {# Server-side template #}
+        <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+        <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+        <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+        <li><a href="mailto:lorem.ipsum@example.tld">Lorem Ipsum</a></li>
+
+        {# Client-side template #}
+        <script type="text/template">
+            <li><a href="mailto:<%- email %>"><%- name %></a></li>
+        </script>
+    </ol>
+</div>
+{% endraw %}

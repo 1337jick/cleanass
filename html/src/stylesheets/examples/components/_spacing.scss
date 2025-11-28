@@ -1,0 +1,67 @@
+@import 'mixins/lib/escape-selector';
+
+/**
+ * Spacing
+ */
+
+:root {
+    --spacing-example: 30px;
+    --spacing-example-small: 10px;
+}
+
+/**
+ * Utility classnames
+ */
+
+$spacing-example-classnames: (
+    '0': 0px,
+    '': var(--spacing-example),
+    '2': calc(var(--spacing-example) * 2),
+    'small': var(--spacing-example-small),
+);
+
+@each $class, $size in $spacing-example-classnames {
+    $classPostfix: '';
+    @if $class != '' {
+        $classPostfix: '-#{ escape-selector($class) }';
+    }
+
+    .mt-example#{ $classPostfix },
+    .my-example#{ $classPostfix } {
+        @include margins-top($size);
+    }
+    .mb-example#{ $classPostfix },
+    .my-example#{ $classPostfix } {
+        @include margins-bottom($size);
+    }
+
+    .pt-example#{ $classPostfix },
+    .py-example#{ $classPostfix } {
+        padding-top: $size;
+    }
+    .pb-example#{ $classPostfix },
+    .py-example#{ $classPostfix } {
+        padding-bottom: $size;
+    }
+    .px-example#{ $classPostfix } {
+        padding-left: $size;
+        padding-right: $size;
+    }
+}
+
+@include media-breakpoint(md-up) {
+    .pt-example-0\:md {
+        padding-top: 0;
+    }
+    .pt-example-2\:md {
+        padding-top: calc(var(--spacing-example) * 2);
+    }
+}
+
+/**
+ * Group for examples
+ */
+
+.group--example {
+    gap: var(--spacing-example-small);
+}

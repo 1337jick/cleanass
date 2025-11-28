@@ -1,0 +1,80 @@
+@import 'mixins/helpers/leading-trim';
+
+/**
+ * Dependency list
+ */
+
+.example-dependencies {
+    list-style: none;
+    position: relative;
+    border: 1px solid color-use(primary);
+    padding: var(--spacing-example-small);
+    padding-top: var(--spacing-example);
+    border-radius: 5px;
+
+    @include text--size(small);
+
+    &:before {
+        content: attr(data-title);
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: color-use(primary);
+        color: color-use(background);
+        padding: 2px 5px;
+        border-radius: 3px 0 3px 0;
+    }
+
+    li {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        // Leading trim
+        > span {
+            display: block;
+            padding: 5px 0;
+            @include leading-trim-base();
+        }
+
+        &:before {
+            content: '';
+            display: inline-block;
+            padding: 2px 5px;
+            border-radius: 5px;
+            text-align: center;
+            width: 50px;
+            margin-right: 10px;
+            vertical-align: text-bottom;
+        }
+
+        &[data-type='scss']:before {
+            content: 'SCSS';
+            background: #e35f85;
+            color: #fff;
+        }
+        &[data-type='js']:before {
+            content: 'JS';
+            background: #f8d869;
+            color: #000;
+        }
+        &[data-type='twig']:before {
+            content: 'TWIG';
+            background: #71b236;
+            color: #fff;
+        }
+    }
+    li + li {
+        margin-top: 5px;
+    }
+
+    a {
+        display: inline-block;
+    }
+}
+
+.example-dependencies--no-icon {
+    li:before {
+        display: none;
+    }
+}

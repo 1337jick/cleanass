@@ -1,0 +1,92 @@
+/**
+ * Code element
+ *
+ * @example
+ *     <pre>&lt;input type="submit" /&gt;</pre>
+ */
+
+code,
+kbd,
+pre,
+samp {
+    @extend %text--size-code;
+    color: #333;
+}
+
+code,
+pre {
+    display: inline-block;
+    border-radius: 3px;
+    background: #000;
+
+    color: #fff;
+    font-size: scaled(1.2rem);
+    font-weight: $normal;
+    letter-spacing: 0;
+    text-transform: none;
+    vertical-align: top;
+
+    @extend %text--size-code;
+}
+code.simple,
+code.reverse {
+    color: inherit;
+    background: color-use(text, 0.2);
+}
+code.simple {
+    font: inherit;
+    border-radius: unquote('max(3px, 0.15em)');
+    line-height: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    vertical-align: inherit;
+    color: inherit;
+    background: color-use(text, 0.2);
+    padding: 0px 3px;
+}
+
+pre {
+    display: block;
+    padding: 10px;
+    border: 0;
+    overflow: auto;
+
+    &,
+    code {
+        border-radius: 6px;
+    }
+}
+code {
+    padding: 2px 5px;
+}
+
+pre code,
+code pre {
+    font-size: inherit;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+}
+
+/*
+ * Code element decoration
+ */
+
+/*
+pre {
+    position: relative;
+
+    &:before {
+        position: absolute;
+        right: 0;
+        top: 0;
+        content: "<>";
+        border-radius: 0 1px 0 3px;
+        padding: 2px 8px 3px 9px;
+        font-family: monospace;
+        background: color-use(line);
+    }
+}
+*/

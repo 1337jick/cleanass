@@ -1,0 +1,73 @@
+{% from 'macros/button.twig' import button %}
+
+<div data-plugin="tabs">
+    <div class="my-example">
+        {{ button({
+            class: 'btn--primary js-tabs-prev',
+            text: 'Previous',
+            element: 'span',
+            tabindex: false,
+        }) }}
+        {{ button({
+            class: 'btn--primary js-tabs-next',
+            text: 'Next',
+            element: 'span',
+            tabindex: false,
+        }) }}
+    </div>
+
+    <div class="tabs-contents">
+        <div
+            class="tabs-contents__content ui-background"
+            id="c-foo" {# id or data-tabs-content-id attributes are required #}
+            role="tabpanel"
+            aria-hidden="false"
+        >
+
+            <p class="leading-trim">
+                Fugiat id mollit excepteur deserunt voluptate. Minim laboris adipisicing labore velit ad sint. Velit proident dolore ad aliqua officia sint.
+            </p>
+
+            {% include 'partials/form/checkbox.twig' with {
+                input: {
+                    label: 'Checkbox',
+                }
+            } %}
+
+        </div>
+        <div
+            class="tabs-contents__content ui-background"
+            id="c-bar" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="true"
+        >
+
+            <p class="leading-trim">
+                Excepteur duis sunt occaecat do excepteur. Do eiusmod consequat exercitation voluptate pariatur. Pariatur anim nulla magna sunt nisi officia
+                voluptate dolor cillum deserunt. Tempor enim et quis aute proident aliquip fugiat dolor ex. Laborum est excepteur consequat fugiat dolore
+                commodo excepteur minim ullamco ullamco aliquip. Id ut officia non eu anim sunt reprehenderit quis ea dolor dolor ullamco.
+            </p>
+
+            {% include 'partials/form/checkbox.twig' with {
+                input: {
+                    label: 'Checkbox',
+                }
+            } %}
+
+        </div>
+        <div
+            class="tabs-contents__content ui-background"
+            id="c-baz" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="true"
+        >
+
+            <p class="leading-trim">
+                Irure laboris deserunt officia aliqua ipsum irure nisi reprehenderit anim ad amet adipisicing. Elit laboris ea exercitation minim pariatur
+                consequat. Ipsum exercitation sit est irure mollit pariatur veniam ipsum voluptate adipisicing exercitation adipisicing sint. Enim fugiat
+                nisi Lorem minim quis ea reprehenderit minim adipisicing consectetur aute exercitation excepteur quis.
+            </p>
+
+        </div>
+    </div>
+</div>

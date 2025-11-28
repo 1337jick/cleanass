@@ -1,0 +1,96 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/html-attributes.twig' import htmlAttributes %}
+
+{# Text input #}
+{% set attrs = attrs|default({}) %} {# Attributes added to the outter element #}
+{% set input = input|default({}) %} {# Attributes added to the input #}
+
+{% set inputAttrs = {
+    'id': 'text-' ~ random(999999),
+    'name': '',
+    'value': '',
+    'label': '',
+    'labelFloat': true,
+    'class': '',
+    'type': 'text',
+    'required': false,
+    'requiredIndicator': true,
+    'readonly': false,
+    'disabled': false,
+    'data-plugin': '',
+    'placeholder': input.label|default(''),
+    'error': null,
+    'statusIndicator': true,
+}|merge(input) %}
+
+{# Value comes from 'value' and as a fallback allow also { input: { value: '...' } } #}
+{% set value = value|default('') %}
+{% set value = value is empty ? inputAttrs.value : value %}
+
+{# Set autocapitalize attribute to "off" #}
+{# In Chrome/Safari by default it's on, but there are several fields we don't want to capitalize #}
+{% if inputAttrs.type == 'password' or inputAttrs.type == 'email' or inputAttrs.type == 'tel' or inputAttrs.type == 'url' %}
+    {% if inputAttrs.autocapitalize is not defined %}
+        {% set inputAttrs = inputAttrs|merge({
+            autocapitalize: 'none'
+        }) %}
+    {% endif %}
+{% endif %}
+
+{# HTML attributes on <input> element #}
+{% set htmlAttrs = inputAttrs|omit(['label', 'labelFloat', 'class', 'requiredIndicator', 'data-plugin', 'error', 'statusIndicator', 'value']) %}
+
+{# JS plugins #}
+{% set plugins = 'inputState'  %}
+{% set plugins = plugins ~ ' ' ~ (inputAttrs['data-plugin']|default('')) %}
+{% set plugins = plugins ~ ' ' ~ (attrs['data-plugin']|default('')) %}
+
+{% if inputAttrs.type == 'password' %}
+    {% set plugins = plugins ~ ' inputPassword' %}
+{% endif %}
+
+{# With form-control--float it's important to have a placeholder for <input> and <textarea> elements #}
+<div
+    class="
+        form-control form-control--input
+        {% if inputAttrs.label and inputAttrs.labelFloat %}form-control--float{% endif %}
+        {% if inputAttrs.error %}form-control--error{% endif %}
+        {% if value %}is-not-empty{% endif %}
+        {{ inputAttrs.class }}
+    "
+    {{ htmlAttributes(attrs|merge({ 'data-plugin': plugins })) }}
+
+    {# Attribute for styling password input #}
+    {% if inputAttrs.type == 'password' %}data-type="password"{% endif %}
+>
+    {% if not inputAttrs.labelFloat %}
+        {% include 'partials/form/partials/label.twig' with {
+            attrs: inputAttrs
+        } only %}
+    {% endif %}
+
+    <input {{ htmlAttributes(htmlAttrs|merge({ value: value })) }}>
+
+    {% if inputAttrs.labelFloat %}
+        {% include 'partials/form/partials/label.twig' with {
+            attrs: inputAttrs
+        } only %}
+    {% endif %}
+
+    {# Password input toggle #}
+    {% if inputAttrs.type == 'password' %}
+        <a class="form-control__password-toggle js-input-password-toggle" role="button" tabindex="0" aria-label="Show password" data-password-label-show="Show password" data-password-label-hide="Hide password">
+            {{ icon('example-password', { class: 'form-control__password-toggle__inactive', width: 16, height: 16 }) }}
+            {{ icon('example-password-hide', { class: 'form-control__password-toggle__active', width: 16, height: 16 }) }}
+        </a>
+    {% endif %}
+
+    {# Status (success / error) indicator, skipping for password because it overlaps with password show/hide toggle #}
+    {% if inputAttrs.statusIndicator and inputAttrs.type != 'password' %}
+        {% include 'partials/form/partials/status.twig' %}
+    {% endif %}
+</div>
+
+{% include 'partials/form/partials/error.twig' with {
+    attrs: inputAttrs,
+} only %}

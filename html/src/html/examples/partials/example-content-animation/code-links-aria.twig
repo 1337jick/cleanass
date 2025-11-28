@@ -1,0 +1,37 @@
+{% raw %}
+<div
+    ...
+>
+    <div class="content-animation">
+        {% for item in items %}
+            {# First item visible, all other are hidden #}
+            <div
+                id="{{ item.id }}"
+                data-content-animation-item="{{ loop.index0 }}"
+                class="ui-background {{ loop.first ? '' : 'is-hidden' }}"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                ...
+            </div>
+        {% endfor %}
+    </div>
+    ...
+
+    {# Using aria-controls attribute #}
+    <div
+        role="tablist"
+        aria-label="Title of the tab list"
+        {# aria-labelledby=" id of the title element " #}
+    >
+        {% for item in items %}
+            <a
+                aria-controls="{{ item.id }}"
+                aria-selected="{{ loop.first ? 'true' : 'false' }}"
+                class="{{ loop.first ? 'is-active' : '' }}"
+            >
+                {{ item.title }}
+            </a>
+        {% endfor %}
+    </div>
+</div>
+{% endraw %}

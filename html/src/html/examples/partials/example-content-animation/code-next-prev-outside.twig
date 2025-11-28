@@ -1,0 +1,33 @@
+{% raw %}
+<div
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "fadeIn"},
+        "changeHide": {"name": "fadeOut"}
+    }'
+    data-content-animation-plugins="controller events height counter"
+    data-content-animation-next-selector=":root .js-content-animation-outer-next"
+    data-content-animation-prev-selector=":root .js-content-animation-outer-prev"
+    data-content-animation-counter-selector=":root .js-content-animation-outer-counter"
+>
+    ...
+</div>
+
+{# Previous item button #}
+{{ button({
+    class: 'btn--primary js-content-animation-outer-prev',
+    text: 'Previous item',
+}) }}
+
+{# Counter #}
+<span>
+    <span class="js-content-animation-outer-counter">1</span>
+    <span>/ {{ items|length }}</span>
+</span>
+
+{# Next item button #}
+{{ button({
+    class: 'btn--primary js-content-animation-outer-next',
+    text: 'Next item',
+}) }}
+{% endraw %}

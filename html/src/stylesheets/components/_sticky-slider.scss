@@ -1,0 +1,57 @@
+/**
+ * Sticky element with content moving horizontally when scrolling vertically
+ */
+@include media-breakpoint(md-up) {
+    .sticky-slider {
+        flex-wrap: nowrap;
+        position: relative;
+
+        &__sticky {
+            position: sticky;
+            top: 0;
+
+            // prevent page overflow
+            overflow: hidden;
+
+            .has-scroll-smooth & {
+                // Because we move this element horizontally when there is smooth scroll, not child
+                // element we can't use overflow
+                overflow: visible;
+            }
+
+            // Fallback to allow to scroll content horizontally
+            // if JS is disabled
+            .no-js & {
+                overflow-x: auto;
+            }
+
+            // Safari fix where `position: sticky` works even with custom scroll
+            .has-scroll-smooth & {
+                position: relative;
+            }
+        }
+
+        // Prevent column wrapping
+        &__sticky.row,
+        &__sticky:not(.row) > .row {
+            flex-wrap: nowrap;
+            height: 100svh;
+
+            > .col {
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    /*
+     * Sticky slider modifier to make it full screen
+     */
+
+    .sticky-slider--full-screen {
+        min-height: 100svh;
+
+        .sticky-slider__sticky {
+            height: 100svh;
+        }
+    }
+}

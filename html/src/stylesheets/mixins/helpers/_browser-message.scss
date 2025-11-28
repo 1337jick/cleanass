@@ -1,0 +1,121 @@
+@import 'mixins/lib/list-to-string';
+
+/**
+ * text--size() mixin won't work in browser without CSS variable support
+ * This is a fallback for those browsers to show correctly sized text in
+ * browser upgrade message
+ *
+ * @see settings/_text.scss
+ * @example
+ *     .class {
+ *         @include text--size-fallback(( 'font-size': 1.4rem,  'line-height': 24 / 14 * 1em ));
+ *     }
+ *
+ *     .class {
+ *         @include text--size-fallback($text-h2);
+ *     }
+ */
+@mixin text--size-fallback($properties) {
+    $arg-type: type-of($properties);
+
+    @if $arg-type == string {
+        @error 'text--size-fallback can\'t use named text sizes';
+    }
+
+    // $properties is a map
+    //     (font-size: 1rem, line-height: 2em)
+    @each $propName, $propValue in $properties {
+        @if $propName == 'style' {
+            // Eg. text, heading, etc... defined in $text-styles
+            @if map-has-key($text-styles, $propValue) {
+                $styleMap: map-get($text-styles, $propValue);
+
+                @each $styleName, $styleValue in $styleMap {
+                    @if $styleName == 'font-family' {
+                        // We need to output font-family as comma separated list instead of space separated
+                        // that's why we add quotes around the value
+                        $styleValue: unquote('#{ to-string($styleValue, ', ') }');
+                    }
+
+                    @if $styleName != 'leading-trim' {
+                        #{ $styleName }: $styleValue;
+                    }
+                }
+            } @else {
+                @error 'Missing text style "#{ $propValue }", see settings/_text.scss';
+            }
+        } @else if ($propName != 'leading-trim') {
+            #{ $propName }: $propValue;
+        }
+    }
+}
+
+@function leading-trim-start-fallback($fontMetrics) {
+    @if map-has-key($fontMetrics, win) {
+        $fontMetrics: map-get($fontMetrics, win);
+    }
+
+    @return leading-trim-font-offset-start($fontMetrics);
+}
+
+@function leading-trim-end-fallback($fontMetrics) {
+    @if map-has-key($fontMetrics, win) {
+        $fontMetrics: map-get($fontMetrics, win);
+    }
+
+    @return leading-trim-font-offset-end($fontMetrics);
+}
+
+/**
+ * leading--trim() mixin won't work in browser without CSS variable support
+ * This is a fallback for those browsers to set margins in
+ * browser upgrade message
+ *
+ * NOTE: Unline leading-trim which uses :before, :after pseudo elements
+ * this fallback applies negative margins to elements themselves due to IE11 bug
+ *
+ * @see settings/_text.scss
+ * @example
+ *     .class {
+ *         @include text--size-fallback($text-h2);
+ *         @include leading-trim--fallback($text-h2);
+ *     }
+ */
+@mixin leading-trim--fallback($properties) {
+    $arg-type: type-of($properties);
+
+    @if $arg-type == string {
+        @error 'leading-trim--fallback can\'t use named text sizes';
+    }
+
+    $lineHeight: map-get($properties, line-height);
+    $fontMetrics: null;
+
+    @if map-has-key($properties, leading-trim) {
+        $fontMetrics: map-get($properties, leading-trim);
+    } @else if map-has-key($properties, style) {
+        $styleName: map-get($properties, style);
+
+        @if map-has-key($text-styles, $styleName) {
+            $styleMap: map-get($text-styles, $styleName);
+
+            @if map-has-key($styleMap, leading-trim) {
+                $fontMetrics: map-get($styleMap, leading-trim);
+            }
+        }
+    }
+
+    @if $lineHeight {
+        position: relative;
+
+        @if unit($lineHeight) == 'em' {
+            // We can calculate exact values
+            margin-bottom: ($lineHeight - 1em) / -2 + leading-trim-start-fallback($fontMetrics);
+            margin-top: ($lineHeight - 1em) / -2 + leading-trim-end-fallback($fontMetrics);
+        } @else {
+            // Line height has different unit
+            margin-bottom: calc(#{$lineHeight} / -2 + #{0.5em + leading-trim-start-fallback($fontMetrics)});
+            margin-top: calc(#{$lineHeight} / -2 + #{0.5em + leading-trim-end-fallback($fontMetrics)});
+        }
+    }
+}

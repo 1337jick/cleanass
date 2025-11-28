@@ -1,0 +1,140 @@
+@import 'mixins/lib/escape-selector';
+
+/*
+ * Container generator mixins
+ */
+
+/**
+ * Mixin to generate container classnames
+ *
+ * @property {map} $containers Containers configuration
+ */
+@mixin containers($containers) {
+    // Generate classnames for each container
+    // Default container will be .container, all other will be .container-NAME
+    @each $name, $container in $containers {
+        @if $name == 'default' {
+            @extend %container-reset;
+            @include container($container);
+        } @else {
+            &-#{ escape-selector($name) } {
+                @extend %container-reset;
+                @include container($container);
+            }
+        }
+    }
+}
+
+/**
+ * Mixin to generate container classnames which sets only CSS variables
+ *
+ * @property {map} $containers Containers configuration
+ */
+ @mixin containers-css-vars($containers) {
+    // Generate classnames for each container
+    // Default container will be .container, all other will be .container-NAME
+    @each $name, $container in $containers {
+        @if $name == 'default' {
+            &,
+            &-vars {
+                @extend %container-set-vars;
+                @include container-css-vars($container);
+            }
+        } @else {
+            &-#{ escape-selector($name) },
+            &-#{ escape-selector($name) }-vars {
+                @extend %container-set-vars;
+                @include container-css-vars($container);
+            }
+        }
+    }
+}
+
+/**
+ * Print styles for containers
+ *
+ * @property {map} $containers Containers configuration
+ */
+@mixin containers-print($containers) {
+    @each $name, $container in $containers {
+        @if $name == 'default' {
+            .container {
+                max-width: none;
+                padding-left: 0;
+                padding-right: 0;
+                margin-left: 0;
+                margin-right: 0;
+            }
+        } @else {
+            .container-#{ escape-selector($name) } {
+                max-width: none;
+                padding-left: 0;
+                padding-right: 0;
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+    }
+}
+
+/**
+ * Mixins to generate content for container classname
+ *
+ * @property {map} $container Container configuration
+ * @property {map} $container.max-width List of max-widths
+ * @property {map} $container.paddings  List of paddings
+ * @property {boolean} [$output-css-styles=true] Output CSS styles additionally or only CSS variables
+ */
+@mixin container($container) {
+    @if map-has-key($container, paddings) {
+        $paddings: map-get($container, paddings);
+        @include paddings($paddings);
+    }
+}
+
+@mixin container-css-vars($container) {
+    // Max-width
+    @if map-has-key($container, max-widths) {
+        $max-widths: map-get($container, max-widths);
+
+        @each $breakpoint, $max-width in $max-widths {
+            @if is-valid-media-breakpoint('#{$breakpoint}-up') {
+                @include media-breakpoint('#{$breakpoint}-up') {
+                    #{ --container-max-width }: if($max-width == none or $max-width > 0, scaled($max-width), var(--vw100));
+                }
+            } @else if is-valid-media-breakpoint('#{$breakpoint}') {
+                @include media-breakpoint('#{$breakpoint}') {
+                    #{ --container-max-width }: if($max-width == none or $max-width > 0, scaled($max-width), var(--vw100));
+                }
+            }
+        }
+    }
+
+    @if map-has-key($container, paddings) {
+        $paddings: map-get($container, paddings);
+
+        // CSS variable
+        $padding-left: breakpoint-pick-remove-inherit(breakpoint-pick-css-nth($paddings, 2, null));
+        $padding-right: breakpoint-pick-remove-inherit(breakpoint-pick-css-nth($paddings, 4, null));
+
+        @if length($padding-left) > 0 {
+            #{ --container-h-padding-left-value }: adaptive-value($padding-left);
+            #{ --container-h-padding-left }: var(--container-h-padding-left-value);
+        }
+        @if length($padding-right) > 0 {
+            #{ --container-h-padding-right-value }: adaptive-value($padding-right);
+            #{ --container-h-padding-right }: var(--container-h-padding-right-value);
+        }
+
+        // Add 'env(safe-area-inset-...)'
+        // This can cause issues on landscape mobile phone if there is max-width
+        // @supports (padding-left: env(safe-area-inset-left)) {
+        //     @if length($padding-left) > 0 {
+        //         #{ --container-h-padding-left }: calc(var(--container-h-padding-left-value) + env(safe-area-inset-left));
+        //     }
+        //     @if length($padding-right) > 0 {
+        //         #{ --container-h-padding-right }: calc(var(--container-h-padding-right-value) + env(safe-area-inset-right));
+        //     }
+        // }
+    }
+}

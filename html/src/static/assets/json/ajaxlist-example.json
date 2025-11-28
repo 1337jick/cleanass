@@ -1,0 +1,22 @@
+{
+    "status": true,
+    "total": 100,
+    "data": [
+        {
+            "name": "John Doe",
+            "email": "john.doe@example.tld"
+        },
+        {
+            "name": "Jane Doe",
+            "email": "jane.doe@example.tld"
+        },
+        {
+            "name": "Alfred Doe",
+            "email": "alfred.doe@example.tld"
+        },
+        {
+            "name": "Batman Doe",
+            "email": "batman.doe@example.tld"
+        }
+    ]
+}

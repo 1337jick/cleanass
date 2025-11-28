@@ -1,0 +1,166 @@
+{% macro conditionTestTruthy (a, phpMatch = null, phpA = null) %}
+    {% set isMatch = a ? true : false %}
+
+    {% if phpMatch is null or phpMatch == isMatch %}
+        {# PHP and JS versions are the same #}
+        <td class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}">
+            if {{ a|json_encode }}
+        </td>
+    {% else %}
+        {# PHP and JS versions are the different #}
+        <td>
+            <div class="test-diff">
+                <span class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}" data-type="JS"><span>
+                    if {{ a|json_encode }}
+                </span></span>
+                <span class="{% if phpMatch %}test-ok{% else %}test-fail{% endif %}" data-type="PHP"><span>
+                    {% if phpA == null %}
+                        if {{ a|json_encode }}
+                    {% else %}
+                        if {{ phpA }}
+                    {% endif %}
+                </span></span>
+            </div>
+        </td>
+    {% endif %}
+{% endmacro %}
+
+{% macro conditionTestFalsy (a, phpMatch = null, phpA = null) %}
+    {% set isMatch = not a ? true : false %}
+
+    {% if phpMatch is null or phpMatch == isMatch %}
+        {# PHP and JS versions are the same #}
+        <td class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}">
+            if not {{ a|json_encode }}
+        </td>
+    {% else %}
+        {# PHP and JS versions are the different #}
+        <td>
+            <div class="test-diff">
+                <span class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}" data-type="JS"><span>
+                    if not {{ a|json_encode }}
+                </span></span>
+                <span class="{% if phpMatch %}test-ok{% else %}test-fail{% endif %}" data-type="PHP"><span>
+                    {% if phpA == null %}
+                        if not {{ a|json_encode }}
+                    {% else %}
+                        if not {{ phpA }}
+                    {% endif %}
+                </span></span>
+            </div>
+        </td>
+    {% endif %}
+{% endmacro %}
+
+{% macro conditionTestEmpty (a, phpMatch = null, phpA = null) %}
+    {% set isMatch = a is empty %}
+
+    {% if phpMatch is null or phpMatch == isMatch %}
+        {# PHP and JS versions are the same #}
+        <td class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}">
+            if {{ a|json_encode }} is empty
+        </td>
+    {% else %}
+        {# PHP and JS versions are the different #}
+        <td>
+            <div class="test-diff">
+                <span class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}" data-type="JS"><span>
+                    if {{ a|json_encode }} is empty
+                </span></span>
+                <span class="{% if phpMatch %}test-ok{% else %}test-fail{% endif %}" data-type="PHP"><span>
+                    {% if phpA == null %}
+                        if {{ a|json_encode }} is empty
+                    {% else %}
+                        if {{ phpA }} is empty
+                    {% endif %}
+                </span></span>
+            </div>
+        </td>
+    {% endif %}
+{% endmacro %}
+
+{% macro conditionTestNull (a, phpMatch = null, phpA = null) %}
+    {% set isMatch = a is null %}
+
+    {% if phpMatch is null or phpMatch == isMatch %}
+        {# PHP and JS versions are the same #}
+        <td class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}">
+            if {{ a|json_encode }} is null
+        </td>
+    {% else %}
+        {# PHP and JS versions are the different #}
+        <td>
+            <div class="test-diff">
+                <span class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}" data-type="JS"><span>
+                    if {{ a|json_encode }} is null
+                </span></span>
+                <span class="{% if phpMatch %}test-ok{% else %}test-fail{% endif %}" data-type="PHP"><span>
+                    {% if phpA == null %}
+                        if {{ a|json_encode }} is null
+                    {% else %}
+                        if {{ phpA }} is null
+                    {% endif %}
+                </span></span>
+            </div>
+        </td>
+    {% endif %}
+{% endmacro %}
+
+{% macro conditionTest (a, b, phpMatch = null, phpA = null) %}
+    {% set isMatch = a == b %}
+
+    {% if phpMatch is null or phpMatch == isMatch %}
+        {# PHP and JS versions are the same #}
+        <td class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}">
+            if {{ a|json_encode }} == {{ b|json_encode }}
+        </td>
+    {% else %}
+        {# PHP and JS versions are the different #}
+        <td>
+            <div class="test-diff">
+                <span class="{% if isMatch %}test-ok{% else %}test-fail{% endif %}" data-type="JS"><span>
+                    if {{ a|json_encode }} == {{ b|json_encode }}
+                </span></span>
+                <span class="{% if phpMatch %}test-ok{% else %}test-fail{% endif %}" data-type="PHP"><span>
+                    {% if phpA == null %}
+                        if {{ a|json_encode }} == {{ b|json_encode }}
+                    {% else %}
+                        if {{ phpA }} == {{ b|json_encode }}
+                    {% endif %}
+                </span></span>
+            </div>
+        </td>
+    {% endif %}
+{% endmacro %}
+
+{% macro conditionAssert (title, isMatch, expectMatch, phpMatch = null, phpTitle = null) %}
+    {% if expectMatch is null %}
+        {% set expectMatch = true %}
+    {% endif %}
+    {% if isMatch is null %}
+        {% set isMatch = false %}
+    {% endif %}
+
+    {% if phpMatch is null or phpMatch == isMatch %}
+        {# PHP and JS versions are the same #}
+        <td class="{% if isMatch == expectMatch %}test-ok{% else %}test-fail{% endif %}">
+            {{ title }}
+        </td>
+    {% else %}
+        {# PHP and JS versions are the different #}
+        <td>
+            <div class="test-diff">
+                <span class="{% if isMatch == expectMatch %}test-ok{% else %}test-fail{% endif %}" data-type="JS"><span>
+                    {{ title }}
+                </span></span>
+                <span class="{% if phpMatch %}test-ok{% else %}test-fail{% endif %}" data-type="PHP"><span>
+                    {% if phpTitle == null %}
+                        {{ title }}
+                    {% else %}
+                        {{ phpTitle }}
+                    {% endif %}
+                </span></span>
+            </div>
+        </td>
+    {% endif %}
+{% endmacro %}

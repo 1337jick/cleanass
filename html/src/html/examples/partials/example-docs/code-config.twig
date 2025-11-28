@@ -1,0 +1,20 @@
+{% raw %}
+{% set examplePageConfig = {
+    title: 'Documentation',
+    themed: false,
+    links: [
+        { href: '#config', title: 'Config' },
+    ],
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/test': 'Docs / Test',
+    },
+    config: [
+        'stylesheets/components/_text.scss',
+        'javascripts/components/test/test.js',
+    ],
+    dependencies: [
+        'stylesheets/settings/_text.scss',
+        'javascripts/config/test.js',
+    ],
+} %}
+{% endraw %}

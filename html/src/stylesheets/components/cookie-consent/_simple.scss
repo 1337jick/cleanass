@@ -1,0 +1,48 @@
+/**
+ * Modifier class for cookie consent dialog with one button (accept)
+ */
+
+:root {
+    --cookie-height: 0;
+}
+
+.with-cookie-consent {
+    // Space occupied by cookie consent
+    #{ --cookie-height }: adaptive-value((
+        xs: 40px,
+        md: 0,
+    ));
+}
+
+.cookie-consent--simple {
+    // Project related styles. Change if needed.
+
+    // Center
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    // Allow clicking on things behind cookie consent
+    // transparent area
+    pointer-events: none;
+
+    .cookie-consent__container {
+        // Styles
+        // background: ...;
+        // border-radius: ...;
+
+        // Center vertically
+        display: flex;
+        align-items: center;
+
+        // Set max width, since cookie consent is basically all text we scale it together with text
+        max-width: scaled(380px, '--scale-text');
+
+        // Allow clicking on things inside
+        pointer-events: all;
+
+        .btn {
+            margin-left: auto;
+        }
+    }
+}

@@ -1,0 +1,569 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/docs.twig' import docs %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Visual Plan',
+    themed: false,
+    dependencies: [
+        'javascripts/components/plan/plan-lazy.js',
+
+        'stylesheets/components/plan/_plan.scss',
+        'stylesheets/components/_import-tooltip.scss',
+    ],
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/plan/filters': 'Docs / Components and plugins / Plan',
+    },
+    links: [
+        { href: '#image', title: 'Image' },
+        { href: '#html', title: 'HTML' },
+        { href: '#anchor', title: 'Custom anchor' },
+        { href: '#seo', title: 'SEO' },
+        { href: '#content', title: 'Content' },
+        { href: '#multiple', title: 'Multiple plans' },
+        { href: '#filters', title: 'Filters' },
+        { href: '#sync', title: 'Sync' },
+        { href: '#api', title: 'API' },
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-simple-data.twig', {
+                    collapsed: true,
+                    title: 'Data',
+                    tooltips: [
+                        {
+                            line: [11, 19],
+                            char: [9, 49],
+                            text: 'Item markers, popovers and tooltips inherit<br> configuration from this global configuration',
+                        },
+                        {
+                            line: [25, 25],
+                            char: [25, 48],
+                            text: 'References element in SVG or DOM which has data-anchor="street-north"',
+                        },
+                        {
+                            line: [27, 27],
+                            char: [25, 49],
+                            text: 'Text inside the marker',
+                        },
+                        {
+                            line: [32, 32],
+                            char: [25, 51],
+                            text: 'Use template &lt;script data-template-name="street-marker"&gt;',
+                        },
+                        {
+                            line: [34, 34],
+                            char: [25, 42],
+                            text: 'Custom property, can be used in templates',
+                        },
+                        {
+                            line: [41, 41],
+                            char: [21, 30],
+                            text: 'References element in SVG which has data-hoverable="1"',
+                        },
+                        {
+                            line: [43, 43],
+                            char: [21, 47],
+                            text: 'Make item clickable',
+                        },
+                        {
+                            line: [46, 46],
+                            char: [21, 24],
+                            text: 'Creates a marker, usess global configuration and<br> data properties,which can be overwritten here',
+                        },
+                        {
+                            line: [49, 49],
+                            char: [21, 24],
+                            text: 'Creates a popover, usess global configuration and<br> data properties,which can be overwritten here',
+                        },
+                    ]
+                }) }}
+
+
+                {{ includeCodeFile('examples/partials/example-plan/code-simple-template.twig', {
+                    collapsed: true,
+                    title: 'Template',
+                    tooltips: [
+                        {
+                            line: [28, 28],
+                            char: [34, 62],
+                            text: 'Custom template for storage tooltip',
+                            position: 'top',
+                        },
+                        {
+                            line: [40, 43],
+                            char: [5, 53],
+                            text: 'Uses "title" and "href" from plans to generate SEO links<br>Link text is prefixed with "prefix" and postfixed with "postfix"',
+                            position: 'top',
+                        },
+                    ],
+                }) }}
+            </div>
+
+            <div class="example-preview">
+                <p>
+                    In this example:
+                </p>
+                <ul class="example-list mb-example">
+                    <li>apartment <code class="simple">101</code> has marker, popover and it's clickable</li>
+                    <li>apartment <code class="simple">102</code> has only popover and it's clickable</li>
+                    <li>apartment <code class="simple">103</code> has marker, tooltip, custom classnames and it's clickable</li>
+                    <li>all other apartments are disabled and have marker + tooltip</li>
+                    <li>storage has marker and forced tooltip (it's not shown / hidden on hover), it's not clickable</li>
+                    <li>markers for street names</li>
+                </ul>
+                {% include 'examples/partials/example-plan/preview-simple.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="image">
+            Image
+        </h2>
+
+        {{ docs({
+            'https://website-starter-docs.ab.videinfra.net/docs/components/plan/data#img': 'Docs / Components and plugins / Plan / Data',
+        }) }}
+
+        <p class="leading-trim mb-example">
+            Add image under the SVG
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-image-data-img.twig', {
+                    title: 'Image',
+                    highlight: [[4]],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-plan/code-image-data-picture.twig', {
+                    title: 'Picture',
+                    highlight: [[4, 7]],
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-plan/preview-image.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="html">
+            HTML
+        </h2>
+
+        {{ docs({
+            'https://website-starter-docs.ab.videinfra.net/docs/components/plan/svg-html': 'Docs / Components and plugins / Plan / SVG/HTML',
+        }) }}
+
+        <p class="leading-trim mb-example">
+            Plan without image and SVG, just using HTML element.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-html-data.twig', {
+                    title: 'Data',
+                    collapsed: true,
+                    tooltips: [
+                        { line: [14, 14], char: [17, 26], text: 'References element with data-anchor="1"' },
+                        { line: [23, 25], char: [17, 58], text: 'Because marker exists tooltip will be positioned relative to it<br> instead of an anchor' },
+                        { line: [27, 27], char: [21, 38], text: 'Makes tooltip relative to the anchor entity' },
+                        { line: [36, 36], char: [17, 26], text: 'References element with data-hoverable="2"' },
+                        { line: [41, 45], char: [17, 60], text: 'Because marker doesn\'t exist tooltip will be positioned<br> relative to hoverable' },
+                    ],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-plan/code-html-template.twig', {
+                    title: 'Template',
+                    collapsed: true,
+                    tooltips: [
+                        { line: [8, 11],  char: [5, 160], text: 'A layer with DOM elements' },
+                        { line: [9, 9],   char: [9, 29], text: 'Anchor element' },
+                        { line: [10, 10], char: [9, 30], text: 'Hoverable element<br> A link element because hoverable can be clicked' },
+                    ],
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-plan/preview-html.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="anchor">
+            Custom anchor
+        </h2>
+
+        <p class="leading-trim mb-example">
+            In SVG or DOM can be added custom anchor element with <code class="simple">data-anchor="..."</code> which then can be referenced in
+            configuration using <code class="simple">anchor: '...'</code>
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-custom-anchor-data.twig', {
+                    collapsed: true,
+                    title: 'Data',
+                    highlight: [[11, 13]],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-plan/code-custom-anchor-template.twig', {
+                    collapsed: true,
+                    title: 'Template',
+                    highlight: [9, [21, 24]],
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-plan/preview-custom-anchor.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="seo">
+            SEO
+        </h2>
+
+        {{ docs({
+            'https://website-starter-docs.ab.videinfra.net/docs/components/plan/seo': 'Docs / Components and plugins / Plan / SEO',
+        }) }}
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-seo.twig', {
+                    highlight: [[6, 10]],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-plan/code-seo-output.twig', {
+                    title: 'Output',
+                    highlight: [[6, 10]],
+                }) }}
+            </div>
+            <div class="example-preview">
+                <p class="leading-trim mb-example">
+                    To improve SEO links to pages must be in the HTML instead of being generated by JS.
+                    <br>
+                    Include <code class="simple">partials/plan/seo-links.twig</code> to automatically output all links from the plan data.
+                    <br>
+                    <br>
+                    Links are created by combining data from global config (<code class="simple">config: { markers: { ... }, popovers: { ... }, tooltips: { ... } }</code>) with item
+                    <code class="simple">data</code> and each of the items <code class="simple">markers</code>, <code class="simple">popovers</code> and <code class="simple">tooltips</code>
+                    <br>
+                    Link href uses <code class="simple">href</code> and title uses <code class="simple">title</code> property.<br>
+                    Title can be prefixed or postfixed by passing <code class="simple">prefix</code> and <code class="simple">postfix</code> to the include.
+                </p>
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="content">
+            Content element
+        </h2>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-content-element.twig', {
+                    highlight: [[5, 7]],
+                }) }}
+            </div>
+            <div class="example-preview">
+                <p class="leading-trim mb-example">
+                    To customize layout content element can be changed using <code class="simple">js-plan-content</code> classname.
+                </p>
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="multiple">
+            Multiple plans
+        </h2>
+
+        {{ docs({
+            'https://website-starter-docs.ab.videinfra.net/docs/components/plan/mulitple': 'Docs / Components and plugins / Plan / Multiple plans',
+        }) }}
+
+        <p class="leading-trim mb-example">
+            To switch between multiple plans <code class="simple">contentAnimation</code> plugin is needed.<br>
+            <br>
+            All plans share the same marker, popover and tooltip templates and can be re-used between plans.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-multiple.twig', {
+                    collapsed: true,
+                    tooltips: [
+                        { line: [2, 2],   char: [23, 39], text: 'Add contentAnimation plugin' },
+                        { line: [9, 12],  char: [5, 42], text: 'Add contentAnimation plugin' },
+                        { line: [15, 15], char: [5, 58], text: 'js-plan-content classname must be on content-animation element' },
+                        { line: [18, 26], char: [5, 57], text: 'Next / previous buttons are only for an example' },
+                    ]
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-plan/preview-multiple.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="filters">
+            Filters
+        </h2>
+
+        {{ docs({
+            'https://website-starter-docs.ab.videinfra.net/docs/components/plan/filters': 'Docs / Components and plugins / Plan / Filters',
+        }) }}
+
+        {{ dependencies([
+            'javascripts/components/plan/plan-filters.js',
+        ], getSourcePath(), 'Source') }}
+
+        <p class="leading-trim mb-example">
+            JS is automatically imported by <code class="simple">plan/plan.js</code> and doesn't need to be imported separatelly.
+        </p>
+
+        <p class="leading-trim mb-example-2">
+            Filters will show / hide / activate / enable or disable items when they match filters.<br>
+            <br>
+            If in filters are inputs with <code class="simple">[from]</code> and <code class="simple">[to]</code> postfixes, then filters will assume that's a range
+            input and will check if item value is within given range.<br>
+            For example <code class="simple">area[from]</code> and <code class="simple">area[to]</code> input values will be compared against
+            <code class="simple">area</code> property in item.<br>
+            <br>
+            If filter input value is <code class="simple">off</code>, <code class="simple">false</code>, <code class="simple">0</code>, <code class="simple">''</code> then
+            filter value is considered as boolean <code class="simple">false</code>.<br>
+            Filter value will be compared to item value as boolean, string and a number, if any of these types matches, then item is considered as matching.<br>
+            <br>
+            If item doesn't have a property then item is ignored and won't be hidden, disabled or activated when filters don't match.<br>
+            For example see "Storage" item below, it doesn't have a <code class="simple">price</code>, <code class="simple">area</code> or <code class="simple">sold</code> properties
+            and changing filters will have no effect on it.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-filters.twig', {
+                    highlight: [2, [6, 8]],
+                    tooltips: [
+                        {
+                            line: [2, 2],
+                            char: [23, 34],
+                            text: 'Add `planFilters` plugin',
+                        },
+                        {
+                            line: [6, 6],
+                            char: [18, 33],
+                            text: 'Add `js-plan-filters` classname to the filter form',
+                        },
+                    ],
+                }) }}
+
+                {{ includeCodeFile('examples/partials/example-plan/code-filters-form.twig', {
+                    title: 'Filters',
+                    collapsed: true,
+                    tooltips: [
+                        {
+                            line: [5, 5],
+                            char: [15, 29],
+                            text: 'Because input name has "[from]" in it, filters JS assumes this is range input<br>Item "price" property must be within a range',
+                        },
+                        {
+                            line: [15, 15],
+                            char: [15, 27],
+                            text: 'Because input name has "[to]" in it, filters JS assumes this is range input<br>Item "price" property must be within a range',
+                        },
+                        {
+                            line: [27, 27],
+                            char: [15, 28],
+                            text: 'Because input name has "[from]" in it, filters JS assumes this is range input<br>Item "area" property must be within a range',
+                        },
+                        {
+                            line: [37, 37],
+                            char: [15, 26],
+                            text: 'Because input name has "[to]" in it, filters JS assumes this is range input<br>Item "area" property must be within a range',
+                        },
+                        {
+                            line: [49, 54],
+                            char: [9, 53],
+                            text: 'When selected value is not empty all items with matching "type" property will be shown',
+                        },
+                        {
+                            line: [64, 65],
+                            char: [9, 28],
+                            text: 'When checkbox is checked all items which have "sold" property will be checked,<br> if value in data is "sold: false" then item will be shown',
+                        },
+                        {
+                            line: [74, 75],
+                            char: [9, 34],
+                            text: 'Because input name is an array, all checeked values must match with item data',
+                        },
+                    ],
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-plan/preview-filters.twig' %}
+            </div>
+        </div>
+
+        {% include 'examples/partials/example-plan/preview-filters-playground.twig' %}
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="sync">
+            Sync
+        </h2>
+
+        {{ docs({
+            'https://website-starter-docs.ab.videinfra.net/docs/components/plan/sync': 'Docs / Components and plugins / Plan / Sync',
+        }) }}
+
+        {{ dependencies([
+            'javascripts/components/plan/plan-sync.js',
+        ], getSourcePath(), 'Source') }}
+
+        <p class="leading-trim mb-example">
+            JS is automatically imported by <code class="simple">plan/plan.js</code> and doesn't need to be imported separatelly.
+        </p>
+
+        <p class="leading-trim mb-example">
+            Synchronize state of multiple plans using <code class="simple">planSync</code> plugin. This plugin is automatically imported together with <code class="simple">plan</code> plugin.
+            <br>
+            <br>
+            When state in plan A changes, for example item is hovered, that state is automatically synced with plan B and vice versa.<br>
+            Items which have matching <code class="simple">ref</code> are synced.
+            <br>
+            <br>
+            To plan A add a class, for example <code class="simple">js-plan-sync-target</code> and to plan B
+            add <code class="simple">planSync</code> plugin with <code class="simple">data-plan-sync-selector="..."</code> with CSS selector
+            from plan A.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-sync-data-a.twig', {
+                    title: 'Data A',
+                    collapsed: true,
+                    highlight: [],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-plan/code-sync-template-a.twig', {
+                    title: 'Template A with class name',
+                    collapsed: true,
+                    highlight: [2],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-plan/code-sync-data-b.twig', {
+                    title: 'Data B',
+                    collapsed: true,
+                    highlight: [],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-plan/code-sync-template-b.twig', {
+                    title: 'Template B with plugin',
+                    collapsed: true,
+                    highlight: [3, 5],
+                }) }}
+            </div>
+            <div class="example-preview">
+                {% include 'examples/partials/example-plan/preview-sync.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim" id="api">
+            API
+        </h2>
+
+        {{ docs({
+            'https://website-starter-docs.ab.videinfra.net/docs/components/plan/api': 'Docs / Components and plugins / Plan / API',
+            'https://website-starter-docs.ab.videinfra.net/docs/components/plan/api-entities': 'Docs / Components and plugins / Plan / API Entities',
+        }) }}
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-plan/code-lazy-twig.twig', {
+                    title: 'TWIG',
+                    tooltips: [
+                        {
+                            line: [3, 3],
+                            char: [23, 39],
+                            text: 'Custom plugin',
+                        },
+                    ],
+                }) }}
+                {{ includeCodeFile('examples/partials/example-plan/code-lazy-js.twig', {
+                    title: 'JS',
+                    tooltips: [
+                        {
+                            line: [7, 7],
+                            char: [16, 29],
+                            text: 'Returns a promise which is resolved with an element',
+                        },
+                    ],
+                }) }}
+            </div>
+            <div class="example-preview">
+                <p class="leading-trim mb-example">
+                    Plan plugin JS is lazy loaded.<br>
+                    If custom JS needs to call plugin functions you need to wait till plugin is loaded, that can be done
+                    using <code class="simple">.plan('ready')</code> which returns a promise.
+                </p>
+
+                <p>
+                    API methods:
+                </p>
+
+                <ul class="example-list mb-example">
+
+
+                    <li>
+                        {% set planConfigTooltip %}
+                            <code>add(plan: Config)</code>
+                            <code>type Config = {
+                            &nbsp; &nbsp; $element: JQuery;
+                            &nbsp; &nbsp; data: object;
+                            &nbsp; &nbsp; state: EntityState;
+                            &nbsp; &nbsp; anchors?: EntityConfig[];
+                            &nbsp; &nbsp; hoverables?: EntityConfig[];
+                            &nbsp; &nbsp; markers?: EntityConfig[];
+                            &nbsp; &nbsp; popovers?: EntityConfig[];
+                            &nbsp; &nbsp; tooltips?: EntityConfig[];
+                            }</code>
+                        {% endset %}
+                        <code class="simple" data-plugin="tooltip" data-tooltip-class-name="tooltip--example-outline ui-dark text-small" data-tooltip-content="{{ planConfigTooltip|trim|nl2br }}" data-tooltip-placement="right">add(plan)</code> add a new plan
+                    </li>
+                    <li>
+                        {% set planApiGet %}<code>get(index: number): PlanEntity</code>{% endset %}
+                        <code class="simple" data-plugin="tooltip" data-tooltip-class-name="tooltip--example-outline ui-dark text-small" data-tooltip-content="{{ planApiGet|e }}" data-tooltip-placement="right">get(index)</code> returns a plan by index
+                    </li>
+                    <li>
+                        {% set planApiGetAll %}<code>getAll(): PlanEntity[]</code>{% endset %}
+                        <code class="simple" data-plugin="tooltip" data-tooltip-class-name="tooltip--example-outline ui-dark text-small" data-tooltip-content="{{ planApiGetAll|e }}" data-tooltip-placement="right">getAll()</code> returns all plans
+                    </li>
+                    <li>
+                        {% set planApiReady %}<code>ready(): Promise&lt;JQuery&gt;</code>{% endset %}
+                        <code class="simple" data-plugin="tooltip" data-tooltip-class-name="tooltip--example-outline ui-dark text-small" data-tooltip-content="{{ planApiReady|e }}" data-tooltip-placement="right">ready()</code> returns a promise which is resolved when plan plugin is initialized
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-plan.js") }}"></script>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-form.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-plan.css") }}">
+{% endblock %}

@@ -1,0 +1,11 @@
+<div class="form-group">
+    {% include 'partials/form/text.twig' with {
+        input: {
+            name: 'email',
+            label: 'E-mail',
+            required: true,
+            type: 'email',
+            maxlength: 50,
+        }
+    } only %}
+</div>

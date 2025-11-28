@@ -1,0 +1,16 @@
+{% raw %}
+{% from 'macros/button.twig' import button %}
+
+<a class="btn-container">
+    {{ button({
+        element: 'span',
+        class: 'btn--primary',
+        text: 'Text',
+    }) }}
+    {{ button({
+        element: 'span',
+        class: 'btn--primary',
+        text: 'Text',
+    }) }}
+</a>
+{% endraw %}

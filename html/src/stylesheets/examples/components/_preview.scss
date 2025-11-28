@@ -1,0 +1,61 @@
+.example-preview,
+.example-code {
+    position: relative;
+    margin: 20px 0;
+
+    @include media-breakpoint(md-up) {
+        margin: 40px 0;
+    }
+}
+
+.example-preview {
+    &:before {
+        content: '';
+        position: absolute;
+        left: -30px;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: color-use(primary);
+    }
+    &:after {
+        content: 'Preview';
+        position: absolute;
+        left: -28px;
+        top: 0;
+
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        transform: rotate(180deg);
+
+        color: color-use(primary);
+        @extend %text--size-small;
+    }
+
+    @include media-breakpoint(md-up) {
+        &:before {
+            width: 5px;
+        }
+    }
+    @include media-breakpoint(xxl-up) {
+        &:before {
+            left: -35px;
+        }
+        &:after {
+            left: -30px;
+        }
+    }
+}
+
+.example-preview--no-label {
+    &:before,
+    &:after {
+        display: none;
+    }
+}
+
+.example-code + .example-preview {
+    @include media-breakpoint(md-up) {
+        margin-top: -20px;
+    }
+}

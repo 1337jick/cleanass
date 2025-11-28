@@ -1,0 +1,19 @@
+{% raw %}
+<div class="form-group">
+    {% include 'partials/form/range.twig' with {
+        input: {
+            min: 0,
+            max: 100,
+            step: 5,
+            label: 'Price',
+            labelFrom: 'From',
+            labelTo: 'To',
+            name: 'price',
+        },
+        value: {
+            from: 20,
+            to: 80
+        }
+    } only %}
+</div>
+{% endraw %}

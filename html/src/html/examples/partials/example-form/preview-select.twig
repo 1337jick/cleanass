@@ -1,0 +1,16 @@
+<div class="form-group">
+    {% include 'partials/form/select.twig' with {
+        input: {
+            name: 'topic',
+            label: 'Select a topic',
+            required: true,
+            options: [
+                { id: '', title: '' },
+                { id: 'topic', title: 'Topic' },
+                { id: 'topic-1', title: 'Topic-1' },
+                { id: 'topic-2', title: 'Topic-2' },
+                { id: 'topic-3', title: 'Topic-3' },
+            ]
+        }
+    } %}
+</div>

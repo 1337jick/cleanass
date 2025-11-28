@@ -1,0 +1,78 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Tabs example',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/_tabs.scss',
+        'stylesheets/components/animations/_height.scss',
+        'stylesheets/components/animations/_tabs.scss',
+        'javascripts/components/tabs.js',
+    ],
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/tabs': 'Docs / Components and plugins / Tabs',
+    },
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <h2 class="leading-trim mb-example">
+            Tabs controlled by input
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-tabs/code-input.twig', {
+                highlight: [[1, 4], [8, 8]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-tabs/preview-input.twig' %}
+            </div>
+        </div>
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Tabs controlled by links
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-tabs/code-links.twig', {
+                highlight: [[2, 19]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-tabs/preview-links.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Tabs controlled by next / previous
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-tabs/code-next-previous.twig', {
+                highlight: [[2, 19]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-tabs/preview-next-previous.twig' %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-form.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-accordion-tabs.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-form.js") }}"></script>
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-accordion-tabs.js") }}"></script>
+{% endblock %}

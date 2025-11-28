@@ -1,0 +1,37 @@
+<div
+    id="sticky-slider"
+    class="sticky-slider sticky-slider--full-screen"
+    data-plugin="stickySlider"
+    data-sticky-slider-enable-mq="md-up"
+>
+    {# Element which is sticky #}
+    <div class="sticky-slider__sticky"
+        data-scroll
+        data-scroll-sticky
+        data-scroll-target="#sticky-slider"
+    >
+        <div
+            class="row"
+            data-sticky-slider-content
+        >
+            <div class="col col--xs-6 col--md-12" style="position: relative;">
+                {{ lazyPicture(generateExampleImage(), {
+                    'class': 'background background--cover',
+                    'alt': 'Responsive image',
+                    'img': {
+                        'class': 'background background--cover',
+                    }
+                }) }}
+            </div>
+            <div class="col col--xs-6 col--md-12 example-cursor-sticky-slider"
+                data-plugin="cursor"
+            >
+                <div class="cursor js-cursor-button"></div>
+                cursor area
+                <div class="example-cursor-spot js-cursor-hidden-spot">hidden-spot</div>
+                <div class="example-cursor-spot example-cursor-spot--2 js-cursor-hidden-spot">hidden-spot</div>
+            </div>
+        </div>
+
+    </div>
+</div>

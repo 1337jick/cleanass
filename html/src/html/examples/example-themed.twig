@@ -1,0 +1,86 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% from 'examples/macros/docs.twig' import docs %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Themed header example',
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/themed': 'Docs / Components and plugins / Themed'
+    },
+    dependencies: [
+        'javascripts/components/themed.js',
+    ],
+    withSection: false,
+} %}
+
+{% block examplePageContent %}
+    <section
+        class="section section--full-height section--no-overflow ui-light ui-background"
+        data-scroll-section
+        data-themed-class="ui-light"
+    >
+        <div class="container-h-example container-v-example">
+            <p class="leading-trim">
+                <code>themed</code> plugin changes element <code>ui-...</code> classname depending on theme of element below it.<br />
+                Used with header.
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-themed/code-section.twig', {
+                highlight: [[4, 4]],
+            }) }}
+        </div>
+    </section>
+
+    <section
+        class="section section--full-height section--no-overflow ui-dark ui-background"
+        data-scroll-section
+        data-themed-class="ui-dark"
+    >
+        <div class="container-h container-v">
+            <p class="leading-trim">
+                Section with <code>data-themed-class="ui-dark"</code> attribute
+            </p>
+        </div>
+    </section>
+    <section
+        class="section section--full-height section--no-overflow ui-light ui-background"
+        data-scroll-section
+        data-themed-class
+    >
+        <div class="container-h container-v">
+            <p class="leading-trim">
+                Section with <code>data-themed-class</code> attribute without value, for theme classname is used section
+                classname <code>ui-light</code>
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-themed/code-empty.twig', {
+                highlight: [[4, 4]],
+            }) }}
+        </div>
+    </section>
+    <section
+        class="section section--full-height section--no-overflow ui-light ui-background"
+        data-scroll-section
+    >
+        <hr />
+        <div class="container-h container-v">
+            <p class="leading-trim">
+                Section without <code>data-themed-class</code> attribute, for theme classname will use theme from previous <code>data-themed-class</code>
+            </p>
+        </div>
+    </section>
+    <section
+        class="section section--full-height section--no-overflow ui-dark ui-background"
+        data-scroll-section
+        data-themed-class="ui-dark"
+    >
+        <div class="container-h container-v">
+            <p class="leading-trim">
+                Section with <code>data-themed-class="ui-dark"</code> attribute
+            </p>
+        </div>
+    </section>
+{% endblock %}

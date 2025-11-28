@@ -1,0 +1,13 @@
+{% raw %}
+{% from 'macros/modal.twig' import modal, endModal %}
+
+{% block modal %}
+    {{ modal({
+        id: 'modal-center',
+        label: 'Left side modal',
+        class: 'modal--side modal--side--left',
+    }) }}
+        ...
+    {{ endModal() }}
+{% endblock %}
+{% endraw %}

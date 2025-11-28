@@ -1,0 +1,16 @@
+{% raw %}
+<div
+    data-plugin="plan planFilters"
+    data-plan-plans="{{ plans|json_encode|escape('html_attr') }}"
+>
+    {# Filters #}
+    <form class="js-plan-filters">
+        ...
+    </form>
+
+    {# Content will be inserted here #}
+    <div class="plan js-plan-content"></div>
+
+    ...
+</div>
+{% endraw %}

@@ -1,0 +1,155 @@
+.content-animation {
+    position: relative;
+
+    // Prevent children elements from overlapping components which are before or after
+    // content animation
+    z-index: 0;
+
+    [data-content-animation-item] {
+        position: relative;
+        left: 0;
+        top: 0;
+    }
+
+    // Set min-width for animation, unless we use .col and width
+    // is specific
+    [data-content-animation-item]:not(.col) {
+        min-width: 100%;
+    }
+
+    // Content animation can be combined with mobile scrollable, revert
+    // style change if it is mobile scrollable item
+    .mobile-scrollable__item[data-content-animation-item]:not(.col) {
+        min-width: adaptive-value((
+            xs: unset,
+            md: 100%,
+        ));
+    }
+}
+
+// When inside the group we need to make sure element is as large as possible
+// so that if we use splitText in animation it can detect correct lines
+.group > .content-animation {
+    flex-grow: 1;
+}
+
+/*
+ * Double classname because `--ready` is added by JS because we may have
+ * custom styles instead of 'content-animation' classname, in that case
+ * we don't want to apply following styles
+ */
+
+.content-animation.content-animation--ready {
+    [data-content-animation-item] {
+        position: absolute;
+    }
+    [data-content-animation-top] {
+        position: relative;
+    }
+
+    // It's possible that two items will be visible at the same time
+    // for short period of time
+    [data-content-animation-top] ~ [data-content-animation-top] {
+        position: absolute;
+    }
+}
+
+/*
+ * Bottom aligned content
+ *
+ * Should be used if .content-animation element is aligned to the bottom
+ * to prevent height animation from moving absolutely positioned items
+ * during animation which breaks the illusion
+ */
+
+@mixin contentAnimationAlignBottom() {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+
+    [data-content-animation-item] {
+        top: auto;
+        bottom: 0;
+    }
+}
+
+.content-animation--bottom {
+    @include contentAnimationAlignBottom();
+}
+.content-animation--bottom\:md {
+    @include media-breakpoint(md-up) {
+        @include contentAnimationAlignBottom();
+    }
+}
+.content-animation--bottom\:xs {
+    @include media-breakpoint(sm-down) {
+        @include contentAnimationAlignBottom();
+    }
+}
+
+/*
+ * Center aligned content
+ *
+ * Should be used if .content-animation element is aligned to the center
+ * to prevent item jumping to the top: 0 while animating
+ */
+
+@mixin contentAnimationAlignCenter() {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+
+    [data-content-animation-item] {
+        top: auto;
+    }
+}
+
+.content-animation--center {
+    @include contentAnimationAlignCenter();
+}
+.content-animation--center\:md {
+    @include media-breakpoint(md-up) {
+        @include contentAnimationAlignCenter();
+    }
+}
+.content-animation--center\:xs {
+    @include media-breakpoint(sm-down) {
+        @include contentAnimationAlignCenter();
+    }
+}
+
+/*
+ * Content animation covers parent element
+ *
+ * Used for background images
+ */
+
+.content-animation--cover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+
+    [data-content-animation-item] {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/*
+ * Prevent content overflow
+ */
+
+.content-animation--no-overflow {
+    overflow: hidden;
+}
+
+.content-animation--no-overflow.mobile-scrollable {
+    overflow-x: adaptive-value((
+        xs: scroll,
+        md: hidden,
+    ));
+}

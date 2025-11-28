@@ -1,0 +1,164 @@
+// Heading styles/sizes for elements
+// ----------------------------------------------------------------------------
+
+/**
+/* Header 1 style
+ */
+.h1 {
+    @extend h1;
+}
+
+/**
+ * Header 2 style
+ */
+.h2 {
+    @extend h2;
+}
+
+/**
+ * Header 3 style
+ */
+.h3 {
+    @extend h3;
+}
+
+/**
+ * Header 4 style
+ */
+.h4 {
+    @extend h4;
+}
+
+/**
+ * Header 5 style
+ */
+.h5 {
+    @extend h5;
+}
+
+// Text sizes
+// ----------------------------------------------------------------------------
+
+/**
+ * Small text size
+ */
+.text-small {
+    @extend %text--size-small;
+}
+
+/**
+ * Lead text size
+ */
+.text-lead {
+    @extend %text--size-lead;
+}
+
+// Text Colors
+// ----------------------------------------------------------------------------
+
+/**
+ * Primary color text
+ */
+.text-color-primary {
+    color: color-use(primary);
+}
+
+/**
+ * Secondary color text
+ */
+.text-color-secondary {
+    color: color-use(secondary);
+}
+
+/**
+ * Text color same as for heading
+ */
+.text-color-heading {
+    color: color-use(heading);
+}
+
+/**
+ * Text color same as for small text
+ */
+.text-color-small {
+    color: color-use(small);
+}
+
+/**
+ * Text color same as for text block
+ */
+.text-color-text {
+    color: color-use(text);
+}
+
+// Text alignment
+// ----------------------------------------------------------------------------
+
+/**
+ * Left aligned text
+ */
+.text-left {
+    text-align: left;
+}
+
+/**
+ * Center aligned text
+ */
+.text-right {
+    text-align: right;
+}
+
+/**
+ * Right aligned text
+ */
+.text-center {
+    text-align: center;
+}
+
+// Uncomment if tablet/desktop specific styles are needed
+// @include media-breakpoint(md-up) {
+//     .text-left\:md {
+//         text-align: left;
+//     }
+//     .text-right\:md {
+//         text-align: right;
+//     }
+//     .text-center\:md {
+//         text-align: center;
+//     }
+// }
+
+
+
+// Misc
+// ----------------------------------------------------------------------------
+
+/**
+ * Prevent text wrapping
+ *
+ * @example
+ *     <p class="text-nowrap">
+ *         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum
+ *         pharetra sed erat convallis suscipit. Vestibulum at interdum neque.
+ *     </p>
+ */
+
+.text-nowrap {
+    white-space: nowrap !important;
+}
+
+/**
+ * Truncate text adding dots at the end of the line if needed
+ *
+ * @example
+ *     <p class="text-truncate">
+ *         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum
+ *         pharetra sed erat convallis suscipit. Vestibulum at interdum neque.
+ *     </p>
+ */
+
+.text-truncate {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}

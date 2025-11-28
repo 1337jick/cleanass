@@ -1,0 +1,55 @@
+{% set next = next|default(false) %}
+{% set prev = prev|default(false) %}
+
+<section
+    class="section section--no-overflow-clip ui-dark ui-background"
+    data-scroll-section
+>
+    <div class="sticky sticky--full-height {{ next ? 'sticky--under-next' : '' }} {{ prev ? 'sticky--under-previous' : '' }} js-toggle-sticky">
+        <div
+            class="sticky__layer sticky__layer--sticky"
+            data-scroll
+            data-scroll-sticky
+        >
+            {{ lazyPicture({
+                xs: {
+                    src: asset('/assets/images/media/example-images/section-animation/background-dark-1.webp'),
+                    width: 760,
+                    height: 1560,
+                },
+                lg: {
+                    src: asset('/assets/images/media/example-images/section-animation/background-dark-1.webp'),
+                    width: 1460,
+                    height: 780,
+                },
+            }, {
+                class: 'background background--cover example-section-animation-bg',
+                'img': {
+                    'data-plugin': 'parallax',
+                    'data-parallax-pattern': 'backgroundScale',
+                    'data-parallax-mobile-smooth': true,
+                }
+            }) }}
+        </div>
+        <div
+            class="sticky__layer sticky__layer--sticky js-toggle-sticky-layer"
+            data-scroll
+            data-scroll-sticky
+        >
+            <div class="px-1 py-1" style="height: 100svh; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;">
+                <p class="leading-trim text-color-heading">
+                    Occaecat eu nisi quis occaecat exercitation Lorem quis consectetur culpa consectetur nulla in aute.<br />
+                    Amet reprehenderit aliqua mollit do magna deserunt duis nostrud irure aliqua amet velit. Excepteur id in<br />
+                    incididunt sunt ipsum et quis eiusmod duis qui aliqua cillum. Excepteur veniam incididunt enim nulla pariatur<br />
+                    consectetur magna non mollit eu quis adipisicing eu.
+                </p>
+                <p class="leading-trim text-color-heading">
+                    Occaecat eu nisi quis occaecat exercitation Lorem quis consectetur culpa consectetur nulla in aute.<br />
+                    Amet reprehenderit aliqua mollit do magna deserunt duis nostrud irure aliqua amet velit. Excepteur id in<br />
+                    incididunt sunt ipsum et quis eiusmod duis qui aliqua cillum. Excepteur veniam incididunt enim nulla pariatur<br />
+                    consectetur magna non mollit eu quis adipisicing eu.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

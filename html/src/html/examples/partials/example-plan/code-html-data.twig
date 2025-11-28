@@ -1,0 +1,55 @@
+{% raw %}
+{% set plans = [{
+    config: {
+        markers: {
+            class: 'plan-marker--apartment',
+        },
+        popovers: {
+            template: 'item-popover',
+            placement: 'left',
+        },
+    },
+    items: [
+        {
+            data: {
+                ref: '1',
+                title: 'A',
+                href: '#link-to-page-1',
+            },
+            markers: [
+                {
+                },
+            ],
+            tooltips: [
+                {
+                    title: 'Marker relative to `anchor`',
+                },
+                {
+                    anchor: 'anchor',
+                    title: 'This element is an `anchor`',
+                    visible: true,
+                    placement: 'right',
+                },
+            ],
+        },
+        {
+            data: {
+                ref: '2',
+                title: 'B',
+                href: '#link-to-page-2',
+            },
+            tooltips: [
+                {
+                    title: 'This element is a `hoverable`',
+                    visible: true,
+                    placement: 'right',
+                },
+            ],
+            popovers: [
+                {
+                },
+            ],
+        }
+    ]
+}] %}
+{% endraw %}

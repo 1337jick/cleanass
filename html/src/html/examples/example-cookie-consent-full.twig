@@ -1,0 +1,24 @@
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Cookie consent full example',
+    themed: false,
+} %}
+
+
+{% block examplePageContent %}
+    {#
+        In this example to make sure user can see cookie consent message we must
+        earase the cookie
+    #}
+    <script>
+        document.cookie = 'cookieConsentStatus=; Max-Age=-99999999; path=/';
+    </script>
+{% endblock %}
+
+{% block cookieConsent %}
+    {# Cookie consent dialog with two buttons (accept and decline) #}
+    {% include "partials/cookie-consent/full.twig" %}
+{% endblock %}
+

@@ -1,0 +1,24 @@
+/// Checks whether the value is a CSS calc
+///
+/// @property {string} $value Value
+/// @returns {boolean} True if value is calc, otherwise false
+/// @example
+///     is-calc(calc(100% + 10px))
+///     // true
+/// @example
+///     is-calc('calc(100% + 10px)')
+///     // true
+/// @example
+///     is-calc(10px)
+///     // false
+@function is-calc($value) {
+    @if type-of($value) == 'calculation' {
+        @return true;
+    } @else if type-of($value) == 'string' {
+        @if str-index($value, 'calc(') != null {
+            @return true;
+        }
+    }
+
+    @return false;
+}

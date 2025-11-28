@@ -1,0 +1,18 @@
+<form class="form-group">
+    {% include 'partials/form/radio-checkmark.twig' with {
+        input: {
+            label: 'Red',
+            name: 'color-2',
+            value: 'red',
+        },
+        checked: true,
+    } %}
+    {% include 'partials/form/radio-checkmark.twig' with {
+        input: {
+            label: 'Blue',
+            name: 'color-2',
+            value: 'blue',
+        },
+        checked: false,
+    } %}
+</form>

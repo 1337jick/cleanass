@@ -1,0 +1,81 @@
+/**
+ * Scrollable cards for mobile
+ */
+
+@mixin mobile-scrollable {
+    // Item size
+    --scrollable-item-width: calc(100vw - var(--spacing) * 6);
+
+    // Space between items
+    --scrollable-item-gap: calc(var(--spacing));
+
+    // Space between viewport and items
+    --scrollable-side-gap: 0px;
+
+    // When inside the .container-h add margins and paddings, so that
+    // scrollable list starts at the edges of the browser
+    // This shouldn't be overwritten outside the mobile-scrollable
+    --_side-offset: calc(50vw - var(--container-content-width) / 2);
+
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--scrollable-item-gap) !important;
+    padding: 0 0 0 calc(var(--scrollable-side-gap) + var(--_side-offset));
+    width: 100vw;
+
+    overflow-x: scroll;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+
+    // Mobile scrollable usually is used with UL element, reset top/bottom margins
+    margin: 0 calc(var(--_side-offset) * -1);
+
+    // Hide scrollbar
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &:after {
+        content: '';
+        position: relative;
+        margin-left: calc(var(--scrollable-item-gap) * -1);
+        display: block;
+        height: 1px;
+        width: calc(var(--scrollable-side-gap) + var(--_side-offset));
+        flex: 0 0 calc(var(--scrollable-side-gap) + var(--_side-offset));
+    }
+
+    .mobile-scrollable__item {
+        scroll-snap-align: center;
+        flex: 0 0 var(--scrollable-item-width);
+        width: var(--scrollable-item-width);
+
+        // If used together with content animation then prevent items from being hidden
+        &[data-content-animation-item].is-hidden {
+            display: block !important;
+        }
+    }
+    // Centered items
+    &.mobile-scrollable--center {
+        --scrollable-side-gap: calc((100vw - var(--scrollable-item-width)) / 2);
+    }
+
+    // Auto sizes items
+    &.mobile-scrollable--auto {
+        --scrollable-item-width: auto;
+
+        .mobile-scrollable__item {
+            // Disable snapping, for auto sized items
+            // we usually don't need it
+            scroll-snap-align: unset;
+        }
+    }
+}
+
+@include media-breakpoint(sm-down) {
+    .mobile-scrollable {
+        @include mobile-scrollable();
+    }
+}

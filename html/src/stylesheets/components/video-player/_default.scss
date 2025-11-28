@@ -1,0 +1,88 @@
+/**
+ * Default theme
+ * Sets the position of the control panel, adds a shadow under it and adds animation to the elements
+ */
+
+.video-player--default {
+    #{ --video-player-panel-padding }: adaptive-value((
+        xs: 10px,
+        md: 20px
+    ));
+    #{ --video-player-panel-shadow }: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+    #{ --video-player-duration-color }: color-use(heading);
+
+    .video-player__panel {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--video-player-panel-padding);
+        padding: var(--video-player-panel-padding);
+        width: 100%;
+        @extend %transition;
+        transition-property: opacity, visibility;
+
+        // Gradient under the control panel
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            background: var(--video-player-panel-shadow);
+            pointer-events: none;
+        }
+
+        &__duration {
+            color: var(--video-player-duration-color);
+        }
+    }
+
+    .video-player-progress {
+        #{ --video-player-progress-timer-padding }: scaled(5px) scaled(10px);
+        #{ --video-player-progress-timer-color }: color-use(text);
+        #{ --video-player-progress-timer-background }: color-use(primary);
+        #{ --video-player-progress-timer-arrow }: scaled(5px);
+
+        // Displays the timer
+        &__timer {
+            @extend %transition;
+            transition-property: opacity;
+            will-change: opacity;
+            opacity: 0;
+            color: var(--video-player-progress-timer-color);
+            padding: var(--video-player-progress-timer-padding);
+            background-color: var(--video-player-progress-timer-background);
+
+            // Triangle under the timer
+            &::after{
+                position: absolute;
+                content: '';
+                border: var(--video-player-progress-timer-arrow) solid transparent;
+                border-top: var(--video-player-progress-timer-arrow) solid var(--video-player-progress-timer-background);
+                bottom: 1px;
+                left: 50%;
+                transform: translate(-50%, 100%);
+            }
+        }
+
+        @include link-hover() {
+            .video-player-progress__timer {
+                opacity: 1;
+            }
+        }
+
+        &__bar {
+            &__hover {
+                &::after {
+                    @extend %transition;
+                    transition-property: opacity;
+                }
+            }
+        }
+    }
+}

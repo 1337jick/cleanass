@@ -1,0 +1,26 @@
+{#
+    Macro for converting bytes into size string
+
+    Usage:
+        {{ bytesToSize(1024) }} == '1.00 kb'
+#}
+{% macro bytesToSize(bytes) %}
+    {%- spaceless %}
+        {% set kilobyte = 1024 %}
+        {% set megabyte = kilobyte * 1024 %}
+        {% set gigabyte = megabyte * 1024 %}
+        {% set terabyte = gigabyte * 1024 %}
+
+        {% if bytes < kilobyte %}
+            {{ bytes ~ ' B' }}
+        {% elseif bytes < megabyte %}
+            {{ (bytes / kilobyte)|number_format(2, '.') ~ ' kb' }}
+        {% elseif bytes < gigabyte %}
+            {{ (bytes / megabyte)|number_format(2, '.') ~ ' mb' }}
+        {% elseif bytes < terabyte %}
+            {{ (bytes / gigabyte)|number_format(2, '.') ~ ' gb' }}
+        {% else %}
+            {{ (bytes / terabyte)|number_format(2, '.') ~ ' tb' }}
+        {% endif %}
+    {% endspaceless -%}
+{% endmacro %}

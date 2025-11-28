@@ -1,0 +1,29 @@
+/**
+ * Navigation list
+ */
+
+.example-nav-list {
+    @include media-breakpoint(md-up) {
+        columns: 2;
+
+        > li {
+            break-inside: avoid-column;
+        }
+    }
+    @include media-breakpoint(md-up) {
+        columns: 3;
+
+        > li {
+            break-inside: avoid-column;
+        }
+    }
+}
+
+/**
+ * Anchor links
+ */
+
+*[id] {
+    // Add margin so that links are not too close to viewport
+    scroll-margin: 30px;
+}

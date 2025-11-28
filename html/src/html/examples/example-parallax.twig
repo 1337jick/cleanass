@@ -1,0 +1,412 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+{% from 'macros/image.twig' import lazyPicture %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Parallax example',
+    themed: false,
+    config: [
+        'javascripts/util/parallax/index.js',
+    ],
+    dependencies: [
+        'javascripts/util/parallax/index.js',
+        'javascripts/components/parallax-patterns/index.js',
+    ],
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/utilities-js/animations/parallax/overview': 'Docs / Utilities JS / Animations / Parallax / Overview',
+    },
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <p class="my-example">
+            SCROLL DOWN TO SEE EXAMPLES!!!
+        </p>
+
+        <p class="example-warn leading-trim my-example-small">
+            WARNING: On iPads when parallax is moving elements on scroll that movement is slightly delayed, this
+            is not usually visible, except for elements which are supposed to look like "fixed".<br>
+            Workaround for this problem is to set element to be sticky (we usually do this) or actually fixed (this comes with separate set of problems).
+        </p>
+
+        <h2 class="h3 my-example">
+            Card parallax movement synced using <code>data-parallax-measure-selector</code>
+        </h2>
+
+        <p class="my-example">
+            When cards are in viewport middlee they are all positioned relativelly to each other, but when
+            user scrolls down cards move with different speeds.
+        </p>
+
+        <div class="row row--pad js-parallax-measure">
+            <div class="col col--xs-6 col--md-6">
+                <div
+                    class="ui-dark ui-background text-center"
+                    data-plugin="parallax"
+                    data-parallax-clamp="true"
+                    data-parallax-measure-selector=".js-parallax-measure"
+                    data-parallax-50-50='{"transform": "translateY(0svh)" }'
+                    data-parallax-0-50='{"transform": "translateY(-10svh)" }'
+                    {# data-parallax-debug="true" #}
+                >
+                    <br><br>
+                    <p class="pb-example">Card</p>
+                    <br><br><br><br><br><br><br>
+                </div>
+            </div>
+            <div class="col col--xs-6 col--md-6 pt-example pt-example-0:md">
+                <div
+                    class="ui-dark ui-background text-center"
+                    data-plugin="parallax"
+                    data-parallax-clamp="true"
+                    data-parallax-measure-selector=".js-parallax-measure"
+                    data-parallax-50-50='{"transform": "translateY(0svh)" }'
+                    data-parallax-0-50='{"transform": "translateY(-20svh)" }'
+                >
+                    <br><br>
+                    <p>Card</p>
+                    <br><br>
+                </div>
+                <div
+                    class="ui-dark ui-background text-center mt-example"
+                    data-plugin="parallax"
+                    data-parallax-clamp="true"
+                    data-parallax-measure-selector=".js-parallax-measure"
+                    data-parallax-50-50='{"transform": "translateY(0svh)" }'
+                    data-parallax-0-50='{"transform": "translateY(-15svh)" }'
+                >
+                    <br><br>
+                    <p>Card</p>
+                    <br><br>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="h3 my-example">
+            Image animation using <code>class="parallax-image-move"</code> and <code>data-parallax-pattern="imageScale imageMove"</code>
+        </h2>
+
+        {{ includeCodeFile('examples/partials/example-parallax/code-image-move-scale.twig', {}) }}
+
+        <div class="row row--pad pb-example">
+            <div class="col col--xs-6 col--md-6">
+                {{ lazyPicture(generateExampleImage(), {
+                    'class': 'img-full parallax-image-move',
+                    'alt': 'Responsive image',
+                    'img': {
+                        'data-plugin': 'parallax',
+                        'data-parallax-pattern': 'imageScale imageMove',
+                        'data-parallax-mobile-smooth': true,
+                    }
+                }) }}
+            </div>
+        </div>
+
+        {{ includeCodeFile('examples/partials/example-parallax/code-image-move.twig', {}) }}
+
+        <div class="row row--pad pb-example">
+            <div class="col col--xs-6 col--md-6">
+                {{ lazyPicture(generateExampleImage(), {
+                    'class': 'img-full parallax-image-move',
+                    'alt': 'Responsive image',
+                    'img': {
+                        'data-plugin': 'parallax',
+                        'data-parallax-pattern': 'imageMove',
+                        'data-parallax-mobile-smooth': true,
+                    }
+                }) }}
+            </div>
+        </div>
+
+
+        <h2 class="h3 my-example">
+            Block animation using <code>data-parallax-pattern="block"</code>
+        </h2>
+
+        {{ includeCodeFile('examples/partials/example-parallax/code-pattern-block.twig', {}) }}
+
+        <div class="row row--pad js-parallax-measure">
+            <div class="col col--xs-6 col--md-6">
+                <div
+                    class="ui-dark ui-background text-center"
+                    data-plugin="parallax"
+                    data-parallax-pattern="block"
+                >
+                    <br><br>
+                    <p>Card</p>
+                    <br><br>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="ui-dark ui-background">
+        {#
+            Section parallax:
+                data-parallax-100-100  (viewport 100% - bottom, element 100% - bottom) then keep it in place
+                data-parallax-0-100  (viewport 0% - top, element 100% - bottom) then move it down by 50svh
+
+            We use data-parallax-clamp to prevent element from moving when scroll position is outside the
+            data-parallax-...-... range
+        #}
+        <div
+            class="container-h-example container-v-example section__content"
+            data-plugin="parallax"
+            data-parallax-100-100='{"transform": "translateY(0svh)"}'
+            data-parallax-0-100='{"transform": "translateY(50svh)"}'
+            data-parallax-clamp="true"
+            data-parallax-easing="easeSectionInverse"
+        >
+            <h2 class="h2 mb-example leading-trim">
+                Section moves slower
+            </h2>
+
+            <p class="my-example">
+                <b>SECTION PARALLAX</b> When section moves slower at the end then it looks like it goes under the next section.
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-parallax/code-move-slower.twig', {}) }}
+
+            <div class="row row--pad">
+                <div class="col col--xs-6 col--md-6">
+                    <p class="my-example">
+                        <b>STATIC TEXT.</b> Sunt nisi qui ad est est dolor aute officia reprehenderit cupidatat aliquip nisi. Nisi mollit aliquip nisi do sint sint in minim adipisicing irure. Do sint est enim enim amet sint aute. Commodo labore et duis in ex mollit mollit elit et occaecat. Duis aute eu occaecat nisi ut sit officia pariatur nostrud ullamco ullamco reprehenderit culpa. Adipisicing nulla nostrud mollit est tempor ullamco elit ea sunt nostrud. Amet nulla voluptate do laboris ex dolore.
+                    </p>
+                    <p class="my-example">
+                        Id Lorem adipisicing nostrud sit laboris consectetur proident ullamco.
+                    </p>
+                    <p class="my-example">
+                        Sunt et anim est ut sunt exercitation tempor.
+                    </p>
+                    <p class="my-example">
+                        Sunt non dolore sunt proident irure elit reprehenderit proident adipisicing.
+                    </p>
+                    <p class="my-example">
+                        Dolore aliquip enim non veniam.
+                    </p>
+                    <p class="my-example">
+                        Laboris anim tempor dolor elit dolor veniam dolore ullamco labore.
+                    </p>
+                </div>
+                <div class="col col--xs-6 col--md-6">
+                    <div
+                        class="ui-light ui-background py-example text-center"
+                        data-plugin="parallax"
+                        data-parallax-100-50='{"transform": "translateY(20svh)"}'
+                        data-parallax-0-50='{"transform": "translateY(-20svh)"}'
+                    >
+                        <b>PARALLAX CONTENT WHICH MOVES FASTER THAT REST OF THE CONTENT</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section--full-height section--no-overflow ui-light ui-background">
+        <div class="container-h-example container-v-example section__content">
+            <h2 class="h2 mb-example leading-trim">
+                Parallax example
+            </h2>
+
+            <div class="row row--pad">
+                <div class="col col--xs-6 col--md-6">
+                    <p class="my-example">
+                        <b>STATIC TEXT.</b> Sunt nisi qui ad est est dolor aute officia reprehenderit cupidatat aliquip nisi. Nisi mollit aliquip nisi do sint sint in minim adipisicing irure. Do sint est enim enim amet sint aute. Commodo labore et duis in ex mollit mollit elit et occaecat. Duis aute eu occaecat nisi ut sit officia pariatur nostrud ullamco ullamco reprehenderit culpa. Adipisicing nulla nostrud mollit est tempor ullamco elit ea sunt nostrud. Amet nulla voluptate do laboris ex dolore.
+                    </p>
+                </div>
+                <div class="col col--xs-6 col--md-6">
+                    <div
+                        class="ui-dark ui-background py-example px-example"
+                        data-plugin="parallax"
+                        data-parallax-100-0='{"opacity": 0, "transform": "translate(50vw, -50svh)"}'
+                        data-parallax-50-50='{"opacity": 1, "transform": "translate(0vw, 0svh)"}'
+                        data-parallax--50-50='{"opacity": 1, "transform": "translate(0vw, 100svh)"}'
+                    >
+                        <p class="text-color-heading">
+                            <b>PARALLAX CONTENT WITH MULTIPLE POINTS + FIXED</b>
+                        </p>
+                        <p>
+                            On iPad and iPhone parallax causes stutter and is most noticable for elements which are made to look fixed.
+                            See <a href="/examples/example-sticky">Sticky example</a> for workaround.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Section with sticky slider #}
+    <div class="section ui-dark ui-background">
+        <div
+            class="sticky-slider sticky-slider--full-screen"
+            data-plugin="stickySlider hideHeader"
+            data-sticky-slider-enable-mq="md-up"
+            data-hide-header-enable-mq="md-up"
+
+            {# For sticky content when sticky starts we slow down scroll so that content moves slower #}
+            {# to prevent suddent content movement #}
+            data-scroll-gravity-well='[
+                { "viewport": 0, "element": 0 },
+                { "viewport": 100, "element": 100 }
+            ]'
+        >
+            {# Element which is sticky #}
+            <div class="sticky-slider__sticky"
+                data-scroll
+                data-scroll-sticky
+            >
+                <div
+                    class="row"
+                    data-sticky-slider-content
+                >
+                    <div class="col col--xs-6 col--md-4 offset--md-1 py-example-2">
+                        <h2 class="h2 my-example leading-trim">
+                            Parallax inside sticky slider
+                        </h2>
+                        <p class="leading-trim text-color-heading">
+                            Parallax points inside the sticky slider are for X axis (left / width) instead of Y axis (top / height).
+                        </p>
+                    </div>
+                    <div class="col col--xs-6 col--md-6 offset--md-1 py-example-2">
+
+                    </div>
+                    <div class="col col--xs-6 col--md-3 offset--md-1 py-example-2">
+                        <h2 class="h3 my-example">
+                            Image animation
+                        </h2>
+
+                        {{ includeCodeFile('examples/partials/example-parallax/code-image-move-scale.twig', {}) }}
+
+                        {{ lazyPicture(generateExampleImage(), {
+                            'class': 'img-full parallax-image-move',
+                            'alt': 'Responsive image',
+                            'img': {
+                                'data-plugin': 'parallax',
+                                'data-parallax-pattern': 'imageScale imageMove',
+                                'data-parallax-mobile-smooth': true,
+                            }
+                        }) }}
+                    </div>
+                    <div class="col col--xs-6 col--md-5 offset--md-1 py-example-2">
+                        <h2 class="h3 my-example">
+                            Block animation using <code>data-parallax-pattern="block"</code>
+                        </h2>
+                        <div
+                            class="ui-light ui-background text-center"
+                            data-plugin="parallax"
+                            data-parallax-pattern="block"
+                            data-parallax-block-multiplier="2"
+                        >
+                            <br><br>
+                            <p>Card</p>
+                            <br><br>
+                        </div>
+                    </div>
+                    <div class="col col--xs-6 col--md-5 offset--md-1 py-example-2">
+                        ITEM #5
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section--full-height section--no-overflow ui-dark ui-background">
+        {{ lazyPicture(generateExampleImage(), {
+            'class': 'background background--cover',
+            'img': {
+                'data-plugin': 'parallax',
+                'data-parallax-pattern': 'backgroundMoveRegular',
+                'data-parallax-mobile-smooth': true,
+            }
+        }) }}
+        <div class="container-h-example container-v-example section__content">
+            <h2 class="h2 mb-example leading-trim">
+                Background Image animation using <code>class="background background--cover"</code> and <code>data-parallax-pattern="backgroundMoveRegular"</code>
+            </h2>
+
+            <p class="leading-trim text-color-heading">
+                This parallax pattern is used for large background images which has same size as viewport
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-parallax/code-image-background-move-scale.twig', {}) }}
+        </div>
+    </div>
+
+    <div class="section section--no-overflow ui-dark ui-background mt-example">
+        {{ lazyPicture(generateExampleImage(), {
+            'class': 'background background--cover',
+            'img': {
+                'data-plugin': 'parallax',
+                'data-parallax-pattern': 'backgroundMoveRegular',
+                'data-parallax-mobile-smooth': true,
+            }
+        }) }}
+        <div class="container-h-example container-v-example section__content" style="height: 75svh;">
+            <p class="leading-trim text-color-heading">
+                <code>backgroundMoveRegular</code> parallax example when image is smaller than viewport
+            </p>
+        </div>
+    </div>
+
+    <div class="section section--full-height section--no-overflow ui-light ui-background">
+        <div
+            class="container-h-example container-v-example section__content"
+            data-plugin="parallax"
+            data-parallax-100-0='{"transform": "translateY(-50svh)"}'
+            data-parallax-0-0='{"transform": "translateY(0svh)"}'
+            data-parallax-clamp="true"
+        >
+            <h2 class="h2 mb-example leading-trim">
+                Section moves faster
+            </h2>
+
+            <p class="my-example">
+                <b>SECTION PARALLAX</b> When section moves faster in the beginning then it looks like it comes from under the previous section.
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-parallax/code-move-faster.twig', {}) }}
+        </div>
+    </div>
+
+    <div class="section section--full-height section--no-overflow ui-light ui-background">
+        <div class="container-h-example container-v-example section__content">
+            <h2 class="h2 mb-example leading-trim">
+                Per point easing
+            </h2>
+
+            <p class="my-example">
+                <code class="inline">easing</code> can be added to each point to create easing between that and next point.
+            </p>
+
+            <div
+                data-plugin="parallax"
+                data-parallax-91-50='{"transform": "translateX(0vw)", "easing": "easeInExpo"}'
+                data-parallax-69-50='{"transform": "translateX(10vw)", "easing": "easeOutExpo"}'
+                data-parallax-47-50='{"transform": "translateX(20vw)", "easing": "easeInOutExpo"}'
+                data-parallax-25-50='{"transform": "translateX(30vw)"}'
+                data-parallax-clamp="true"
+                style="width: 50px; height: 50px; background: #000;"
+            >
+            </div>
+
+            {{ includeCodeFile('examples/partials/example-parallax/code-per-point-easing.twig', {
+                tooltips: [
+                    { line: [3, 3], char: [59, 81], text: 'Easing between 91-50 and 69-50 points' }
+                ]
+            }) }}
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-parallax.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-parallax.js") }}"></script>
+{% endblock %}

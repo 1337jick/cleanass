@@ -1,0 +1,38 @@
+// Group gap
+$group-gap-fallback: (
+    xs: 10px,
+    md: 20px,
+);
+
+
+.browser-message {
+    // Reset default styles which are not available in older browsers
+    .group {
+        gap: 0;
+    }
+
+    // IE8/9 fallback
+    .group--center {
+        text-align: center;
+    }
+
+    @each $breakpoint, $gap in $group-gap-fallback {
+        @include media-breakpoint('#{ $breakpoint }-up') {
+            // .group styles
+            .group {
+                margin-left: $gap * -1;
+                margin-top: $gap * -1;
+
+                > * {
+                    margin-left: $gap;
+                    margin-top: $gap;
+                    max-width: calc(100% - #{ $gap });
+
+                    // Stretch items, @TODO remove if not needed
+                    width: calc(50% - #{ $gap });
+                    flex: 0 0 calc(50% - #{ $gap });
+                }
+            }
+        }
+    }
+}

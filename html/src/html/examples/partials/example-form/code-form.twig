@@ -1,0 +1,21 @@
+{% raw %}
+<form
+    {# @TODO Change to POST once backend is implemented #}
+    method="GET"
+    action="/assets/json/form-success.json"
+    data-plugin="ajaxForm {% if recaptcha_source %}recaptcha{% endif %}"
+
+    {# Captcha type and keys are defined in env.local #}
+    data-recaptcha-type="{{ recaptcha_source }}"
+    {% if recaptcha_source == 'google' %}
+        data-recaptcha2-key="{{ google_captcha2_site_key }}"
+        data-recaptcha3-key="{{ google_captcha3_site_key }}"
+    {% elseif recaptcha_source == 'yandex' %}
+        data-recaptcha-yandex-key="{{ yandex_smart_captcha_client_key }}"
+    {% elseif recaptcha_source == 'cloudflare' or recaptcha_source == 'turnstile' %}
+        data-recaptcha-cloudflare-key="{{ turnstile_site_key }}"
+    {% endif %}
+>
+    ...
+</form>
+{% endraw %}

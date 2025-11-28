@@ -1,0 +1,184 @@
+{% from 'macros/button.twig' import button %}
+
+{# In actual page should extend "layouts/form.twig" #}
+{% extends 'examples/layouts/example-form.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Multi-part form implementation example',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/_import-form.scss',
+        'javascripts/components/form/ajax-form-multipart.js',
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <div class="row row--pad">
+            <div class="col col--xs-6 col--md-6 col--xxl-4 offset--md-3 offset--xxl-4">
+
+                <div class="example-preview">
+                    <form
+                        {# @TODO Change to POST once backend is implemented #}
+                        method="GET"
+                        action="/assets/json/form-success.json"
+                        data-plugin="ajaxFormMultipart accordion {% if recaptcha_source %}recaptcha{% endif %}"
+                        data-accordion-at-least-one="true"
+                        data-accordion-only-one="true"
+
+                        data-ajax-form-multipart-success-redirect-url="/examples/example-multi-part-form"
+
+                        {# Captcha type and keys are defined in env.local #}
+                        data-recaptcha-type="{{ recaptcha_source }}"
+                        {% if recaptcha_source == 'google' %}
+                            data-recaptcha2-key="{{ google_captcha2_site_key }}"
+                            data-recaptcha3-key="{{ google_captcha3_site_key }}"
+                        {% elseif recaptcha_source == 'yandex' %}
+                            data-recaptcha-yandex-key="{{ yandex_smart_captcha_client_key }}"
+                        {% elseif recaptcha_source == 'cloudflare' or recaptcha_source == 'turnstile' %}
+                            data-recaptcha-cloudflare-key="{{ turnstile_site_key }}"
+                        {% endif %}
+                    >
+
+                        {# Placeholder for generic error message, eg. connection issues #}
+                        <div class="error-message js-form-error-message is-hidden" role="alert" aria-live="assertive"></div>
+
+                        {# Parts #}
+                        <article class="accordion">
+                            <header class="accordion__heading h3 mt-example">
+                                <h2><a class="is-active js-form-section-toggle" role="button" aria-expanded="true" aria-controls="accordion-content-1" id="accordion-heading-1" href="#accordion-content-1">
+                                    Form part 1
+                                </a></h2>
+                            </header>
+                            <div role="region" aria-labelledby="accordion-heading-1" id="accordion-content-1" aria-hidden="false" class="accordion__content is-active">
+                                <div class="pt-example">
+                                    <div class="form-group">
+                                        {% include 'partials/form/text.twig' with {
+                                            input: {
+                                                id: 'example-form-first-name',
+                                                name: 'first-name',
+                                                label: 'First name',
+                                                required: true,
+                                            }
+                                        } only %}
+                                    </div>
+                                    <div class="form-group">
+                                        {% include 'partials/form/text.twig' with {
+                                            input: {
+                                                id: 'example-form-last-name',
+                                                name: 'last-name',
+                                                label: 'Last name',
+                                                required: true,
+                                            }
+                                        } only %}
+                                    </div>
+
+                                    <div class="form-footer">
+                                        {{ button({
+                                            element: 'button',
+                                            type: 'submit',
+                                            class: 'btn--primary',
+                                            text: 'Submit',
+                                        }) }}
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <header class="accordion__heading h3 mt-example">
+                                <h2><a class="js-form-section-toggle" role="button" aria-expanded="false" aria-controls="accordion-content-2" id="accordion-heading-2" href="#accordion-content-2">
+                                    Form part 2
+                                </a></h2>
+                            </header>
+                            <div role="region" aria-labelledby="accordion-heading-2" id="accordion-content-2" aria-hidden="true" class="accordion__content">
+                                <div class="pt-example">
+
+                                    <div class="form-group">
+                                        {% include 'partials/form/text.twig' with {
+                                            input: {
+                                                id: 'example-form-lipsum',
+                                                name: 'lipsum',
+                                                label: 'Lorem ipsum',
+                                                required: true,
+                                            }
+                                        } only %}
+                                    </div>
+                                    <div class="form-group">
+                                        {% include 'partials/form/text.twig' with {
+                                            input: {
+                                                id: 'example-form-dolor',
+                                                name: 'dolor',
+                                                label: 'Dolor',
+                                                required: true,
+                                            }
+                                        } only %}
+                                    </div>
+
+                                    <div class="form-footer">
+                                        {{ button({
+                                            class: 'btn--primary js-form-section-back',
+                                            text: 'Back',
+                                        }) }}
+                                        {{ button({
+                                            element: 'button',
+                                            type: 'submit',
+                                            class: 'btn--primary',
+                                            text: 'Submit',
+                                        }) }}
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <header class="accordion__heading h3 mt-example">
+                                <h2><a class="js-form-section-toggle" role="button" aria-expanded="false" aria-controls="accordion-content-3" id="accordion-heading-3" href="#accordion-content-3">
+                                    Form part 3
+                                </a></h2>
+                            </header>
+                            <div role="region" aria-labelledby="accordion-heading-3" id="accordion-content-3" aria-hidden="true" class="accordion__content">
+                                <div class="pt-example">
+
+                                    <div class="form-group">
+                                        {% include 'partials/form/checkbox.twig' with {
+                                            input: {
+                                                id: 'example-form-agreement',
+                                                name: 'agreement',
+                                                required: true,
+                                                label: 'I agree <a href="#" target="_blank">to terms and conditions</a>',
+                                            }
+                                        } %}
+                                    </div>
+
+                                    <div class="form-footer">
+                                        {{ button({
+                                            class: 'btn--primary js-form-section-back',
+                                            text: 'Back',
+                                        }) }}
+                                        {{ button({
+                                            element: 'button',
+                                            type: 'submit',
+                                            class: 'btn--primary',
+                                            text: 'Submit',
+                                        }) }}
+                                    </div>
+
+                                </div>
+                            </div>
+                        </article>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-form.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-form.js") }}"></script>
+{% endblock %}

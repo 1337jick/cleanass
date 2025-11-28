@@ -1,0 +1,47 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+{% from 'macros/image.twig' import lazyPicture, lazyImage %}
+
+{# Message is shown on "sm" and "md" breakpoints #}
+<div
+    class="turn-message ui-light ui-background is-hidden--xs is-hidden--lg-up"
+    data-nosnippet
+>
+    <div class="turn-message__header">
+        {# @TODO Logo ALT should be name of the project #}
+        {{ lazyImage('/assets/images/common/logo.svg', {
+            width: 163,
+            height: 60,
+            class: 'svg-fix',
+            alt: '',
+        }) }}
+    </div>
+
+    <div></div>
+
+    {# Image for "sm" and "md" breakpoints #}
+    {{ lazyPicture({
+        xs: '/assets/images/common/turn-message/icon@xs.svg',
+        md: '/assets/images/common/turn-message/icon@md.svg',
+    }, {
+        width: 82,
+        height: 82,
+        class: 'svg-fix turn-message__is-hidden-large',
+    }) }}
+
+    {# Larger image for "md" breakpoint but for large tablet #}
+    {{ lazyImage('/assets/images/common/turn-message/icon@lg.svg', {
+        width: 122,
+        height: 122,
+        class: 'svg-fix turn-message__is-hidden-small',
+    }) }}
+
+    <p class="turn-message__text text-center leading-trim">
+        {% if app.request.locale == 'ru' %}
+            Для корректной работы<br>
+            <span class="text-color-heading">пожалуйста, поверните телефон</span>
+        {% else %}
+            For correct operation,<br> <span class="text-color-heading">please rotate the phone</span>
+        {% endif %}
+    </p>
+</div>

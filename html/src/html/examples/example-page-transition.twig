@@ -1,0 +1,155 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Page transition example',
+    themed: false,
+    config: [
+        'javascripts/config/ajax-page-loader.js',
+    ],
+    dependencies: [
+        'stylesheets/components/_ajax-page-loader.scss',
+        'javascripts/components/ajax-page-loader/ajax-page-loader.js',
+    ],
+    links: [
+        { href: '#loader', title: 'Loader' },
+        { href: '#fade', title: 'Fade' },
+        { href: '#tabs', title: 'Tabs' },
+        { href: '#disabled', title: 'Disable page transition' },
+        { href: '#modals', title: 'Modals' },
+        { href: '#custom-side-panel', title: 'Custom page transition' },
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example" data-plugin="randomizer">
+
+        <p>Random number to display that page has changed: <span class="js-random">0</span></p>
+
+        <h2 class="my-example" id="loader">
+            Loader
+        </h2>
+
+        <p>
+            Page transition using a loader which covers whole screen
+        </p>
+
+        <div class="my-example">
+            <pre><code>&lt;a data-ajax-page-transition="loader"&gt;</code></pre>
+            <a href="example-page-transition" data-ajax-page-transition="loader">Transition using "loader" (default)</a>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="fade">
+            Fade
+        </h2>
+
+        <p>
+            Page transition which fade new content in
+        </p>
+
+        <div class="my-example">
+            <pre><code>&lt;a data-ajax-page-transition="fade"&gt;</code></pre>
+            <a href="example-page-transition" data-ajax-page-transition="fade">Transition using "fade"</a>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="tabs">
+            Tabs
+        </h2>
+
+        <p>
+            Tabs transition is the same as "fade", but browser scroll position is preserved.<br>
+            Should be used to create an illusion that user is still on the same page while actually loading in different page with different url.
+        </p>
+
+        <div class="my-example">
+            <pre><code>&lt;a data-ajax-page-transition="tabs"&gt;</code></pre>
+            <a href="example-page-transition" data-ajax-page-transition="tabs">Transition using "tabs" animation</a>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="disabled">
+            Disable page transition
+        </h2>
+
+        <div class="my-example">
+            <pre><code>&lt;a data-ajax-page-ignore&gt;</code></pre>
+            <a href="example-page-transition" data-ajax-page-ignore>Don't use page transition</a>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="modals">
+            Modals
+        </h2>
+
+        <p>
+            Modal transition should be used for modals which content is loaded through AJAX. For example news list where each news item opens in a modal.<br>
+            New page is expected to contain only modal without any other content.<br>
+            Old page content is not actually removed
+        </p>
+
+        <div class="my-example">
+            <pre><code>&lt;a data-ajax-page-transition="modal-in"&gt;</code></pre>
+            <a href="example-page-transition-modal" data-ajax-page-transition="modal-in">Transition using "modal-in".</a>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="mt-example-2 mb-example" id="custom-side-panel">
+            Custom modal side panel animation
+        </h2>
+
+        {{ dependencies([
+            'stylesheets/examples/example-page-transition.scss',
+            'javascripts/modules/example/example-page-transition/transition-custom.js',
+        ]) }}
+
+        <div class="my-example">
+            <pre><code>&lt;a data-ajax-page-transition="custom-side-panel"&gt;</code></pre>
+            <a href="example-page-transition-modal-3" data-ajax-page-transition="custom-side-panel" class="px-example py-example my-example ui-dark-background example-custom-link">
+                Transition using "custom-side-panel".
+            </a>
+        </div>
+
+        <br><br><br><br><br><br><br><br>
+        <br><br><br><br><br><br><br><br>
+        <br><br><br><br><br><br><br><br>
+        <br><br><br><br><br><br><br><br>
+        <br><br><br><br><br><br><br><br>
+        <br><br><br><br><br><br><br><br>
+
+        <p class="text-color-small">
+            Extra white-space to test modals
+        </p>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-page-transition.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-page-transition.js") }}"></script>
+    <script>
+        $.fn.randomizer = function () {
+            // Add random stuff to links to display that page has changed
+            // This for this example only!
+            this.find('a[href]').each(function () {
+                $(this).attr('href', $(this).attr('href') + '?_=' + Math.random());
+            });
+
+            this.find('.js-random')
+                .text(Math.random() * 999999)
+                .css('border', '2px solid #' + Math.floor(Math.random()*16777215).toString(16));
+        };
+    </script>
+{% endblock %}

@@ -1,0 +1,157 @@
+{#
+    Macro to output a video
+
+    Example, inline video:
+        {{ videoPlayer('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', {
+            width: 640,
+            height: 360,
+        }) }}
+    Example, vimeo video:
+        {{ videoPlayer('https://player.vimeo.com/video/1084537', {
+            type: 'vimeo',
+            width: 640,
+            height: 360,
+        }) }}
+#}
+
+{% macro videoPlayer(id, attrs) %}
+    {% from 'macros/button.twig' import button %}
+    {% from 'macros/image.twig' import lazyImage, lazyPicture %}
+    {%- from 'macros/html-attributes.twig' import htmlAttributes %}
+
+    {%- set defaults = {
+        type: null,
+        width: 1920,
+        height: 1080,
+        size: null,
+        theme: 'default',
+        autoplay: null,
+        muted: null,
+        controls: true,
+        nativeControls: null,
+        breakpoints: null,
+        placeholder: null,
+        fullscreen: false,
+        class: '',
+    } %}
+
+    {%- set attrs = defaults|merge(attrs|default({})) %}
+
+    <div data-plugin="videoPlayer"
+        {{ htmlAttributes({
+            'data-video-player-id': id,
+            'data-video-player-type': attrs.type,
+            'data-video-player-width': attrs.width,
+            'data-video-player-height': attrs.height,
+            'data-video-player-autoplay': attrs.autoplay,
+            'data-video-player-muted': attrs.muted,
+            'data-video-player-controls': attrs.controls,
+            'data-video-player-native-controls': attrs.nativeControls,
+            'data-video-player-breakpoints': attrs.breakpoints,
+        }) }}
+        class="video-player {% if attrs.theme %}video-player--{{ attrs.theme }}{% endif %} {% if attrs.size %}video-player--{{ attrs.size }}{% endif %} {% if attrs.fullscreen %}video-player--fullscreen{% endif %} {{ attrs.class }} ui-dark"
+        style="--aspect-ratio: {{ attrs.width }} / {{ attrs.height }}"
+    >
+        {% if attrs.placeholder %}
+            <div class="video-player__preview">
+                {% if attrs.placeholder is iterable %}
+                    {{ lazyPicture(attrs.placeholder, {
+                        'class': 'background background--cover',
+                        'alt': 'Video preview',
+                    }) }}
+                {% else %}
+                    {{ lazyImage(attrs.placeholder, {
+                        'class': 'background background--cover',
+                        'alt': 'Video preview',
+                    }) }}
+                {% endif %}
+                <button type="button" class="btn video-player__play btn-container js-video-player-start">
+                    {{ button({
+                        class: 'btn--primary',
+                        element: 'span',
+                        icon: {
+                            id: 'video-play',
+                            width: 20,
+                            height: 20
+                        }
+                    }) }}
+                </button>
+            </div>
+        {% endif %}
+
+        <div class="video-player__panel js-video-player-panel is-hidden">
+            <div class="video-player__panel__toggler">
+                {{ button({
+                    class: 'btn--primary btn--square video-player__panel__toggler__btn video-player__panel__toggler__btn--play js-video-player-play',
+                    label: 'Play',
+                    icon: {
+                        id: 'video-play',
+                        width: 20,
+                        height: 20
+                    }
+                }) }}
+
+                {{ button({
+                    class: 'btn--primary btn--square video-player__panel__toggler__btn video-player__panel__toggler__btn--pause js-video-player-pause',
+                    label: 'Pause',
+                    icon: {
+                        id: 'video-pause',
+                        width: 20,
+                        height: 20
+                    }
+                }) }}
+            </div>
+
+            <div class="js-video-player-progress-bar-place group__fill video-player-progress">
+                <div class="js-video-player-circle video-player-progress__circle"></div>
+                <div class="js-video-player-timer-place video-player-progress__timer"></div>
+            </div>
+
+            <div class="video-player__panel__duration js-video-player-duration"></div>
+
+            <div class="video-player__panel__mute">
+                {{ button({
+                    class: 'btn--primary btn--square js-video-player-mute video-player__panel__mute__inner video-player__panel__mute__inner--mute',
+                    label: 'Mute',
+                    icon: {
+                        id: 'video-mute',
+                        width: 20,
+                        height: 20
+                    }
+                }) }}
+
+                {{ button({
+                    class: 'btn--primary btn--square js-video-player-mute video-player__panel__mute__inner video-player__panel__mute__inner--unmute',
+                    label: 'Unmute',
+                    icon: {
+                        id: 'video-unmute',
+                        width: 20,
+                        height: 20
+                    }
+                }) }}
+            </div>
+
+            <div class="video-player__panel__fullscreen">
+                {{ button({
+                    class: 'btn--primary btn--square js-video-player-fullscreen video-player__panel__fullscreen__inner video-player__panel__fullscreen__inner--fullscreen',
+                    label: 'Fullscreen',
+                    icon: {
+                        id: 'video-fullscreen',
+                        width: 20,
+                        height: 20
+                    }
+                }) }}
+
+                {{ button({
+                    class: 'btn--primary btn--square js-video-player-fullscreen video-player__panel__fullscreen__inner video-player__panel__fullscreen__inner--minimize',
+                    label: 'Minimize',
+                    icon: {
+                        id: 'video-minimize',
+                        width: 20,
+                        height: 20
+                    }
+                }) }}
+            </div>
+        </div>
+    </div>
+{% endmacro %}

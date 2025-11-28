@@ -1,0 +1,24 @@
+{
+    "name"              : "@TODO...",
+    "short_name"        : "@TODO...",
+    "description"       : "@TODO...",
+    "start_url"         : "/",
+    "display"           : "minimal-ui",
+    "orientation"       : "any",
+    "icons": [
+        {
+            "src": "/assets/manifest/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/manifest/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "theme_color": "#25c2a0",
+    "background_color": "#ffffff"
+}

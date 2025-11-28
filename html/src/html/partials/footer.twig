@@ -1,0 +1,44 @@
+{% from 'macros/button.twig' import button %}
+
+<footer
+    class="section section--no-overflow ui-dark ui-background footer is-hidden--print"
+    data-scroll-section
+>
+    <div class="container-h container-v">
+        {# Contact information #}
+        <div class="group">
+            <p class="leading-trim">
+                {# organization is defined in layouts/base.twig, but it's allowed not to use "organization" here if needed #}
+                Contact information:<br>
+                {{ organization.address.street }},<br>
+                {{ organization.address.city }},
+                {{ organization.address.postalCode }},<br>
+                {{ organization.address.country }}
+                <br>
+                Telephone: <a href="tel:{{ organization.contactPoint.phone }}">{{ organization.contactPoint.phone }}</a><br>
+                Email: <a href="mailto:{{ organization.contactPoint.email }}">{{ organization.contactPoint.email }}</a>
+            </p>
+            <div class="group__right">
+                {{ button({
+                    class: 'btn--primary btn--square',
+                    href: '#top',
+                    label: app.request.locale == 'en' ? 'Scroll to top of the page' : 'Прокрутите страницу до начала',
+                    text: '↑',
+                }) }}
+            </div>
+        </div>
+
+        <div class="text-right">
+            {#
+                Please refer to https://outline.videinfra.net/doc/vi-seo-guide-rtlel3vlUt for correct text and link to use
+            #}
+            <a href="https://videinfra.com" target="_blank" rel="noopener" title="Award-winning digital design agency" class="footer__vig leading-trim">
+                <span>Website by</span> <b>Vide Infra</b>
+            </a>
+        </div>
+
+        <p class="leading-trim">
+            {{ 'now'|date('Y') }} &copy; Company name
+        </p>
+    </div>
+</footer>

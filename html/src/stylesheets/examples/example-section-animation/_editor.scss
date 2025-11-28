@@ -1,0 +1,32 @@
+$panel-height: 1000svh;
+$panel-width: 25vw;
+
+.layout-editor {
+    margin-bottom: -$panel-height;
+    margin-left: 100vw - $panel-width;
+    width: $panel-width;
+    border-left: 1px solid color-use(line);
+
+    &__sticky {
+        height: $panel-height;
+    }
+    &__sticky-layer {
+        height: 100svh;
+    }
+
+    &__panel {
+        margin: 2rem;
+        border-radius: 1rem;
+        height: calc(100svh - 4rem);
+    }
+}
+
+.page-content-wrapper:has(.layout-editor) {
+    .header,
+    .page-content {
+        width: adaptive-value((
+            xs: 100%,
+            md: 100vw - $panel-width,
+        ));
+    }
+}

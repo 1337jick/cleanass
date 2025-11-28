@@ -1,0 +1,8 @@
+{% raw %}
+{% from 'macros/video-player.twig' import videoPlayer %}
+
+{{ videoPlayer('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', {
+    width: 640,
+    height: 360,
+}) }}
+{% endraw %}

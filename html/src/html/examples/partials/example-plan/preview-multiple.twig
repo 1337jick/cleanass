@@ -1,0 +1,330 @@
+{% from 'macros/button.twig' import button %}
+
+{% set plans = [
+    {
+        svg: '/assets/images/media/example-images/example-plan-large.svg',
+
+        config: {
+            markers: {
+                class: 'plan-marker--apartment',
+            },
+            popovers: {
+                template: 'apartment-popover',
+                placement: 'right',
+            },
+        },
+
+        items: [
+            {
+                markers: [
+                    {
+                        anchor: 'street-north',
+                        template: 'street-marker',
+                        title: 'Bakersfield St',
+                        direction: 'north'
+                    },
+                    {
+                        anchor: 'street-east',
+                        template: 'street-marker',
+                        title: 'Roadhouse St',
+                        direction: 'east'
+                    }
+                ]
+            },
+
+            {
+                data: {
+                    ref: '1',
+                    title: '101',
+                    href: '#link-to-page-101',
+                    area: 96.5,
+                    price: 250000,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '2',
+                    title: '102',
+                    href: '#link-to-page-102',
+                    area: 70,
+                    price: 212000,
+                },
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '3',
+                    title: '103',
+                    href: '#link-to-page-103',
+                },
+                markers: [
+                    {
+                        class: 'plan-marker--apartment plan-marker--apartment-reserved',
+                    },
+                ],
+                tooltips: [
+                    {
+                        title: 'Reserved',
+                        class: 'ui-light',
+                    },
+                ],
+            },
+            {
+                data: {
+                    ref: '4',
+                    title: '104'
+                },
+                state: {
+                    disabled: true
+                },
+                markers: [
+                    {}
+                ],
+                tooltips: [
+                    {
+                        title: 'Sold'
+                    },
+                ],
+            },
+            {
+                data: { ref: '5', title: '105' },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+            {
+                data: { ref: '6', title: '106' },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+            {
+                data: { ref: '7', title: '107' },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+            {
+                data: { ref: '8', title: '108' },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+            {
+                data: {
+                    ref: '9',
+                    title: '-',
+                },
+                markers: [
+                    {}
+                ],
+                tooltips: [
+                    {
+                        title: 'Storage',
+                        visible: true,
+                    },
+                ],
+            },
+        ],
+    }, {
+        svg: '/assets/images/media/example-images/example-plan-large.svg',
+        img: {
+            xs: '/assets/images/media/example-images/example-plan-large@xs.webp',
+            md: '/assets/images/media/example-images/example-plan-large@md.webp',
+        },
+        config: {
+            markers: {
+                class: 'plan-marker--apartment',
+            },
+            popovers: {
+                template: 'apartment-popover',
+                placement: 'right',
+            },
+        },
+
+        items: [
+            {
+                markers: [
+                    {
+                        anchor: 'street-north',
+                        template: 'street-marker',
+                        title: 'Bakersfield St',
+                        direction: 'north'
+                    },
+                    {
+                        anchor: 'street-east',
+                        template: 'street-marker',
+                        title: 'Roadhouse St',
+                        direction: 'east'
+                    }
+                ]
+            },
+
+            {
+                data: {
+                    ref: '1',
+                    title: 'S1',
+                    href: '#link-to-storage-101',
+                    area: 97,
+                    price: 250000,
+                    sold: false,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '2',
+                    title: 'S2',
+                    href: '#link-to-storage-102',
+                    area: 80,
+                    price: 120000,
+                    sold: false,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '3',
+                    title: 'S3',
+                    href: '#link-to-page-103',
+                    area: 70,
+                    sold: false,
+                },
+                markers: [
+                    {
+                        class: 'plan-marker--apartment plan-marker--apartment-reserved',
+                    },
+                ],
+                tooltips: [
+                    {
+                        title: 'Reserved',
+                        class: 'ui-light',
+                    },
+                ],
+            },
+            {
+                data: {
+                    ref: '4',
+                    title: 'S4',
+                    sold: true,
+                },
+                state: {
+                    disabled: true
+                },
+                markers: [
+                    {}
+                ],
+                tooltips: [
+                    {
+                        title: 'Sold'
+                    },
+                ],
+            },
+            {
+                data: { ref: '5', title: 'S5', sold: true },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+            {
+                data: { ref: '6', title: 'S6', sold: true },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+            {
+                data: { ref: '7', title: 'S7', sold: true },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+            {
+                data: { ref: '8', title: 'S8', sold: true },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+            {
+                data: { ref: '9', title: 'S9', sold: true },
+                state: { disabled: true },
+                markers: [{}],
+                tooltips: [{ title: 'Sold' }],
+            },
+        ],
+    }
+] %}
+
+<div
+    data-plugin="plan contentAnimation"
+
+    {# Plan #}
+    data-plan-plans="{{ plans|json_encode|escape('html_attr') }}"
+    style="--plan-ratio: 810/505;"
+
+    {# Content animation #}
+    data-content-animation-animations='{
+        "changeShow": {"name": "fadeIn"},
+        "changeHide": {"name": "fadeOut"}
+    }'
+>
+    {# Container into which plans will be added to #}
+    <div class="content-animation js-plan-content"></div>
+
+    {# Next / previous plan buttons #}
+    {{ button({
+        class: 'btn--primary js-content-animation-prev',
+        text: 'Previous plan',
+    }) }}
+
+    {{ button({
+        class: 'btn--primary js-content-animation-next',
+        text: 'Next plan',
+    }) }}
+
+    {# Popover #}
+    <script type="text/template" data-template-name="apartment-popover" data-template-variable="item">
+        <div class="tooltip tooltip--popover <%- item.class %> <%- item.stateClass %>" role="tooltip">
+            <div class="tooltip__animation">
+                <span class="tooltip__triangle"></span>
+                <div class="tooltip__content">
+                    <h2 class="leading-trim">№ <%- item.title %></h2>
+                    <p class="leading-trim">Area: <%- numberFormat(item.area, 1) %> m<sup>2</sup></p>
+                    <p class="leading-trim">Price: <%- numberFormat(item.price, 0) %> $</p>
+                </div>
+            </div>
+        </div>
+    </script>
+
+    {# Street marker #}
+    <script type="text/template" data-template-name="street-marker" data-template-variable="item">
+        <div class="plan-marker plan-marker--street plan-marker--street--<%- item.direction %> <%- item.stateClass %>">
+            <div class="plan-marker__content">
+                <div class="plan-marker__text leading-trim"><%- item.title %></div>
+            </div>
+        </div>
+    </script>
+
+    {# Output invisible links for SEO #}
+    {% include 'partials/plan/seo-links.twig' with {
+        plans: plans,
+        prefix: 'Apartment №',
+    } %}
+</div>

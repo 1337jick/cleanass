@@ -1,0 +1,170 @@
+/*
+ * Generated image list
+ */
+
+@import 'imports';
+
+.list-layout {
+    display: block;
+
+    &__left {
+        border-bottom: 1px solid color-use(line);
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+    &__right {
+        flex: 0 0 80%;
+    }
+    &__preview {
+        flex: 0 0 30%;
+    }
+}
+
+.image-list {
+    &__link {
+        display: block;
+        padding: 5px 0;
+
+        &.is-active,
+        .has-hover &.is-active:hover {
+            text-decoration: underline;
+            font-weight: bold;
+            color: color-use(heading);
+        }
+    }
+
+    &__list {
+        margin-left: 30px;
+    }
+    &__folder {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        padding: 5px 0;
+
+        &:before {
+            content: '';
+            background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4NCjxwYXRoIGQ9Ik0zIDguMkMzIDcuMDc5ODkgMyA2LjUxOTg0IDMuMjE3OTkgNi4wOTIwMkMzLjQwOTczIDUuNzE1NjkgMy43MTU2OSA1LjQwOTczIDQuMDkyMDIgNS4yMTc5OUM0LjUxOTg0IDUgNS4wNzk5IDUgNi4yIDVIOS42NzQ1MkMxMC4xNjM3IDUgMTAuNDA4MyA1IDEwLjYzODUgNS4wNTUyNkMxMC44NDI1IDUuMTA0MjUgMTEuMDM3NiA1LjE4NTA2IDExLjIxNjYgNS4yOTQ3MkMxMS40MTg0IDUuNDE4NCAxMS41OTE0IDUuNTkxMzUgMTEuOTM3MyA1LjkzNzI2TDEyLjA2MjcgNi4wNjI3NEMxMi40MDg2IDYuNDA4NjUgMTIuNTgxNiA2LjU4MTYgMTIuNzgzNCA2LjcwNTI4QzEyLjk2MjQgNi44MTQ5NCAxMy4xNTc1IDYuODk1NzUgMTMuMzYxNSA2Ljk0NDc0QzEzLjU5MTcgNyAxMy44MzYzIDcgMTQuMzI1NSA3SDE3LjhDMTguOTIwMSA3IDE5LjQ4MDIgNyAxOS45MDggNy4yMTc5OUMyMC4yODQzIDcuNDA5NzMgMjAuNTkwMyA3LjcxNTY5IDIwLjc4MiA4LjA5MjAyQzIxIDguNTE5ODQgMjEgOS4wNzk5IDIxIDEwLjJWMTUuOEMyMSAxNi45MjAxIDIxIDE3LjQ4MDIgMjAuNzgyIDE3LjkwOEMyMC41OTAzIDE4LjI4NDMgMjAuMjg0MyAxOC41OTAzIDE5LjkwOCAxOC43ODJDMTkuNDgwMiAxOSAxOC45MjAxIDE5IDE3LjggMTlINi4yQzUuMDc5ODkgMTkgNC41MTk4NCAxOSA0LjA5MjAyIDE4Ljc4MkMzLjcxNTY5IDE4LjU5MDMgMy40MDk3MyAxOC4yODQzIDMuMjE3OTkgMTcuOTA4QzMgMTcuNDgwMiAzIDE2LjkyMDEgMyAxNS44VjguMloiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCjwvc3ZnPg==);
+            background-size: contain;
+            width: 15px;
+            height: 15px;
+            flex: 0 0 15px;
+        }
+        span {
+            flex: 1 1 100%;
+        }
+    }
+}
+
+.image-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px 20px;
+
+    > p {
+        flex: 0 0 100%;
+        margin: 0;
+    }
+    > pre {
+        flex: adaptive-value(
+            (
+                xs: 0 0 100%,
+                md: 0 0 70%,
+            )
+        );
+        max-width: 840px;
+        margin: 0;
+    }
+    > div {
+        flex: adaptive-value(
+            (
+                xs: 0 0 100%,
+                md: 1 0 30%,
+            )
+        );
+        align-self: stretch;
+    }
+}
+
+.list-image-preview {
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: contain;
+    }
+}
+
+.list-image-preview {
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: contain;
+    }
+}
+
+.image-rule {
+    &__title {
+        border-radius: 6px 6px 0 0;
+        background: #000;
+        color: #fff;
+        max-width: fit-content;
+        padding: 5px 10px;
+        border-bottom: 1px solid #333;
+    }
+    &__code {
+        border-top-left-radius: 0;
+    }
+}
+
+@include media-breakpoint(md-up) {
+    .list-layout {
+        display: flex;
+
+        &__left {
+            flex: 0 0 20%;
+            border-right: 1px solid color-use(line);
+            padding-right: 20px;
+            margin-right: 20px;
+
+            border-bottom: 0;
+            margin-bottom: 0;
+
+            // Scrollable
+            max-height: calc(100svh - 50px);
+            margin-top: 50px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+
+            position: sticky;
+            top: 0;
+
+            .has-scroll-smooth & {
+                position: relative;
+            }
+        }
+        &__right {
+            flex: 0 0 80%;
+        }
+        &__preview {
+            flex: 0 0 30%;
+        }
+    }
+
+    .list-image-preview {
+        position: relative;
+
+        img {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            max-height: none;
+        }
+    }
+}

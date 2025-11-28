@@ -1,0 +1,205 @@
+:root {
+    // We use --vw and --vw100 in grid and container, we overwrite these in PDFs
+    // We don't need to use them in our regular website code
+    --vw: 1vw;
+    --vw100: 100vw;
+}
+
+/*
+ * Body styles
+ */
+
+html {
+    height: 100%;
+
+    // iOS bug where with ajax page loading smooth scroll stops for unknown reason
+    -webkit-overflow-scrolling: touch;
+
+    // Smooth scroll into view, supported by FF and Chrome only
+    scroll-behavior: smooth;
+
+    // Prevent horizontal scrollbar, this doesn't affect position: sticky;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100svh;
+
+    // Make sure grid doesn't get broken when there is a scrollbar
+    width: var(--vw100);
+}
+
+// Mobile styles to prevent toolbar from hiding
+html.no-hover {
+    overflow: hidden;
+}
+html.no-hover.is-ios {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.no-scroll-smooth .page-content-wrapper {
+    position: fixed;
+    right: 0;
+    top: 0;
+    left: 0;
+
+    // Prevent toolbar from hiding on Android
+    height: 100svh;
+    overflow: hidden;
+
+    &__inner {
+        position: relative;
+        overflow: clip;
+        height: 100svh;
+
+        overflow: hidden;
+        overflow-y: scroll;
+
+        // Android: if content is smaller than viwport height this prevents
+        // user from scrolling down -> up -> down which causes toolbar to hide -> show -> hide
+        overscroll-behavior: none;
+
+        // Native smooth scrolling when animating scroll position
+        scroll-behavior: smooth;
+    }
+}
+
+// Print styles
+@include media-breakpoint(print) {
+    html {
+        height: auto;
+        overflow: visible;
+    }
+    body {
+        overflow: visible;
+        min-height: 0;
+        width: 100%;
+    }
+
+    // Parallax hides elements
+    [data-plugin~='parallax'] {
+        visibility: visible !important;
+    }
+}
+
+/*
+ * All content wrapper, including footer
+ * This element may be used for smooth scrolling
+ */
+
+.page-content {
+    min-height: 100svh;
+
+    // Make sure grid doesn't get broken during transitions
+    width: var(--vw100);
+
+    // Move content to the right to offset scrollbar, needed to prevent "vw" unit grid
+    // from breaking when scrollbar appears
+    @if (unit(map-get-deep($grid-columns, 'xs', 'unit')) == 'vw') {
+        position: relative;
+        margin-right: calc(100% - var(--vw100));
+    }
+
+    // On touch devices prevent overflow if last section has sticky--under-next
+    .no-scroll-smooth &__overflow-fix {
+        contain: content;
+    }
+}
+
+/*
+ * 1. IE11 main element doesn't have default browser styles
+ */
+
+main {
+    display: block; // 1.
+}
+
+/*
+ * Reset
+ */
+
+dl,
+dd,
+dt,
+blockquote {
+    margin: 0;
+}
+
+dialog {
+    background: none;
+    display: block;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/*
+ * Fix box sizing nightmare
+ */
+
+* {
+    &,
+    &:after,
+    &:before {
+        box-sizing: border-box;
+    }
+}
+
+/*
+ * Images
+ */
+
+picture {
+    display: block;
+}
+
+img {
+    user-select: none;
+    vertical-align: top;
+}
+
+img[draggable='false'] {
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/*
+ * Iframe and video size
+ */
+
+video,
+iframe {
+    // Width / height ratio
+    --ratio: #{16 / 9};
+    --aspect-ratio: 16 / 9;
+
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    aspect-ratio: var(--aspect-ratio);
+}
+
+:where(img) {
+    aspect-ratio: var(--aspect-ratio, unset);
+}
+
+/*
+ * Hide browser-sync text
+ */
+
+#__bs_notify__ {
+    display: none !important;
+}
+
+/*
+ * Hide symfony toolbar
+ */
+
+// .sf-toolbar {
+//     display: none !important;
+// }

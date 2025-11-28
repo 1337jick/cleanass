@@ -1,0 +1,100 @@
+{# Output twig file content as a code #}
+{# attrs: { highlight: [], collapsed: false } #}
+{% macro includeCode (code, attrs) %}
+    {% from 'macros/button.twig' import button %}
+
+    {% set attrs = attrs|default({}) %}
+    {% set highlight = attrs.highlight|default([]) %}
+    {% set tooltips = attrs.tooltips|default([]) %}
+    {% set collapsed = attrs.collapsed|default(false) %}
+    {% set withCopy = attrs.copy is defined ? attrs.copy: true %}
+    {% set title = attrs.title|default('') %}
+
+    {% set codeCopy = code|trim %}
+    {% set codeOutput = code|trim|replace({'<': '&lt;'}) %}
+
+    <div class="example-code {% if collapsed %}example-code--collapsed{% endif %}">
+        {% if title %}
+            <code class="example-code__title">{{ title }}</code>
+        {% endif %}
+        {% if collapsed or withCopy %}
+            {# {{ button({
+                class: 'btn--link',
+                text: 'Show code',
+                'data-plugin': 'exampleCodeToggle',
+            }) }} #}
+            <div class="example-code__links">
+                {% if collapsed %}
+                    <a role="button" tabindex="0" class="example-code__link example-code__link--toggle leading-trim" data-plugin="exampleCodeToggle">
+                        <span class="example-code__link-title">Show code</span>
+                        <span class="example-code__link-title">Hide code</span>
+                    </a>
+                {% endif %}
+                {% if withCopy %}
+                    <a
+                        role="button"
+                        tabindex="0"
+                        class="example-code__link example-code__link--copy leading-trim"
+                        data-plugin="exampleCodeCopy"
+                        data-example-code-copy-code="{{ codeCopy|escape('html') }}"
+                    >
+                        <span class="example-code__link-title js-example-code-copy-label">Copy code</span>
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+        <pre class="example-code__block {{ collapsed ? 'js-example-code-code' : '' }}">{#-
+            -#}<code>
+                {%- set lines = codeOutput|trim|split('\n') -%}
+
+                {%- for index, line in lines -%}
+                    {%- set isHighlighted = false -%}
+
+                    {%- for highlightRange in highlight -%}
+                        {%- if highlightRange is not iterable -%}
+                            {%- set highlightRange = [highlightRange, highlightRange] -%}
+                        {%- elseif highlightRange|length == 1 -%}
+                            {%- set highlightRange = [highlightRange[0], highlightRange[0]] -%}
+                        {%- endif -%}
+                        {%- if index + 1 >= highlightRange[0] and index + 1 <= highlightRange[1] -%}
+                            {%- set isHighlighted = true -%}
+                        {%- endif -%}
+                    {%- endfor -%}
+
+                    {%- if isHighlighted and line -%}
+                        <span class="example-code__line example-code__line--highlight">{{ line }}</span>
+                    {%- elseif isHighlighted -%}
+                        <span class="example-code__line example-code__line--highlight">&nbsp;</span>
+                    {%- elseif line -%}
+                        <span class="example-code__line">{{ line }}</span>
+                    {%- else -%}
+                        <span class="example-code__line">&nbsp;</span>
+                    {%- endif -%}
+                {%- endfor -%}
+            </code>{#-
+
+            -#}{# {% for tooltip in tooltips %}<div class="example-code__tooltip example-tooltip {% if tooltip.position|default(false) %}example-tooltip--{{ tooltip.position }}{% endif %}" style="
+                --top: {{ tooltip.line[0] }}lh;
+                --left: {{ tooltip.char[0] }}ch;
+                --height: {{ tooltip.line[1] - tooltip.line[0] + 1 }}lh;
+                --width: {{ tooltip.char[1] - tooltip.char[0] + 1 }}ch;
+            ">
+                <span class="example-tooltip__content">{{ tooltip.text|raw }}</span>
+            </div>{% endfor %} #}{#-
+
+            -#}{% for tooltip in tooltips %}<div class="example-code__tooltip" data-plugin="tooltip" data-tooltip-class-name="tooltip--example-outline ui-dark text-small" data-tooltip-content="{{ tooltip.text|raw|e('html_attr') }}" {% if tooltip.position|default(false) %}data-tooltip-placement="{{ tooltip.position }}"{% endif %} style="
+                --top: {{ tooltip.line[0] }}lh;
+                --left: {{ tooltip.char[0] - 1 }}ch;
+                --height: {{ tooltip.line[1] - tooltip.line[0] + 1 }}lh;
+                --width: {{ tooltip.char[1] - tooltip.char[0] }}ch;
+            "></div>{% endfor %}{#-
+
+        -#}</pre>
+    </div>
+{% endmacro %}
+
+{% macro includeCodeFile(fileName, attrs) %}
+    {%- set variables = attrs.variables|default({}) %}
+    {%- set code %}{% include fileName with variables only %}{% endset -%}
+    {{- _self.includeCode(code, attrs) -}}
+{% endmacro %}

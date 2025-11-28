@@ -1,0 +1,31 @@
+{% raw %}
+{% from 'macros/video-player.twig' import videoPlayer %}
+
+{{ videoPlayer('1084537', {
+    type: 'vimeo',
+    width: 640,
+    height: 360,
+    placeholder: {
+        xs: {
+            src: '/assets/images/media/example-images/stock-landscape@xs.webp',
+            width: 720,
+            height: 1200
+        },
+        md: {
+            src: '/assets/images/media/example-images/stock-landscape@md.webp',
+            width: 1080,
+            height: 675
+        },
+        xxl: {
+            src: '/assets/images/media/example-images/stock-landscape@xxl.webp',
+            width: 1920,
+            height: 1200
+        },
+        xxxl: {
+            src: '/assets/images/media/example-images/stock-landscape@xxxl.webp',
+            width: 2400,
+            height: 1500
+        }
+    },
+}) }}
+{% endraw %}

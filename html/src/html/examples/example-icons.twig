@@ -1,0 +1,120 @@
+{% extends 'examples/layouts/example.twig' %}
+
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+
+
+{% set examplePageConfig = {
+    title: 'Icons',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/icons': 'Docs / Components and plugins / Icons'
+    },
+    dependencies: [
+        'html/macros/icon.twig',
+        'stylesheets/components/_icons.scss',
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    {# Icons list if automatically loaded and doesn't need to be set manually #}
+    {% set icons = getExampleIcons() %}
+
+    <div data-plugin="exampleIcons">
+        <div class="container-h-example container-v-example js-toggle-container">
+
+            {# Toggle to show desktop / mobile versions off icons #}
+            <div class="group mb-example">
+                <div class="group__right group group--small">
+                    {% for theme in themes %}
+                        {{ button({
+                            class: 'btn--primary btn--sm js-toggle-theme ' ~ (loop.first ? 'is-active' : ''),
+                            text: theme.title ~ ' theme',
+                            'data-theme': theme.class
+                        }) }}
+                    {% endfor %}
+                </div>
+                <div class="group group--small">
+                    {{ button({
+                        class: 'btn--primary btn--sm is-active js-toggle-desktop',
+                        text: 'Desktop version',
+                    }) }}
+                    {{ button({
+                        class: 'btn--primary btn--sm js-toggle-mobile',
+                        text: 'Mobile version',
+                    }) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="py-example {{ themes[0].class }} ui-background js-icon-themes">
+            <div class="container-h-example">
+                <ul class="example-icons">
+                    {% for item in icons %}
+                        <li>
+                            {% set code = "{{ icon('" ~ item.id ~ "', { width: " ~ item.width ~ ", height: " ~ item.height ~ "}) }}" %}
+                            <code
+                                class="example-icons__code"
+                                role="button"
+                                data-plugin="exampleCodeCopy"
+                                data-example-code-copy-code="{{ code|escape('html') }}"
+                                title="Click to copy code"
+                            >
+                                {{ code }}
+
+                                <span class="example-icons__code-copied js-example-code-copy-label"></span>
+                            </code>
+                            <div class="example-icon">
+                                <span style="width: calc({{ item.width }} * var(--scale-px)); height: calc({{ item.height }} * var(--scale-px));">
+                                    {{ icon(item.id, {width: item.width, height: item.height}) }}
+                                </span>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-icons.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        $.fn.exampleIcons = function () {
+            function toggleMobile(isMobile) {
+                $('.js-icon-themes').get(0).style.setProperty('--is-visible--sm-down', isMobile ? 'block' : 'none');
+                $('.js-icon-themes').get(0).style.setProperty('--is-visible--md-up', ! isMobile ? 'block' : 'none');
+                $('.js-toggle-mobile').toggleClass('is-active', isMobile);
+                $('.js-toggle-desktop').toggleClass('is-active', ! isMobile);
+            }
+            function toggleTheme(e) {
+                const $container = $('.js-icon-themes');
+                const $button = $(e.currentTarget);
+                const theme = $button.data('theme');
+
+                $button
+                    .siblings()
+                    .each((_index, button) => {
+                        const $button = $(button);
+                        const theme = $button.data('theme');
+
+                        $button.removeClass('is-active')
+                        $container.removeClass(theme);
+                    })
+
+                $button.addClass('is-active');
+                $container.addClass(theme);
+            }
+
+            this.find('.js-toggle-desktop').on('click returnkey', toggleMobile.bind(this, false));
+            this.find('.js-toggle-mobile').on('click returnkey', toggleMobile.bind(this, true));
+            this.find('.js-toggle-theme').on('click returnkey', toggleTheme);
+        };
+    </script>
+{% endblock %}

@@ -1,0 +1,106 @@
+@import 'components/button/animations/slide-from-bottom';
+@import 'components/button/animations/scale-from-center';
+@import 'components/button/animations/clone';
+@import 'components/button/animations/outline';
+@import 'components/button/animations/underline';
+@import 'components/button/animations/rotate-icon';
+
+/**
+ * Button hover state background and border, using pseudo elements due to
+ * animation how hover state is shown
+ *   :after pseudo-element is used for default background / border color
+ *   :before pseudo-element is used for hover and active state background / border color
+ */
+
+.btn {
+    &:before,
+    &:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+
+        @extend %transition-button;
+        transition-property: transform, background-color, border-color, box-shadow;
+    }
+    &:before {
+        z-index: 1;
+    }
+    &:after {
+        pointer-events: none;
+    }
+
+    // When using splitting elements have margin/padding for animation to prevent clipping,
+    // but that increases click area, which is not desirable.
+    .word {
+        pointer-events: none;
+    }
+}
+
+/**
+ * Default animation
+ */
+
+.btn {
+    @include buttonAnimationSlideFromBottom();
+}
+
+/**
+ * Button which content is cloned we can do text / icon movement animation
+ * `btn--cloned` classname is added by button.js
+ *
+ * Whether or not button content is cloned is defined in html/src/html/macros/button.twig
+ * In the example classname is "btn--clone", but we must use "btn--cloned" which is
+ * added when there actually is a cloned content to prevent broken animation
+ */
+
+.btn--cloned {
+    @include buttonAnimationClonedBase();
+    @include buttonAnimationClonedUp();
+
+    &.btn--clone-right {
+        @include buttonAnimationClonedRight();
+    }
+    &.btn--clone-left {
+        @include buttonAnimationClonedLeft();
+    }
+    &.btn--clone-down {
+        @include buttonAnimationClonedDown();
+    }
+}
+
+/**
+ * Square button animation
+ */
+
+.btn--rotation {
+    @include buttonAnimationRotoateIcon();
+}
+
+/**
+ * Outline button animation
+ * Fill line with new color
+ */
+
+.btn--outline {
+    @include buttonOutline();
+}
+
+/**
+ * Underline button animation
+ * Fill bottom border
+ */
+
+.btn--underline {
+    @include buttonUnderline();
+}
+
+/**
+ * Square button animation
+ */
+
+.btn--square:where(:not(.btn--cloned, .btn--rotation, .btn--outline)) {
+    @include buttonAnimationScaleFromCenter();
+}

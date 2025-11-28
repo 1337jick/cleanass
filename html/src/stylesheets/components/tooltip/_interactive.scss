@@ -1,0 +1,15 @@
+/**
+ * Interactive tooltip can be hovered and content is clickable
+ * This classname is added by `tooltip` jQuery plugin if `data-tooltip-interactive="true"`
+ */
+
+.tooltip--interactive {
+    pointer-events: unset;
+
+    // Increase hoverable distance
+    &:before {
+        content: '';
+        position: absolute;
+        inset: calc(var(--tooltip-distance) * -1);
+    }
+}

@@ -1,0 +1,34 @@
+.example-section-animation-cover {
+    position: relative;
+    min-height: 100%;
+    height: 100svh;
+}
+
+.example-section-animation-card {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: calc(var(--grid-col) * 3 + var(--grid-gutter) * 3);
+}
+
+.example-section-animation-title {
+    @include text--size((
+        xs: ( style: heading, font-size: 2.2rem,  line-height: 2.2rem,  letter-spacing: 0em ),
+        md: ( style: heading, font-size: 6.4rem,  line-height: 6.4rem,  letter-spacing: 0em )
+    ));
+}
+
+.example-section-animation-bg {
+    &:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: color-use(background, 0.25);
+    }
+}
+.example-section-animation-bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+}

@@ -1,0 +1,30 @@
+/*
+ * Content animation example page
+ */
+
+@import 'imports';
+@import 'components/animations/title';
+@import 'components/content-animation';
+
+.example-content-animation-large {
+    height: 400px;
+
+    &--bottom {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: stretch;
+    }
+    &--center {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+
+        .example-content-animation-large__navigation {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+        }
+    }
+}

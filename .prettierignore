@@ -1,0 +1,6 @@
+html/src/stylesheets/settings/_animations.scss
+html/src/stylesheets/settings/_colors.scss
+html/src/stylesheets/settings/_layout.scss
+html/src/stylesheets/settings/_layout-example-percentage.scss
+html/src/stylesheets/settings/_layout-example-vw.scss
+html/src/stylesheets/settings/_text.scss

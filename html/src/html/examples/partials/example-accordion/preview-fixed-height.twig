@@ -1,0 +1,35 @@
+<article
+    class="my-example accordion"
+    data-plugin="accordion"
+    data-accordion-fixed-height="true"
+>
+    {# Expanded item #}
+    <header class="accordion__heading h4 py-example-0">
+        <h3 class="leading-trim">
+            <a role="button" aria-expanded="true" aria-controls="accordion-content-5" id="accordion-heading-5" href="#accordion-content-5" class="is-active">
+                Accordion heading #1
+            </a>
+        </h3>
+    </header>
+    <div role="region" aria-labelledby="accordion-heading-5" id="accordion-content-5" aria-hidden="false" class="accordion__content is-active"><div>
+        <p class="leading-trim">
+            Nulla velit anim commodo aliquip nulla eiusmod excepteur aliqua.<br>
+            Officia aute elit enim ullamco mollit esse laborum incididunt duis.<br>
+            Voluptate nostrud Lorem ad sit nulla pariatur excepteur sint commodo officia velit.
+        </p>
+    </div></div>
+
+    {# Collapsed item #}
+    <header class="accordion__heading h4 py-example-0">
+        <h3 class="leading-trim">
+            <a role="button" aria-expanded="false" aria-controls="accordion-content-6" id="accordion-heading-6" href="#accordion-content-6">
+                Accordion heading #2
+            </a>
+        </h3>
+    </header>
+    <div role="region" aria-labelledby="accordion-heading-6" id="accordion-content-6" aria-hidden="true" class="accordion__content"><div>
+        <p class="leading-trim">
+            Lorem minim minim pariatur ad exercitation non nulla eu amet sunt consequat commodo.
+        </p>
+    </div></div>
+</article>

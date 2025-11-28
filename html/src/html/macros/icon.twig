@@ -1,0 +1,50 @@
+{#
+    Macro to output an icon from icon sprite
+    We are removing whitespaces using {%- and -%} only to look good in style guide
+    code preview, it has no any other meaning
+
+    Usage:
+        {{ icon('ICON_FILENAME_WITHOUT_EXTENSION', {'width': WIDTH_AS_IN_SVG_FILE, 'height': HEIGHT_AS_IN_SVG_FILE}) }}
+
+    Example:
+        {{ icon('arrow-down', {'width': 20, 'height': 20}) }}
+
+    We are using ('' ~ width) because in twigjs if width is a number in safe mode, then it would output [object Object]
+    and converting it into a string outputs it correctly
+#}
+
+{% macro icon(name, attrs) %}
+    {%- set filename = asset('/assets/images/icons.svg') %}
+    {%- set width = 0 %}
+    {%- set height = 0 %}
+    {%- set style = '' %}
+    {%- set class = '' %}
+    {%- set preserveAspectRatio = '' %}
+    {%- set title = '' %}
+    {%- set safe = false %}
+
+    {%- if attrs %}
+        {%- set filename = attrs.source|default(filename) %}
+        {%- set width = attrs.width|default(width) %}
+        {%- set height = attrs.height|default(height) %}
+        {%- set style = attrs.style|default(style) %}
+        {%- set class = attrs.class|default(class) %}
+        {%- set preserveAspectRatio = attrs.preserveAspectRatio|default(preserveAspectRatio) %}
+        {%- set title = attrs.title|default(attrs.alt|default('')) %}
+        {%- set safe = attrs.safe|default(false) %}
+    {%- endif -%}
+
+    <svg class="icon icon-{{ safe ? name|raw : name|e('html_attr') }}{% if class %} {{ safe ? class|raw : class|e('html_attr') }}{% endif %}"
+        {%- if width %} width="{{ safe ? ('' ~ width)|raw : width|e('html_attr') }}"{% endif -%}
+        {%- if height %} height="{{ safe ? ('' ~ height)|raw : height|e('html_attr') }}"{% endif -%}
+        {%- if preserveAspectRatio %} preserveAspectRatio="{{ preserveAspectRatio }}"{% endif -%}
+        {%- if title %} aria-label="{{ safe ? title|raw : title|e('html_attr') }}"{% else %} aria-hidden="true"{% endif -%}
+        {%- if width and height %}
+            viewBox="0 0 {{ safe ? ('' ~ width)|raw : width|e('html_attr') }} {{ safe ? ('' ~ height)|raw : height|e('html_attr') }}"
+            style="--icon-width: {{ safe ? ('' ~ width)|raw : width|e('html_attr') }}; --icon-height: {{ safe ? ('' ~ height)|raw : height|e('html_attr') }};{% if style %} {{ safe ? style|raw : style|e('html_attr') }}{% endif %}"
+        {%- else %}
+             style="{{ safe ? style|raw : style|e('html_attr') }}"
+        {% endif %}
+
+        ><use href="{{ safe ? filename|raw : filename|e('html_attr') }}#{{ safe ? name|raw : name|e('html_attr') }}" xlink:href="{{ safe ? filename|raw : filename|e('html_attr') }}#{{ safe ? name|raw : name|e('html_attr') }}"></use></svg>
+{%- endmacro %}

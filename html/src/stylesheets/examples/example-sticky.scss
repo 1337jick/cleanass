@@ -1,0 +1,105 @@
+/*
+ * Example sticky styles
+ */
+
+@import 'imports';
+@import 'components/sticky';
+
+.example-sticky-200svh {
+    // This height needs to be larger than __content, otherwise it won't be sticky
+    // since it sticks only if outer element is larger than content
+    height: 200svh;
+}
+
+/**
+ * Element on top of other elemnets
+ */
+
+.example-sticky-top {
+    position: relative;
+    z-index: 1;
+}
+.example-sticky-top-2 {
+    position: relative;
+    z-index: 2;
+}
+.example-sticky-top-3 {
+    position: relative;
+    z-index: 3;
+}
+.example-sticky-top-4 {
+    position: relative;
+    z-index: 4;
+}
+
+/**
+ * Button which is sticky at the bottom of the viewport
+ * JS plugin is disabled for native scroll, so we use CSS to make it sticky
+ */
+
+.example-sticky-button {
+    position: sticky;
+    bottom: calc(var(--spacing-example) * 2);
+
+    .has-scroll-smooth & {
+        position: relative;
+        bottom: auto;
+    }
+}
+
+/**
+ * Sticky layer page image and title
+ */
+
+.example-sticky-layer-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.example-sticky-layer-title {
+    // Cover whole element, we do this because there are other elements
+    // in the same container
+    position: absolute;
+    inset: 0;
+
+    // Position title at the bottom
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 10svh;
+    height: 100%;
+}
+
+/**
+ * A box, to show some decorative element
+ */
+.example-sticky-box {
+    background: color-use(primary);
+    aspect-ratio: 1/1;
+}
+
+/**
+ * Class to change opacity of layers
+ */
+.example-sticky-preview {
+    .sticky__layer:nth-child(1),
+    .sticky__layer:nth-child(2),
+    .sticky__layer:nth-child(3) {
+        opacity: 0.5;
+    }
+}
+
+/**
+ * Text "This is regular layer..."
+ */
+.example-sticky-preview-regular {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: rotate(90deg) translate(0%, -200%);
+    transform-origin: 0 0;
+    white-space: nowrap;
+    color: color-use(primary);
+}

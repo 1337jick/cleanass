@@ -1,0 +1,75 @@
+/*
+ * Example page transition styles
+ */
+
+@import 'imports';
+
+// Animation for custom side panel
+.animation--custom-side-panel {
+    @include transition-slow();
+    transition-property: transform, opacity;
+    transform-origin: 0 0;
+}
+
+// Inline so that paddings/margins work
+.example-custom-link {
+    display: inline-block;
+}
+
+// Section page transition
+.example-page-transition-section {
+    position: relative;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__image {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        transform: scale(0.5, 0.75);
+        background: color-use(secondary);
+    }
+    &__title {
+        position: relative;
+    }
+}
+
+.example-page-transition-section--next {
+    .example-page-transition-section__image {
+        transform: scale(1, 1);
+    }
+}
+
+// Animation which runs when next section is shown
+.animation--section-next {
+    @include transition-slow();
+
+    .example-page-transition-section__image {
+        @include transition-slow();
+        transition-property: transform;
+    }
+}
+.animation--section-next--inactive {
+    .example-page-transition-section__image {
+        transform: scale(0.5, 0.75);
+    }
+}
+
+// Animation which runs when previous section is shown
+.animation--section-previous {
+    @include transition-slow();
+
+    .example-page-transition-section__image {
+        @include transition-slow();
+        transition-property: transform;
+    }
+}
+.animation--section-previous--inactive {
+    .example-page-transition-section__image {
+        transform: scale(1, 1);
+    }
+}

@@ -1,0 +1,219 @@
+@import 'mixins/lib/strip-unit';
+@import 'mixins/helpers/responsive-value';
+
+// When browser message test is enabled we disable use of CSS variables
+// instead returning empty value
+$browser-message-test: false !default;
+
+// Scaling
+$with-scaled: true !default;
+
+/**
+ * Returns scaled configuration
+ * Scaled configuration `breakpointNext` value is the next breakpoint relative to `breakpointFrom`, it can
+ * be used in responsive-value.
+ * Scaled configurtion `breakpointFromAlternative` is alternative breakpoint name for `breakpointFrom`.
+ *
+ * @param {String} $breakpoint - Breakpoint name
+ * @returns {Map|Null} Scaled configuration
+ */
+@function _getScaledConfig ($breakpoint, $cssVariableName) {
+    // Because of scaling we don't set `xxl` value, we set `md` value
+    $alternativeBreakpointMap: ();
+
+    @each $config in $scaled {
+        @if (map-has-key($config, cssVariableName) and map-get($config, cssVariableName) == $cssVariableName) {
+            $breakpointFrom: map-get($config, breakpointFrom);
+            $alternativeFromBreakpoint: null;
+            $breakpointTo: map-get($config, breakpointTo);
+            $breakpointNext: get-next-breakpoint-name($breakpointTo);
+
+            // Get alternative breakpoint name
+            @if (map-has-key($alternativeBreakpointMap, $breakpointFrom)) {
+                $alternativeFromBreakpoint: map-get($alternativeBreakpointMap, $breakpointFrom);
+            }
+
+            @if $breakpointFrom == $breakpoint or $alternativeFromBreakpoint == $breakpoint {
+                @return map-merge((
+                    breakpointFromAlternative: $alternativeFromBreakpoint,
+                    breakpointNext: $breakpointNext,
+                ), $config);
+            }
+
+            // Alternative breakpoint mapping
+            $alternativeBreakpointMap: map-set-deep($alternativeBreakpointMap, $breakpointFrom, $breakpointNext);
+        }
+    }
+
+    @return null;
+}
+
+/**
+ * Applt responsive-value to values where it's needed
+ */
+@function _responsive-scale($values, $cssVariableName: '--scale') {
+    $out-values: ();
+    $previous-value: null;
+    $previous-was-responsive: false;
+
+    @each $breakpoint in $media-breakpoints {
+        @if is-valid-media-breakpoint('#{$breakpoint}-up') {
+            // Scaling only for
+            $scaling: _getScaledConfig($breakpoint, $cssVariableName);
+
+            @if map-has-key($values, $breakpoint) or $scaling {
+                $value: if(map-has-key($values, $breakpoint), map-get($values, $breakpoint), $previous-value);
+                $is-responsive: false;
+
+                @if $scaling and type-of($value) == 'number' {
+                    // In values there is current and next breakpoint values, scale between them instead of
+                    // using scaled() function
+                    $breakpointFrom: map-get($scaling, breakpointFrom);
+                    $breakpointNext: map-get($scaling, breakpointNext);
+                    $valueFrom: $value;
+                    $valueTo: null;
+
+                    @if (map-has-key($values, $breakpointNext)) {
+                        $valueTo: map-get($values, $breakpointNext);
+                    }
+
+                    @if (map-has-key($values, $breakpointNext)) {
+                        $valueTo: map-get($values, $breakpointNext);
+
+                        // Make sure it can be used by responsive-value
+                        @if type-of($valueFrom) == 'number' and type-of($valueTo) == 'number' {
+                            @if $valueFrom == $valueTo {
+                                // Values match, no need for scaling
+                            } @else {
+                                $value: responsive-value($breakpoint, $breakpointNext, $valueFrom, $valueTo);
+                            }
+
+                            $previous-value: $value;
+                            $out-values: map-set-deep($out-values, $breakpoint, $value);
+                            $is-responsive: true;
+                        }
+                    }
+                }
+
+                // Make sure value has changed
+                @if not $is-responsive {
+                    @if not $previous-was-responsive {
+                        $previous-value: $value;
+                        $value: scaled($value, $cssVariableName);
+                        $out-values: map-set-deep($out-values, $breakpoint, $value);
+                    }
+
+                    $previous-was-responsive: false;
+                } @else {
+                    $previous-was-responsive: true;
+                }
+            }
+        } @else {
+            @error "Media query with name '#{ $name }' is not valid, definition not found!";
+        }
+    }
+
+    $out-unique: ();
+    $previous-value: null;
+
+    @each $breakpoint, $value in $out-values {
+        @if $value != $previous-value {
+            $out-unique: map-set-deep($out-unique, $breakpoint, $value);
+            $previous-value: $value;
+        }
+    }
+
+    @return $out-unique;
+}
+
+/**
+ * Returns value which is scaled using --scale
+ *
+ * @property {number} $value Value
+ * @property {string} $cssVariableName CSS variable name which to use for scaling
+ * @returns {number|string} Scaled value
+ */
+@function scaled($value, $cssVariableName: '--scale', $asObject: false) {
+    @if $with-scaled {
+        $type: type-of($value);
+
+        @if $browser-message-test {
+            @if ($type == 'list' or $type == 'map') and $asObject {
+                @return ();
+            } @else {
+                @return unquote(' ');
+            }
+        } @else if $type == 'list' {
+            $out: ();
+            @each $item in $value {
+                $out: append($out, scaled($item, $cssVariableName));
+            }
+            @return $out;
+        } @else if $type == 'map' {
+            @if is-map-key-breakpoints($value) {
+                @if type-of(map-get($value, xs)) == 'map' {
+                    // Value is actually a list of properties, eg. { height: 20px, border-raduis: 10px }
+                    // Split into individual properties and scale them separately
+                    $out: ();
+                    $properties: ();
+
+                    @each $breakpoint, $item in $value {
+                        @each $property, $value in $item {
+                            $properties: map-set-deep($properties, $property $breakpoint, $value);
+                        }
+                    }
+
+                    @each $property, $item in $properties {
+                        $scaledItem: _responsive-scale($item, $cssVariableName);
+
+                        @each $breakpoint, $value in $scaledItem {
+                            $out: map-set-deep($out, $breakpoint $property, $value);
+                        }
+                    }
+
+                    @return $out;
+                } @else {
+                    @if $asObject {
+                        @return _responsive-scale($value, $cssVariableName);
+                    } @else {
+                        @return adaptive-value-to-string(scaled($value, $cssVariableName, true));
+                    }
+                }
+            } @else {
+                $out: ();
+
+                @each $key, $item in $value {
+                    $out: map-merge(
+                        $out,
+                        (
+                            $key: scaled($item, $cssVariableName),
+                        )
+                    );
+                }
+
+                @return $out;
+            }
+        } @else if $type == 'number' {
+            $unit: unit($value);
+            $unitless-value: strip-unit($value);
+
+            @if $unitless-value == 0 {
+                @return $value;
+            } @else {
+                @if $unit == 'px' {
+                    @return calc(var(#{$cssVariableName}-px) * #{$unitless-value});
+                } @else if $unit == 'rem' {
+                    @return calc(var(#{$cssVariableName}-rem) * #{$unitless-value});
+                    // } @else if $unit == '%' {
+                    //     @error '"scaled(#{ $value })" can\'t be used with percentage value';
+                } @else {
+                    @return $value;
+                }
+            }
+        } @else {
+            @return $value;
+        }
+    } @else {
+        @return $value;
+    }
+}

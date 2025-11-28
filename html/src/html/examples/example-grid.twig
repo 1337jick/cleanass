@@ -1,0 +1,151 @@
+{% from 'macros/icon.twig' import icon %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Grid example',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/configuration/layout/containers': 'Docs / Configuration / Layout / Containers',
+        'https://website-starter-docs.ab.videinfra.net/docs/configuration/layout/grid': 'Docs / Configuration / Layout / Grid',
+    },
+    config: [
+        'stylesheets/settings/_layout.scss',
+    ],
+    dependencies: [
+        'stylesheets/components/_container.scss',
+        'stylesheets/components/_grid.scss',
+    ],
+} %}
+
+
+{% block examplePageContent %}
+    <div class="pt-example">
+        <div class="container-h-example">
+
+            <h2 class="my-example leading-trim">
+                Media match
+            </h2>
+
+            <p class="my-example leading-trim">
+                Current matches for <code>@include media-breakpoint(...)</code>
+            </p>
+
+            <div class="is-hidden--hover my-example">
+                <p class="leading-trim">
+                    Input is to test that mobile keyboard doesn't affect layout
+                </p>
+
+                <input type="text" style="width: 100%">
+            </div>
+
+            <div class="media-preview">
+                <div class="media-preview__row">
+
+                    <div class="media-preview__row__item media-preview__row__item--main media-preview__row__item--xs"><b>xs</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--main media-preview__row__item--sm"><b>sm</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--main media-preview__row__item--md"><b>md</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--main media-preview__row__item--lg"><b>lg</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--main media-preview__row__item--xl"><b>xl</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--main media-preview__row__item--xxl"><b>xxl</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--main media-preview__row__item--xxxl"><b>xxxl</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--main media-preview__row__item--xxxxl"><b>xxxxl</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <div class="media-preview__row__item media-preview__row__item--1 media-preview__row__item--xs-down"><b>xs-down</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--7 media-preview__row__item--sm-up">  <b>sm-up</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <div class="media-preview__row__item media-preview__row__item--2 media-preview__row__item--sm-down"><b>sm-down</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--6 media-preview__row__item--md-up">  <b>md-up</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <div class="media-preview__row__item media-preview__row__item--3 media-preview__row__item--md-down"><b>md-down</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--5 media-preview__row__item--lg-up">  <b>lg-up</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <div class="media-preview__row__item media-preview__row__item--4 media-preview__row__item--lg-down"><b>lg-down</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--4 media-preview__row__item--xl-up">  <b>xl-up</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <div class="media-preview__row__item media-preview__row__item--5 media-preview__row__item--xl-down"><b>xl-down</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--3 media-preview__row__item--xxl-up">  <b>xxl-up</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <div class="media-preview__row__item media-preview__row__item--6 media-preview__row__item--xxl-down"><b>xxl-down</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--2 media-preview__row__item--xxxl-up">  <b>xxxl-up</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <div class="media-preview__row__item media-preview__row__item--7 media-preview__row__item--xxxl-down"><b>xxxl-down</b></div>
+                    <div class="media-preview__row__item media-preview__row__item--1 media-preview__row__item--xxxxl-up">  <b>xxxxl-up</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <!-- xxxl-down -->
+                    <div class="media-preview__row__item media-preview__row__item--8 media-preview__row__item--xxxxl-down"><b>xxxxl-down</b></div>
+
+                </div>
+                <div class="media-preview__row">
+
+                    <!-- xs-up -->
+                    <div class="media-preview__row__item media-preview__row__item--8 media-preview__row__item--xs-up"><b>xs-up</b></div>
+
+                </div>
+            </div>
+
+            <div class="group group--none my-example">
+                <div class="media-preview__portrait"><b>portrait</b></div>
+                <div class="media-preview__landscape"><b>landscape</b></div>
+            </div>
+
+            <h2 class="my-example pt-example leading-trim">
+                Hover / touch
+            </h2>
+
+            <p>
+                Classname <code class="inline">no-hover</code> or <code class="inline">has-hover</code> is added to the HTML element.
+            </p>
+
+            <div class="group group--none my-example">
+                <div class="media-preview__hover"><b>hover</b></div>
+                <div class="media-preview__touch"><b>touch</b></div>
+            </div>
+
+            <h2 class="my-example py-example leading-trim">
+                Grid
+            </h2>
+
+        </div>
+
+        <div class="grid-example" data-plugin="gridGenerator">
+
+        </div>
+
+        <br><br><br><br>
+
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-grid.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-grid.js") }}"></script>
+{% endblock %}

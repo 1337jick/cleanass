@@ -1,0 +1,19 @@
+/**
+ * UI themes
+ * Light theme is default
+ *
+ * @example
+ *     <p>Standard color text, light background, dark text</p>
+ *     <div class="ui-dark ui-background">
+ *         <p>Dark theme, light color text, dark background</p>
+ *     </div>
+ */
+
+/**
+ * Background color
+ */
+
+body,
+.ui-background {
+    background: color-use(background);
+}

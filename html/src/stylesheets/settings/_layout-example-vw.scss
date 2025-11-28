@@ -1,0 +1,153 @@
+/**
+ * Viewport unit based grid system
+ *
+ * Grid system settings
+ * All resolution styles cascade up from mobile to desktop
+ *
+ * @example
+ *   <div class="row">
+ *      <div class="col col--xs-6 col--sm-3 col--md-9 col--lg-12 col--xl-12">Column</div>
+ *      <div class="col col--xs-6 col--sm-3 col--md-9 col--lg-12 col--xl-12">Column</div>
+ *   </div>
+ *
+ * @example
+ *   <div class="row row--pad">
+ *      <div class="col col--xs-6 col--sm-3 col--md-9 col--lg-12 col--xl-12">Column with padding</div>
+ *      <div class="col col--xs-6 col--sm-3 col--md-9 col--lg-12 col--xl-12">Column with padding</div>
+ *   </div>
+ *
+ * @example
+ *   <div class="row">
+ *      <div class="col col--xs-6 col--sm-3 offset--sm-3 col--md-9 offset--md-3 col--lg-12 offset--lg-0">
+ *        Column with left offset
+ *      </div>
+ *   </div>
+ */
+
+$grid-columns: (
+    // Mobile portrait
+    xs: (
+        // Count
+        columns: 6,
+        // Full size, all column sum, must use number + unit
+        unit: 100vw,
+        // Spacing between columns
+        gutter: 0vw,
+    ),
+
+    // Mobile landscape, same as 'xs', no need to specify it
+    // sm: (
+    //     columns: 12,
+    //     unit: 100vw,
+    //     gutter: 0vw,
+    // ),
+
+    // Tablet portrait
+    md: (
+        columns: 12,
+        unit: 100vw,
+        gutter: 0vw,
+    ),
+
+    // Tablet landscape + small desktop
+    // We use UI scaling from md to xl, we shouldn't specify "lg"
+    // lg: (
+    //     columns: 12,
+    //     unit: 100vw,
+    //     gutter: 0vw,
+    // ),
+
+    // Large desktop, 1200+
+    // We use UI scaling from md to xl, we shouldn't specify "lg"
+    // xl: (
+    //     columns: 12,
+    //     unit: 100vw,
+    //     gutter: 0vw,
+    // ),
+
+    // Very large desktop, 1440+
+    // We set fixed pixel size so that each column is 60px, we can't use % since vw
+    // unit is used in other breakpoints
+    xxl: (
+        columns: 12,
+        unit: 1440px,
+        gutter: 0vw,
+    ),
+
+    // Extremely large desktop, 1920+
+    // We set fixed pixel size so that each column is 60px, we can't use % since vw
+    // unit is used in other breakpoints
+    // xxxl: (
+        // columns: 12,
+        // unit: 1440px,
+        // gutter: 0vw,
+    // )
+);
+
+/**
+ * For each container is generated ".container-NAME" classname, except
+ * for "default", for which ".container" classname is generated
+ *
+ * 'paddings' property uses 'padding' mixin and allows 'inherit' property value.
+ * For example 'xs: 0 inherit' will set only top and bottom paddings and 'xs: inherit 0'
+ * will set left and right paddings.
+ *
+ * @example
+ *   <div class="container"></div>
+ *   <div class="container container-footer"></div>
+ */
+
+$containers: (
+    'default': (
+        'max-widths': (
+            // sm: 480px,
+            // md: 720px,
+            // lg: 960px,
+            // xl: 1140px,
+            xxl: 1440px
+        ),
+
+        // It's prefered not to set any paddings on default and use
+        // modifier instead
+        'paddings': (
+            // xs: 0,
+            // sm: 0,
+            // md: 0,
+            // lg: 0,
+            // xl: 0
+        )
+    ),
+
+    // Generates 'container-h', a container with left and right paddings
+    // which has size of 1 column
+    'h': (
+        'max-widths': (
+            // sm: 480px,
+            // md: 720px,
+            // lg: 960px,
+            // xl: 1140px,
+            xxl: 1440px
+        ),
+        'paddings': (
+            xs:  inherit 0,
+            sm:  inherit 0,
+            md:  inherit 0,
+            lg:  inherit 0,
+            xl:  inherit 0,
+            xxl: inherit 0,
+        )
+    ),
+
+    // Generates 'container-v', a container with top and bottom paddings
+    // which has size of 1 column
+    'v': (
+        'paddings': (
+            xs:  10px inherit,
+            sm:  10px inherit,
+            md:  20px inherit,
+            lg:  20px inherit,
+            xl:  30px inherit,
+            xxl: 30px inherit,
+        )
+    ),
+);

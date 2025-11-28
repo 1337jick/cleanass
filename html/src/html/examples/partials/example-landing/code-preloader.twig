@@ -1,0 +1,13 @@
+{% raw %}
+{% block preloader %}
+    {{ parent() }}
+
+    {# Show preloader on page load #}
+    {% include "partials/preloader.twig" with {
+        preloader: {
+            visible: true,
+            pageTransition: false,
+        }
+    } %}
+{% endblock %}
+{% endraw %}

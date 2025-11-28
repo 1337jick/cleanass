@@ -1,0 +1,44 @@
+/**
+ * DevTools image size warning
+ */
+
+:where([data-natural-width], .dev-tools-ratio-placeholder) {
+    // This may affect layout
+    position: relative;
+}
+
+[data-natural-width]:before,
+.dev-tools-ratio-placeholder:before {
+    content: 'Natural: ' attr(data-natural-width) ' x ' attr(data-natural-height) '\ARendered: 'attr(data-width) ' x ' attr(data-height) '\ARatio: 'attr(data-ratio);
+    position: absolute;
+    z-index: 9999;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px;
+    background: #000;
+    color: #fff;
+    font: 12px/14px Arial;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: pre;
+}
+
+// Highlight as warning
+.dev-tools-ratio-too-large:before {
+    background: rgb(188, 148, 0);
+    content: 'IMAGE TOO LARGE!\A Natural: 'attr(data-natural-width) ' x ' attr(data-natural-height) '\ARendered: 'attr(data-width) ' x ' attr(data-height) '\ARatio: 'attr(data-ratio);
+}
+
+// Highlight as error
+.dev-tools-ratio-too-small:before {
+    background: rgb(206, 0, 0);
+    content: 'IMAGE TOO SMALL!\A Natural: 'attr(data-natural-width) ' x ' attr(data-natural-height) '\ARendered: 'attr(data-width) ' x ' attr(data-height) '\ARatio: 'attr(data-ratio);
+}
+
+// Highlight as error, placeholder size
+.dev-tools-ratio-placeholder:before {
+    background: rgb(206, 0, 0);
+    content: 'IMAGE PLACEHOLDER SIZE INVALID!\A Natural: 'attr(data-placeholder-natural-width) ' x ' attr(data-placeholder-natural-height) ' (' attr(data-placeholder-natural-ratio) ')\APlaceholder: 'attr(data-placeholder-width) ' x ' attr(data-placeholder-height) ' ('
+        attr(data-placeholder-ratio) ')';
+}

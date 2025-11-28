@@ -1,0 +1,178 @@
+{% from 'macros/video.twig' import video, backgroundVideo %}
+{% from 'macros/video-vimeo.twig' import videoVimeo, backgroundVideoVimeo %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Vimeo background video example',
+    themed: false,
+    dependencies: [
+        'html/macros/video.twig',
+        'html/macros/video-vimeo.twig',
+        'javascripts/components/video-auto-play.js',
+        'javascripts/components/iframe-size.js',
+    ],
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/video#video-macro': 'Docs / Components and plugins / Video macro',
+    },
+    links: [
+        { href: '#vimeo-inline', title: 'Vimeo inline' },
+        { href: '#native-inline', title: 'Native inline' },
+        { href: '#vimeo-background', title: 'Vimeo background' },
+        { href: '#native-background', title: 'Native background' },
+        { href: '#vimeo-background-top', title: 'Vimeo background (auto height)' },
+        { href: '#native-background-top', title: 'Native background (auto height)' },
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example pb-example">
+        <h1 class="h2 mb-example leading-trim" id="vimeo-inline">
+            Inline Vimeo video
+        </h1>
+        <p>
+            Iframe preserves aspect ratio.<br>
+            Note: Video controls (play / pause button) traps events and scrolling with mouse or touch won't work while cursor
+            is over the video.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-video/code-vimeo-inline.twig', {}) }}
+            </div>
+            <div class="example-preview">
+                {{ videoVimeo('https://player.vimeo.com/video/652425353', {
+                    width: 640,
+                    height: 360,
+                }) }}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="native-inline">
+            Inline native &lt;video&gt;
+        </h2>
+
+        <p>
+            Video preserves aspect ratio.
+        </p>
+
+        <div class="example-code-preview">
+            <div class="example-code">
+                {{ includeCodeFile('examples/partials/example-video/code-native-inline.twig', {}) }}
+            </div>
+            <div class="example-preview">
+                {{ video({
+                    mp4: 'https://vjs.zencdn.net/v/oceans.mp4',
+                }, {
+                    controls: true,
+                    width: 960,
+                    height: 400,
+                }) }}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="vimeo-background">
+            Background Vimeo video; cover whole screen
+        </h2>
+
+        <p>
+            Iframe covers whole screen and video is centered.<br>
+            Iframe is not interactive, mouse and touch events will work with regular page content as expected.
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-video/code-vimeo-background.twig', {}) }}
+
+        <p class="my-example leading-trim">With placeholder image which is shown until video loads</p>
+        {{ includeCodeFile('examples/partials/example-video/code-vimeo-background-placeholder.twig', {}) }}
+    </div>
+
+    <div class="ui-dark ui-background" style="position: relative; height: 100svh;">
+        {{ backgroundVideoVimeo('https://player.vimeo.com/video/652425353', {
+            width: 640,
+            height: 360,
+        }) }}
+    </div>
+
+    <div class="container-h-example pt-example-2 pb-example">
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="native-background">
+            Background native &lt;video&gt;; cover whole area
+        </h2>
+
+        <p>
+            Video covers whole area and video is centered.<br>
+            For autoplay to work on all devices requires components/video-auto-play.js
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-video/code-native-background.twig', {}) }}
+    </div>
+
+    <div class="ui-dark ui-background" style="position: relative; height: 100svh;">
+        {{ backgroundVideo({
+            mp4: 'https://vjs.zencdn.net/v/oceans.mp4',
+        }, {
+            width: 960,
+            height: 400,
+        }) }}
+    </div>
+
+    <div class="container-h-example pt-example-2 pb-example">
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="vimeo-background-top">
+            Background Vimeo video; position on top, auto height
+        </h2>
+
+        <p>
+            Iframe is 100% wide but keeps aspect ratio.<br>
+            Iframe is not interactive, mouse and touch events will work as expected.
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-video/code-vimeo-background-auto.twig', {}) }}
+    </div>
+
+    <div class="ui-dark ui-background" style="position: relative; height: 150svh;">
+        {{ backgroundVideoVimeo('https://player.vimeo.com/video/652425353', {
+            width: 640,
+            height: 360,
+            class: 'background background--top',
+        }) }}
+    </div>
+
+    <div class="container-h-example pt-example-2 pb-example">
+        <hr class="my-example-2">
+        <h2 class="h2 mt-example-2 mb-example" id="native-background-top">
+            Background native &lt;video&gt;; position on top, auto height
+        </h2>
+
+        <p>
+            Video is 100% wide but keeps aspect ratio.<br>
+            For autoplay to work on all devices requires components/video-auto-play.js
+        </p>
+
+        {{ includeCodeFile('examples/partials/example-video/code-native-background-auto.twig', {}) }}
+    </div>
+
+    <div class="ui-dark ui-background" style="position: relative; height: 150svh;">
+        {{ backgroundVideo({
+            mp4: 'https://vjs.zencdn.net/v/oceans.mp4',
+        }, {
+            width: 960,
+            height: 400,
+            class: 'background background--top',
+        }) }}
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-video.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-video.js") }}"></script>
+{% endblock %}

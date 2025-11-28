@@ -1,0 +1,53 @@
+<div
+    class="carousel carousel--md-up carousel--not-ready js-carousel-sync"
+    data-plugin="carousel"
+    data-carousel-enable-mq="md-up"
+    data-carousel-slides-per-view="1"
+    data-carousel-loop="true"
+    data-carousel-effects="loop fade"
+>
+    <div class="carousel__list">
+        <ul class="carousel__list__inner js-carousel-list">
+            {% for i in range(0, 3) %}
+                <li class="carousel__list__item js-carousel-item {% if not loop.first %}is-hidden--not-ready{% endif %}">
+                    {{ lazyPicture({
+                        'xs': {
+                            'src': asset('/assets/images/media/placeholder.webp'),
+                            'width': 960,
+                            'height': 600
+                        }
+                    }, {
+                        class: 'img-full',
+                    }) }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="is-hidden--no-js mt-example">
+        {{ button({
+            class: 'btn--primary js-carousel-prev',
+            text: 'Previous image',
+            element: 'span',
+            tabindex: false,
+        }) }}
+        {{ button({
+            class: 'btn--primary js-carousel-next',
+            text: 'Next image',
+            element: 'span',
+            tabindex: false,
+        }) }}
+    </div>
+
+    <div class="is-hidden--no-js mt-example">
+        <span class="js-carousel-counter">1</span> / 4
+    </div>
+
+    <div class="is-hidden--no-js mt-example">
+        {% for i in range(0, 3) %}
+            <a role="button" class="js-carousel-thumbnail {{ loop.first ? 'is-active' : '' }}">
+                Thumbnail {{ loop.index }}
+            </a>
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,39 @@
+// Design width and PDF page size
+$page-width: 1440px;
+$page-height: 1017px; // A4 ratio
+
+:root {
+    // Set CSS variables for page width / height
+    #{ --vw }: $page-width / 100;
+    #{ --vw100 }: $page-width;
+}
+
+@media print {
+    // Set page size and orientation
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    // Set width to design width
+    html,
+    body {
+        width: var(--vw100);
+        -webkit-print-color-adjust: exact;
+    }
+
+    // Overwrite, we don't need to offset content for PDFs
+    // because we don't have scrollbar there
+    .page-content {
+        margin-right: 0;
+    }
+}
+
+/**
+ * Section which covers whole page
+ */
+
+.section--pdf-page {
+    min-width: var(--vw100);
+    height: $page-height;
+}

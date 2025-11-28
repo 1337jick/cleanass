@@ -1,0 +1,21 @@
+{% raw %}
+{% from 'macros/modal.twig' import modal, endModal %}
+{% from 'macros/video-player.twig' import videoPlayer %}
+
+{{ modal({
+    id: 'video-modal',
+    label: 'videoPlayer in modal',
+    class: 'modal--full',
+}) }}
+
+    {{ videoPlayer('1084537', {
+        type: 'vimeo',
+        width: 640,
+        height: 360,
+        fullscreen: true,
+        size: 'cover',
+        autoplay: true,
+    }) }}
+
+{{ endModal() }}
+{% endraw %}

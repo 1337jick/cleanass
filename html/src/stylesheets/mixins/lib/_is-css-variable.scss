@@ -1,0 +1,18 @@
+/// Checks whether the value is a CSS variable
+///
+/// @property {string} $value - Value
+/// @returns {boolean} True if valid is CSS variable, otheriwse false
+/// @example
+///     is-css-variable(var(10px))
+///     // true
+///     is-css-variable('var(10px)')
+///     // true
+@function is-css-variable($value) {
+    @if type-of($value) == 'string' {
+        @if str-index($value, 'var(') != null {
+            @return true;
+        }
+    }
+
+    @return false;
+}

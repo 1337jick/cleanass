@@ -1,0 +1,51 @@
+<div
+    data-plugin="contentAnimation exampleGenerateItems"
+    data-content-animation-animations='{
+        "changeShow": {"name": "fadeIn"},
+        "changeHide": {"name": "fadeOut"},
+        "show": {"name": "fadeIn"},
+        "hide": {"name": "fadeOut"}
+    }'
+    data-content-animation-plugins="controller events counter"
+    data-content-animation-link-event="hover"
+    data-content-animation-link-hover-default="{{ (items|first).id }}"
+>
+    <div class="content-animation js-example-generate-items-list">
+        {% for item in items %}
+            <div
+                {# ID of the item #}
+                data-content-animation-item="{{ item.id }}"
+
+                {# Classname, only first item visible #}
+                class="{{ loop.first ? '' : 'is-hidden' }} ui-background"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                <p>
+                    Item index: {{ loop.index0 }}<br />
+                    {{ item.textShort }}
+                </p>
+            </div>
+        {% endfor %}
+
+        <script type="text/template" data-template-variable="item">
+            <div
+                data-content-animation-item="<%- item.id %>"
+                class="ui-background <%- item.visible ? '' : 'is-hidden' %>"
+                aria-hidden="<%- item.visible ? 'false' : 'true' %>"
+            >
+                <p>
+                    Generated item: <%- item.id %><br />
+                    Duis aliquip magna labore occaecat voluptate aliquip do magna.
+                </p>
+            </div>
+        </script>
+    </div>
+
+    {% include 'examples/partials/example-content-animation/navigation.twig' with { items: [] } %}
+
+    <br />
+    {{ button({
+        class: 'btn--primary js-example-generate-items',
+        text: 'Add new item',
+    }) }}
+</div>

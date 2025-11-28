@@ -1,0 +1,16 @@
+.cursor {
+    #{ --cursor-size }: scaled(10px);
+    #{ --cursor-z-index }: 1;
+    #{ --cursor-background }: color-use(text);
+
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: var(--cursor-z-index);
+    border-radius: 50%;
+    width: var(--cursor-size);
+    height: var(--cursor-size);
+    background: var(--cursor-background);
+    transition-property: opacity;
+    pointer-events: none;
+}

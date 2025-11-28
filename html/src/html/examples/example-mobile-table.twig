@@ -1,0 +1,151 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Mobile table implementation example',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/text/_table-mobile.scss',
+        'javascripts/components/table-mobile.js',
+    ],
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/table-mobile': 'Docs / Components and plugins / Mobile table',
+    },
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-mobile-table/code-plugin.twig', {}) }}
+            <div class="example-preview example-preview--no-label">
+                <p class="leading-trim">
+                    On mobile collapse table to fit into viewport, using <code>mobileTable</code> plugin
+                </p>
+            </div>
+        </div>
+
+        {#
+        Text content must be wrapped in an element with .text classname,
+        otherwise lists won't be styled
+        #}
+        <div data-plugin="mobileTable" class="text">
+
+            <h2>
+                Simple table
+            </h2>
+
+            <div class="example-preview">
+                <table>
+                    <tr>
+                        <th>Table heading</th>
+                        <th>Irure laboris</th>
+                        <th>Est officia</th>
+                        <th>Excepteur</th>
+                        <th>Tempor</th>
+                    </tr>
+                    <tr><td>Lorem consectetur</td><td>mollit non ex</td><td>nostrud consectetur</td><td>commodo et eiusmod</td><td>duis officia</td></tr>
+                    <tr><td>commodo</td><td>Cupidatat commodo</td><td>eiusmod aliquip ad</td><td>veniam ullamco tempor</td><td>anim amet exercitation</td></tr>
+                    <tr><td>Tempor sunt</td><td>aliqua adipisicing</td><td>irure ad consequat</td><td>officia sunt</td><td>ea ad commodo</td></tr>
+                </table>
+            </div>
+
+            <h2>
+                Simple table with multiple heading rows
+            </h2>
+
+            <div class="example-preview">
+                <table>
+                    <tr>
+                        <th colspan="3">Before</th>
+                        <th colspan="2">After</th>
+                    </tr>
+                    <tr>
+                        <th>Table heading</th>
+                        <th>Irure laboris</th>
+                        <th>Est officia</th>
+                        <th>Excepteur</th>
+                        <th>Tempor</th>
+                    </tr>
+                    <tr><td>Lorem consectetur</td><td>mollit non ex</td><td>nostrud consectetur</td><td>commodo et eiusmod</td><td>duis officia</td></tr>
+                    <tr><td>commodo</td><td>Cupidatat commodo</td><td>eiusmod aliquip ad</td><td>veniam ullamco tempor</td><td>anim amet exercitation</td></tr>
+                    <tr><td>Tempor sunt</td><td>aliqua adipisicing</td><td>irure ad consequat</td><td>officia sunt</td><td>ea ad commodo</td></tr>
+                </table>
+            </div>
+
+            <h2>
+                Simple table with multiple heading separate rows
+            </h2>
+
+            <div class="example-preview">
+                <table>
+                    <tr>
+                        <th>Heading A</th>
+                        <th>Heading B</th>
+                        <th>Heading C</th>
+                        <th>Heading D</th>
+                        <th>Heading E</th>
+                    </tr>
+                    <tr><td>Lorem consectetur</td><td>mollit non ex</td><td>nostrud consectetur</td><td>commodo et eiusmod</td><td>duis officia</td></tr>
+                    <tr><td>Tempor sunt</td><td>aliqua adipisicing</td><td>irure ad consequat</td><td>officia sunt</td><td>ea ad commodo</td></tr>
+
+                    <tr>
+                        <th>Heading F</th>
+                        <th>Heading G</th>
+                        <th>Heading H</th>
+                        <th>Heading I</th>
+                        <th>Heading J</th>
+                    </tr>
+                    <tr><td>commodo</td><td>Cupidatat commodo</td><td>eiusmod aliquip ad</td><td>veniam ullamco tempor</td><td>anim amet exercitation</td></tr>
+                    <tr><td>Tempor sunt</td><td>aliqua adipisicing</td><td>irure ad consequat</td><td>officia sunt</td><td>ea ad commodo</td></tr>
+                </table>
+            </div>
+
+            <h2>
+                Table with thead and tbody
+            </h2>
+
+            <div class="example-preview">
+                <table>
+                    <thead><tr>
+                        <th>Table heading</th>
+                        <th>Irure laboris</th>
+                        <th>Est officia</th>
+                        <th>Excepteur</th>
+                        <th></th>
+                    </tr></thead>
+                    <tbody>
+                        <tr><td>Lorem consectetur</td><td>mollit non ex</td><td>nostrud consectetur</td><td>commodo et eiusmod</td><td>duis officia</td></tr>
+                        <tr><td>commodo</td><td>Cupidatat commodo</td><td>eiusmod aliquip ad</td><td>veniam ullamco tempor</td><td>anim amet exercitation</td></tr>
+                        <tr><td>Tempor sunt</td><td>aliqua adipisicing</td><td>irure ad consequat</td><td></td><td>ea ad commodo</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>
+                Table with headings inside the body
+            </h2>
+
+            <div class="example-preview">
+                <table>
+                    <tr><th>Table heading</th><td>mollit non ex</td><td>nostrud consectetur</td><td>commodo et eiusmod</td><td>duis officia</td></tr>
+                    <tr><th>Table heading</th><td>Cupidatat commodo</td><td>eiusmod aliquip ad</td><td>veniam ullamco tempor</td><td>anim amet exercitation</td></tr>
+                    <tr><th>Table heading</th><td>aliqua adipisicing</td><td>irure ad consequat</td><td>officia sunt</td><td>ea ad commodo</td></tr>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-table-mobile.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-table-mobile.js") }}"></script>
+{% endblock %}
+

@@ -1,0 +1,273 @@
+@import 'mixins/helpers/scaled';
+@import 'mixins/lib/strip-unit';
+@import 'mixins/lib/is-css-variable';
+@import 'mixins/lib/is-calc';
+@import 'mixins/lib/str-to-number';
+@import 'mixins/lib/escape-selector';
+
+/*
+ * Grid generator mixins
+ */
+
+/**
+ * Grid row mixin
+ */
+@mixin grid-row() {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/**
+ * Mixin to generate paddings between grid columns
+ *
+ * @property {map} $grid-config Grid configuration
+ * @property {map|null} $namespaces Grid column and offset classnames
+ */
+@mixin grid-row-pad($grid-config, $namespaces: null) {
+    $col: if($namespaces and map-has-key($namespaces, column), map-get($namespaces, column), '.col');
+
+    margin-left: calc(var(--grid-gutter) * -0.5);
+    margin-right: calc(var(--grid-gutter) * -0.5);
+
+    > #{ $col } {
+        padding-left: calc(var(--grid-gutter) * 0.5);
+        padding-right: calc(var(--grid-gutter) * 0.5);
+    }
+}
+
+/**
+ * Generate grid alignment classnames
+ *
+ * @property {map} $grid-config Grid configuration
+ * @property {map|null} $namespaces Grid column and offset classnames
+ */
+@mixin grid-alignment($grid-config, $namespaces: null) {
+    $col: if($namespaces and map-has-key($namespaces, column), map-get($namespaces, column), '.col');
+
+    @each $breakpoint, $config in $grid-config {
+        @include media-breakpoint('#{$breakpoint}-up') {
+            // Horizontal alignment, for .row
+            &--start-#{$breakpoint} {
+                justify-content: flex-start;
+            }
+            &--center-#{$breakpoint} {
+                justify-content: center;
+            }
+            &--end-#{$breakpoint} {
+                justify-content: flex-end;
+            }
+
+            // Vertical alignment, for .row
+            &--top-#{$breakpoint} {
+                align-items: flex-start;
+            }
+            &--middle-#{$breakpoint} {
+                align-items: center;
+            }
+            &--bottom-#{$breakpoint} {
+                align-items: flex-end;
+            }
+
+            // Spacing, for .row
+            &--around-#{$breakpoint} {
+                justify-content: space-around;
+            }
+            &--between-#{$breakpoint} {
+                justify-content: space-between;
+            }
+
+            // Order, for .col
+            #{ $col }--order-first-#{$breakpoint} {
+                order: -1;
+            }
+            #{ $col }--order-normal-#{$breakpoint} {
+                order: 0;
+            }
+            #{ $col }--order-last-#{$breakpoint} {
+                order: 1;
+            }
+        }
+    }
+}
+
+/**
+ * Mixin to generate column classnames for each resolutions
+ *
+ * @property {map} $grid-config Grid column configuration
+ * @property {map|null} $namespaces Grid column and offset classnames
+ */
+@mixin grid-columns($grid-config, $namespaces: null) {
+    $col: if($namespaces and map-has-key($namespaces, column), map-get($namespaces, column), '.col');
+
+    #{ $col } {
+        flex: 1; // allow growing to accomodate all content, no specific size
+        max-width: 100%; // prevent overflowing
+    }
+
+    @each $breakpoint, $config in $grid-config {
+        @include media-breakpoint('#{$breakpoint}-up') {
+            @include grid-columns-breakpoint($config, $breakpoint, $namespaces);
+        }
+    }
+}
+
+@mixin grid-columns-breakpoint($config, $breakpoint, $namespaces: null) {
+    $col: if($namespaces and map-has-key($namespaces, column), map-get($namespaces, column), '.col');
+    $offset: if($namespaces and map-has-key($namespaces, offset), map-get($namespaces, offset), '.offset');
+
+    $columns: map-get($config, 'columns');
+    $unit: map-get($config, 'unit');
+
+    @if not $unit {
+        $unit: 100%;
+    } @else if unitless($unit) {
+        @error "Grid column width can't be without a unit \"#{ $unit }\", please add unit, eg. \"#{ $unit * 1% }\", \"#{ $unit * 1vw }\"";
+    }
+
+    @if $columns {
+        @for $i from 1 through $columns {
+            $width: $i / $columns * $unit;
+
+            #{ $col }--#{$breakpoint}-#{$i} {
+                @include grid-column($width);
+            }
+            #{ $offset }--#{$breakpoint}-#{$i} {
+                @include grid-offset($width);
+            }
+            // .height--#{$breakpoint}-#{$i} {
+            //     height: $width;
+            // }
+        }
+
+        #{ $col }--#{$breakpoint}-full {
+            @include grid-column(100%);
+        }
+        #{ $offset }--#{$breakpoint}-0 {
+            @include grid-offset(0);
+        }
+        // .height--#{$breakpoint}-auto {
+        //     height: auto;
+        // }
+    }
+
+    // Custom column widths
+    $custom: map-get($config, 'custom');
+
+    @if $custom and type-of($custom) == 'map' {
+        @each $name, $width in $custom {
+            #{ $col }--#{$breakpoint}-#{ escape-selector($name) } {
+                @include grid-column($width);
+            }
+            #{ $offset }--#{$breakpoint}-#{ escape-selector($name) } {
+                @include grid-offset($width);
+            }
+            // .height--#{$breakpoint}-#{$i} {
+            //     height: $width;
+            // }
+        }
+    }
+
+    // Column wihch takes as little space as needed
+    #{ $col }--#{$breakpoint}-auto {
+        @include grid-column-auto();
+    }
+
+    // Column fills all available space
+    #{ $col }--#{$breakpoint}-fill {
+        @include grid-column-fill();
+    }
+
+    // Column auto size
+    #{ $col }--#{$breakpoint}-fit {
+        @include grid-column-fit();
+    }
+}
+
+/**
+ * Fix for vw units 16.667 -> 16.66
+ * Needed to prevent columns inside the columns from wrapping
+ */
+
+@function grid-column-precision-fix($width) {
+    @if type-of($width) == 'number' and unit($width) == 'vw' {
+        $unit: ($width - $width + 1);
+        $width-str: '#{ $width }';
+        $dot-index: str-index($width-str, '.');
+
+        @if $dot-index and str-length($width-str) - $dot-index > 4 {
+            $width-str: str-slice($width-str, 1, $dot-index + 4);
+            @return str-to-number($width-str) * $unit;
+        } @else {
+            @return $width;
+        }
+    } @else {
+        @return $width;
+    }
+}
+
+/*
+ * 1. Fix for IE where paddings are not taken into account even with box-sizing
+ * 2. Fix for Firefox, if content is larger than grid item then grid element extends
+ */
+
+@mixin grid-column($width) {
+    $width-fixed: grid-column-precision-fix($width);
+
+    flex: 0 1 $width-fixed;
+    width: $width-fixed;
+}
+
+@mixin grid-offset($width) {
+    $width-fixed: grid-column-precision-fix($width);
+    margin-left: $width-fixed;
+}
+
+/**
+ * Grid column which takes as specific size
+ *
+ * @property {number} $width Column width
+ */
+@mixin grid-column-fixed($width) {
+    flex: 0 0 $width;
+    width: $width;
+}
+
+/**
+ * Grid column which takes as little space as necessery
+ *
+ * @property {number} $unit Grid unit, default `100%`
+ */
+@mixin grid-column-auto() {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+/**
+ * Grid column which takes all available space
+ *
+ * @property {number} $unit Grid unit, default `100%`
+ */
+@mixin grid-column-fill() {
+    flex: 1 1 auto;
+    width: auto;
+}
+
+/**
+ * Grid column which takes all available space
+ *
+ * @property {number} $unit Grid unit, default `100%`
+ */
+@mixin grid-column-fit() {
+    flex: 1;
+    width: auto;
+}
+
+/**
+ * Function which returns calculation of grid size
+ *
+ * @property {number} $column-count Column count
+ * @return {string} Calculation of grid size
+ */
+@function grid-size($column-count) {
+    @return unquote('calc(var(--grid-col) * #{$column-count} + var(--grid-gutter) * #{ $column-count - 1 })');
+}

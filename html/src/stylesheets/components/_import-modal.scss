@@ -1,0 +1,21 @@
+/**
+ * @page components/modal Modal styles
+ * @parent components
+ *
+ * @example
+ *      {{ modal({
+ *         id: 'example-modal-full',
+ *         label: 'Example modal',
+ *         class: 'modal--full',
+ *      }) }}
+ *         ...
+ *      {{ endModal() }}
+ */
+
+@import 'components/modal/base';
+@import 'components/modal/style-full';
+@import 'components/modal/style-side';
+@import 'components/modal/style-center';
+//@import 'components/modal/style-narrow';
+
+@import 'components/modal/link-transition';

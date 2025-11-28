@@ -1,0 +1,19 @@
+.example-section-animation-iframe {
+    $iframe-scale: 2;
+
+    border-radius: 5px;
+    border: 2px solid color-use(line);
+    overflow: hidden;
+
+    aspect-ratio: 1460/870;
+    max-height: 90svh;
+    width: 100%;
+
+    iframe {
+        aspect-ratio: 1460/870;
+        max-height: 90svh * $iframe-scale;
+        width: 100% * $iframe-scale;
+        transform: scale(#{ 1 / $iframe-scale });
+        transform-origin: 0 0;
+    }
+}

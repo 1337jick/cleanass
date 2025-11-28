@@ -1,0 +1,39 @@
+/**
+ * Modals positioned in the middle of the screen.
+ * Used for dialogs, forms, etc.
+ */
+
+.modal--center {
+    .modal__content-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /**
+     * Show / hide animation using fade-in / fade-out + scale
+     */
+    &.animation--modal-in,
+    &.animation--modal-out {
+        &,
+        .modal__background,
+        .modal__scroller {
+            @extend %transition;
+            transition-property: transform, opacity;
+            transition-duration: $duration-normal;
+            transition-timing-function: $easing-out;
+        }
+    }
+
+    &.animation--modal-in--inactive,
+    &.animation--modal-out--active {
+        .modal__background {
+            opacity: 0;
+        }
+        .modal__scroller {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+    }
+}

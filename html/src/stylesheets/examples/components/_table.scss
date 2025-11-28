@@ -1,0 +1,20 @@
+.example-table {
+    // Overwrite attributes
+    width: 100% !important;
+    border-collapse: collapse;
+
+    th {
+        // Overwrite attributes
+        border: 0;
+        text-align: left;
+        padding-bottom: 5px;
+        vertical-align: bottom;
+        color: color-use(heading);
+    }
+    td {
+        padding: 5px 0;
+        border: 0;
+        border-top: 1px solid color-use(line);
+        vertical-align: top;
+    }
+}

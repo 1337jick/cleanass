@@ -1,0 +1,26 @@
+{% raw %}
+{% from 'macros/video-player.twig' import videoPlayer %}
+
+<div
+    class="carousel carousel--not-ready"
+    data-plugin="carousel"
+    data-carousel-enable-mq="null"
+    data-carousel-effects="fade"
+>
+    <div class="carousel__list">
+        <ul class="carousel__list__inner js-carousel-list">
+            <li class="carousel__list__item js-carousel-item">
+                {{ videoPlayer('1084537', {
+                    type: 'vimeo',
+                    width: 640,
+                    height: 360,
+                    placeholder: { ... }
+                }) }}
+            </li>
+
+            ...
+
+        </ul>
+    </div>
+</div>
+{% endraw %}

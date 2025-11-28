@@ -1,0 +1,29 @@
+/**
+ * Tooltip animation to move + fade tooltip when it's shown / hidden
+ */
+
+.tooltip {
+    @extend %transition;
+    transition-property: visibility, opacity;
+    opacity: 0;
+    visibility: hidden;
+
+    &__animation {
+        @extend %transition;
+        transition-property: transform;
+        transform: translate(calc(var(--tooltip-animation-distance) * var(--tooltip-direction-x)), calc(var(--tooltip-animation-distance) * var(--tooltip-direction-y)));
+    }
+
+    .has-hover [data-plugin~='tooltip']:hover + &:not([data-side]),
+    .has-hover [data-plugin~='tooltip']:hover &:not([data-side]),
+    [data-plugin~='tooltip']:focus-visible + &:not([data-side]),
+    [data-plugin~='tooltip']:focus-visible &:not([data-side]),
+    &--visible {
+        opacity: 1;
+        visibility: visible;
+
+        .tooltip__animation {
+            transform: translate(0, 0);
+        }
+    }
+}

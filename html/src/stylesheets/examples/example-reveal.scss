@@ -1,0 +1,61 @@
+/*
+ * Example reveal styles
+ */
+
+@import 'imports';
+
+@import 'components/animations/base';
+@import 'components/animations/reveal';
+@import 'components/animations/title';
+@import 'components/animations/slide';
+@import 'components/animations/durations';
+
+@import 'mixins/lib/svg-to-data-url';
+
+/**
+ * Reset is used to show a button which will restart animation
+ */
+.example-reveal-reset {
+    display: block;
+    position: relative;
+    z-index: 999;
+    width: 100%;
+
+    &:before {
+        position: absolute;
+        right: 2px;
+        top: 2px;
+
+        content: '';
+        width: 30px;
+        height: 30px;
+
+        background: #999
+            svg-to-data-url(
+                '<svg fill="#FFFFFF" width="800px" height="800px" viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg"><path d="M960 0v213.333c411.627 0 746.667 334.934 746.667 746.667S1371.627 1706.667 960 1706.667 213.333 1371.733 213.333 960c0-197.013 78.4-382.507 213.334-520.747v254.08H640V106.667H53.333V320h191.04C88.64 494.08 0 720.96 0 960c0 529.28 430.613 960 960 960s960-430.72 960-960S1489.387 0 960 0" fill-rule="evenodd"/></svg>'
+            );
+        background-size: 16px 16px;
+        background-repeat: no-repeat;
+        background-position: center;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+        border-radius: 3px;
+
+        font-size: 1.2rem;
+        line-height: 1.2em;
+        letter-spacing: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        text-transform: none;
+        color: #fff;
+        cursor: pointer;
+
+        transition: background 0.2s ease;
+    }
+
+    &:hover:before {
+        background-color: #666;
+    }
+}
+
+.leading-trim > .example-reveal-reset:first-child:before {
+    top: calc(2px + (var(--lh) - 1em) - var(--fos, 0em));
+}

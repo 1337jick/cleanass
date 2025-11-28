@@ -1,0 +1,38 @@
+<div
+    class="carousel carousel--md-up carousel--not-ready"
+    data-plugin="carousel"
+    data-carousel-enable-mq="md-up"
+    data-carousel-breakpoints='{
+        "xs-up": { "slidesPerView": 1 },
+        "md-up": { "slidesPerView": 2 },
+        "xl-up": { "slidesPerView": 3 }
+    }'
+>
+    <div class="carousel__list">
+        <ul class="carousel__list__inner js-carousel-list">
+            {% for i in range(0, 5) %}
+                <li class="carousel__list__item js-carousel-item {% if not loop.first %}is-hidden--not-ready{% endif %}">
+                    <div class="example-carousel-box">
+                        <p class="text-nowrap">Hello world</p>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    {# If there is no JS, then navigation buttons are useless #}
+    <div class="is-hidden--no-js mt-example">
+        {{ button({
+            class: 'btn--primary js-carousel-prev',
+            text: 'Previous',
+            element: 'span',
+            tabindex: false,
+        }) }}
+        {{ button({
+            class: 'btn--primary js-carousel-next',
+            text: 'Next',
+            element: 'span',
+            tabindex: false,
+        }) }}
+    </div>
+</div>

@@ -1,0 +1,10 @@
+{% raw %}
+{{ button({
+    class: 'btn--primary',
+    download: true,
+    href: asset('/assets/images/media/example-images/stock-landscape@xxxl.webp'),
+    text: 'Download image',
+    'data-plugin': 'protectedLink',
+    'data-recaptcha3-key': google_captcha3_site_key,
+}) }}
+{% endraw %}

@@ -1,0 +1,42 @@
+@import 'mixins/helpers/leading-trim';
+
+/**
+ * Generic form error message
+ * Used to display server connection issues, etc.
+ *
+ * @example
+ *     <p class="error-message" role="alert">Error occured</p>
+ */
+
+.error-message {
+    color: color-use(error);
+}
+
+/**
+ * Input error label
+ * jQuery Validate uses .error class name
+ *
+ * @example
+ *     <label class="error">Please complete this field</label>
+ */
+
+label.error,
+div.error {
+    display: block;
+    // padding: ...;
+
+    // @extend %text--size-...;
+    color: color-use(error);
+
+    // Apply leading-trim because this element is also added by JS
+    @include leading-trim-base();
+}
+
+/**
+ * Input error border style
+ */
+
+.form-control--error input,
+.form-control--error textarea {
+    border-color: color-use(error);
+}

@@ -1,0 +1,209 @@
+@import 'mixins/helpers/color';
+
+/*
+ * Color Palette
+ *
+ * To apply color from design system use
+ *     color: color-use(cold-1);
+ *     color: color-use(warm-2);
+ *     color: color-use(green);
+ */
+
+$color-design-system: (
+    turquoise:           #25c2a0,
+    pink:                #a65db4,
+    white:               #ffffff,
+    black:               #18191a,
+    black-light:         #555555,
+    gray:                #666666,
+    gray-light:          #aaaaaa,
+
+    error:               #d9534f,
+);
+
+/*
+ * Color themes
+ *
+ * To apply theme specific color use:
+ *     background: color-use(background);
+ *     color: color-use(text);
+ *     color: color-use(heading);
+ *
+ * To apply color with opacity use opacity as second argument:
+ *     background: color-use(background, 0.2);
+ *     color: color-use(text), 0.2;
+ *     color: color-use(heading, 0.2);
+ *
+ * To apply color from nested object, color name must be a list, there are
+ * multiple ways of writing a list in SASS:
+ *     background: color-use((button primary background));
+ *     background: color-use((button, primary, background));
+ *     background: color-use(('button' 'primary' 'background'));
+ *     background: color-use(('button', 'primary', 'background'));
+ *     background: color-use((button primary background), 0.2);
+ */
+
+$color-themes: (
+    // "Light" theme
+    light: (
+        background:    color-use(white),
+        line:          color-use(black, 0.2),
+        small:         color-use(gray-light),
+        text:          color-use(gray),
+        heading:       color-use(black),
+        primary:       color-use(turquoise),
+        secondary:     color-use(pink),
+
+        // Button colors, used in components/button/_style-....scss
+        // We can use colors from $color-design-system and also colors from $color-themes
+        // for example: `color-use(white)` or `color-use(small)`
+        button: (
+            // Primary button colors
+            // .btn--primary
+            primary: (
+                text:                    color-use(background),
+                background:              color-use(primary),
+
+                hover-text:              color-use(primary),
+                hover-background:        color-use(background),
+
+                active-text:             color-use(background),
+                active-background:       color-use(heading),
+
+                disabled-text:           color-use(background),
+                disabled-background:     color-use(primary, 0.4),
+
+                active-hover-text:       color-use(heading),
+                active-hover-background: color-use(background),
+            ),
+
+            // Secondary button colors, in this example it doesn't have "active" styles
+            // .btn--secondary
+            secondary: (
+                text:                    color-use(background),
+                background:              color-use(secondary),
+
+                hover-text:              color-use(secondary),
+                hover-background:        color-use(background),
+
+                disabled-text:           color-use(background),
+                disabled-background:     color-use(secondary, 0.4),
+            ),
+
+            // Outline button colors
+            // .btn--outline
+            outline: (
+                text:                    color-use(heading),
+                background:              transparent,
+                border:                  color-use(heading, 0.15),
+
+                hover-text:              color-use(heading),
+                hover-background:        transparent,
+                hover-border:            color-use(heading),
+
+                disabled-text:           color-use(heading, 0.4),
+                disabled-background:     transparent,
+                disabled-border:         color-use(heading, 0.1),
+            ),
+
+            // Link + link with underline
+            link: (
+                text:                    color-use(primary),
+
+                hover-text:              color-use(heading),
+                hover-border:            color-use(heading),
+            ),
+            link-heading: (
+                text:                    color-use(heading),
+                border:                  color-use(heading, 0.15),
+
+                hover-text:              color-use(heading),
+                hover-border:            color-use(heading),
+            ),
+        ),
+
+        // Link colors, used in extends/_links.scss
+        link: (
+            // Default link colors, applied to all links
+            // To use: @extend %text--style-default;
+            default: (
+                normal:                  color-use(primary),
+                hover:                   color-use(heading),
+                active:                  color-use(heading),
+            ),
+
+            // Link which has same color as text by default
+            // To use: @extend %text--style-default;
+            text: (
+                normal:                  color-use(text),
+                hover:                   color-use(primary),
+                active:                  color-use(primary),
+            ),
+        ),
+    ),
+
+    // "Dark" theme
+    dark: (
+        background:    color-use(black),
+        line:          color-use(white, 0.2),
+        small:         color-use(gray),
+        text:          color-use(gray),
+        heading:       color-use(white),
+        primary:       color-use(turquoise),
+        secondary:     color-use(pink),
+
+        // Button colors, used in components/button/_style-....scss
+        // We only need to set them if they are different from default theme (light theme)
+        // If colors are using theme color names, not design system color names, then that color
+        // will be automatically applied from this theme, not from default theme, for example `color-use(heading)`
+        /*
+        button: (
+            // Primary button colors
+            primary: (
+                text:                    color-use(background),
+                background:              color-use(primary),
+
+                hover-text:              color-use(primary),
+                hover-background:        color-use(background),
+
+                active-text:             color-use(background),
+                active-background:       color-use(heading),
+
+                active-hover-text:       color-use(heading),
+                active-hover-background: color-use(background),
+            ),
+            // Secondary button colors, in this example it doesn't have "active" styles
+            secondary: (
+                text:                    color-use(background),
+                background:              color-use(secondary),
+
+                hover-text:              color-use(secondary),
+                hover-background:        color-use(background),
+            ),
+        ),
+        */
+
+        // Link colors, used in extends/_links.scss
+        // We only need to set them if they are different from default theme (light theme)
+        /*
+        link: (
+            default: (
+                normal:                  color-use(primary),
+                hover:                   color-use(heading),
+                active:                  color-use(heading),
+            )
+        ),
+        */
+    ),
+
+    // Print specific theme
+    print: (
+        background:   #ffffff,
+        line:         #666666,
+        small:        #666666,
+        text:         #000000,
+        heading:      #000000,
+        primary:      color-use(turquoise),
+        secondary:    #000000,
+    )
+);

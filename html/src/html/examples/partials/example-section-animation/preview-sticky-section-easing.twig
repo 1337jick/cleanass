@@ -1,0 +1,68 @@
+<section
+    class="section ui-background"
+    data-scroll-section
+>
+    <div class="sticky sticky--full-height js-toggle-sticky">
+        <div
+            class="sticky__layer sticky__layer--sticky"
+            data-scroll
+            data-scroll-sticky
+        >
+            <div
+                class="px-1 py-1" style="height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: stretch;"
+
+                data-plugin="parallax"
+                data-parallax-clamp="true"
+                data-parallax-measure-selector=".sticky"
+
+                data-parallax-20-0='{"transform": "translateY(-10svh)", "easing": "easeSectionInverse"}'
+                data-parallax-0-0='{"transform": "translateY(0svh)"}'
+
+                data-parallax-100-100='{"transform": "translateY(0svh)", "easing": "easeSection"}'
+                data-parallax-80-100='{"transform": "translateY(10svh)"}'
+            >
+                <div class="row row--pad">
+                    <div class="col col--xs-8 col--md-4 offset--xs-2 offset--md-1">
+
+                        {{ lazyPicture({
+                            xs: {
+                                src: asset('/assets/images/media/example-images/section-animation/background-dark-1.webp'),
+                                width: 760,
+                                height: 1560,
+                            },
+                            lg: {
+                                src: asset('/assets/images/media/example-images/section-animation/background-dark-1.webp'),
+                                width: 1460,
+                                height: 780,
+                            },
+                        }, {
+                            class: 'img-full',
+                            'img': {
+                                'data-plugin': 'parallax',
+                                'data-parallax-pattern': 'backgroundMove',
+                                'data-parallax-mobile-smooth': true,
+                            }
+                        }) }}
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sticky__layer js-toggle-sticky-layer">
+            <div class="px-1 py-1">
+                <div class="row row--pad">
+                    <div class="col col--xs-12 col--md-6 offset--md-6">
+                        {% for i in 1..15 %}
+                            <p class="leading-trim text-color-heading mb-1">
+                                Occaecat eu nisi quis occaecat exercitation Lorem quis consectetur culpa consectetur nulla in aute.
+                                Amet reprehenderit aliqua mollit do magna deserunt duis nostrud irure aliqua amet velit. Excepteur id in
+                                incididunt sunt ipsum et quis eiusmod duis qui aliqua cillum. Excepteur veniam incididunt enim nulla pariatur
+                                consectetur magna non mollit eu quis adipisicing eu.
+                            </p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

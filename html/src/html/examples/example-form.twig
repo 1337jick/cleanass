@@ -1,0 +1,766 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+
+{# In actual page should extend "layouts/form.twig" #}
+{% extends 'examples/layouts/example-form.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Form example',
+    themed: true,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/forms/form': 'Docs / Components and plugins / Forms / Form',
+    },
+    dependencies: [
+        'stylesheets/components/_import-form.scss',
+        'stylesheets/components/form/_base.scss',
+        'stylesheets/components/form/_control.scss',
+        'stylesheets/components/form/_group.scss',
+        'javascripts/components/form/ajax-form.js',
+        'javascripts/components/form/input-state.js',
+        'javascripts/components/form/input-honeypot.js',
+        'javascripts/components/form/input-textarea-event.js',
+        'javascripts/components/form/input-password.js',
+    ],
+    links: [
+        { href: '#inputs', title: 'Inputs' },
+        { href: '#password', title: 'Password' },
+        { href: '#mask', title: 'Mask' },
+        { href: '#range', title: 'Range' },
+        { href: '#utm', title: 'UTM Tags' },
+        { href: '#pathname', title: 'Pathname' },
+        { href: '#honeypot', title: 'Honeypot' },
+        { href: '#footer', title: 'Footer' },
+        { href: '#error', title: 'Error message from backend' },
+        { href: '#buttons', title: 'Radio / checkbox buttons' },
+        { href: '#example', title: 'Example' },
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <h2 {% if isFirstTheme %}id="form"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Form
+        </h2>
+
+        {{ includeCodeFile('examples/partials/example-form/code-form.twig', {
+            tooltips: [
+                {
+                    line: [4, 4],
+                    char: [5, 44],
+                    text: 'ajaxForm plugin request URL',
+                },
+                {
+                    line: [5, 5],
+                    char: [18, 26],
+                    text: 'AJAX plugin which automatically sends form data to the backend, add validation, etc.',
+                },
+                {
+                    line: [7, 16],
+                    char: [5, 85],
+                    text: 'Recaptcha configuration is defined in .env.local',
+                },
+            ],
+        }) }}
+
+        <h2 {% if isFirstTheme %}id="inputs"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Inputs
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-text.twig', {
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-text.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-text-not-float.twig', {
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-text-not-float.twig' %}
+            </div>
+        </div>
+
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-email.twig', {
+                highlight: [[7, 8]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-email.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-phone.twig', {
+                highlight: [[7, 7]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-phone.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-url.twig', {
+                highlight: [[7, 8]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-url.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-select.twig', {
+                highlight: [[2, 2], [8, 14]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-select.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-textarea.twig', {
+                highlight: [[2, 2]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-textarea.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-radio.twig', {
+                highlight: [[2, 2], [8, 8]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-radio.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-radio-checkmark.twig', {
+                highlight: [[2, 2], [8, 8]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-radio-checkmark.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-checkbox.twig', {
+                highlight: [[2, 2], [8, 8]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-checkbox.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- Password --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="password"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Password input
+        </h2>
+
+        {{ dependencies([
+            'javascripts/components/form/input-password.js',
+            'stylesheets/components/form/_control-password.scss',
+        ], getSourcePath()) }}
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-password.twig', {
+                highlight: [[7, 8]],
+                collapsed: false,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-password.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- Mask --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="mask"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Mask input
+        </h2>
+
+        <p class="leading-trim">
+            Mask input is using <a href="https://beholdr.github.io/maska/v2/" target="_blank">https://beholdr.github.io/maska/v2/</a> library.
+        </p>
+
+        {{ dependencies([
+            'javascripts/components/form/input-mask.js',
+        ], getSourcePath()) }}
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-mask.twig', {
+                highlight: [[5, 7]],
+                collapsed: false,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-mask.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- Range --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="range"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Range input
+        </h2>
+
+        {{ dependencies([
+            'javascripts/components/form/input-range.js',
+            'stylesheets/components/form/_control-range.scss',
+        ], getSourcePath()) }}
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-range.twig', {
+                collapsed: false,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-range.twig' %}
+            </div>
+        </div>
+
+        <h2 class="mt-example-2 mb-example leading-trim">
+            Range input single
+        </h2>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-range-single.twig', {
+                highlight: [4, 8, 10],
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-range-single.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- UTM --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="utm"{% endif %} class="mt-example-2 mb-example leading-trim">
+            UTM tags
+        </h2>
+
+        {{ dependencies([
+            'javascripts/components/form/utm-save.js',
+            'javascripts/components/form/utm-data.js',
+        ], getSourcePath()) }}
+
+        <p class="leading-trim">
+            Component for saving UTM tags and sending them to the backend.<br>
+            <code>utmSave</code> is installed in the site wrapper in order to save UTM tags regardless of what page the form is on.
+            <br><br>
+            This is a required feature and must be added to all contact / feedback forms.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-utm.twig', {
+                highlight: [[1, 1]],
+                collapsed: false,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-utm.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- Page pathname --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="pathname"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Page pathname
+        </h2>
+
+        {{ dependencies([
+            'javascripts/components/form/page-pathname.js',
+        ], getSourcePath()) }}
+
+        <p class="leading-trim">
+            Field component to send to backend from which page of the site the form was submitted from.
+            <br><br>
+            This is a required feature and must be added to all contact / feedback forms.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-pathname.twig', {
+                highlight: [[1, 1]],
+                collapsed: false,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-pathname.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- Honeypot --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="honeypot"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Honeypot input
+        </h2>
+
+        {{ dependencies([
+            'javascripts/components/form/input-honeypot.js',
+        ], getSourcePath()) }}
+
+        <p class="leading-trim">
+            Honeypot field is special field used to detect BOTS.<br>
+            Bots probably will try to fill this field because it looks like regular required field, backend will reject form submission if input is filled.<br>
+            For users we make this field invisible and keyboard inaccessible by using JS.<br>
+            JS plugin is called <code>inputBear</code> not <code>inputHoneypot</code> to prevent trigging any automated detection.
+        </p>
+        <p class="mt-example leading-trim">
+            Honeypot input name is <code>message</code> and label <code>Message</code> by default to look legitimate for bots, but won't be filled by browser autofill.
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-honeypot.twig', {
+                highlight: [[1, 1]],
+                collapsed: false,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-honeypot.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- Footer --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="footer"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Footer
+        </h2>
+
+        {{ dependencies([
+            'stylesheets/components/form/_footer.scss',
+        ], getSourcePath()) }}
+
+        <p class="leading-trim">
+            Footer usually has different paddings/margins than <code>form-group</code>
+        </p>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-footer.twig', {
+                highlight: [[1, 1]],
+                collapsed: false,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-footer.twig' %}
+            </div>
+        </div>
+
+
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="error"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Error message from backend
+        </h2>
+
+        {{ dependencies([
+            'stylesheets/components/form/_error.scss',
+        ], getSourcePath()) }}
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-error-from-server.twig', {
+                highlight: [[5, 5]],
+                collapsed: false,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-error-from-server.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- Radio / Checkboxes --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="buttons"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Regular buttons with radio / checkboxes
+        </h2>
+
+        {{ dependencies([
+            'stylesheets/components/form/_control-radio.scss',
+            'stylesheets/components/form/_control-checkbox.scss',
+        ], getSourcePath()) }}
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-checkbox-button.twig', {
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-checkbox-button.twig' %}
+            </div>
+        </div>
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form/code-radio-button.twig', {
+                highlight: [[5, 5], [20, 20], [23, 23]],
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form/preview-radio-button.twig' %}
+            </div>
+        </div>
+
+
+        {# --------------------------------------- Example --------------------------------------- #}
+        <hr class="my-example-2">
+        <h2 {% if isFirstTheme %}id="example"{% endif %} class="mt-example-2 mb-example leading-trim">
+            Example
+        </h2>
+
+        <div class="row row--pad">
+            <div class="col col--xs-6 col--md-6 col--xxl-4 offset--md-3 offset--xxl-4">
+
+                <div class="example-preview">
+                    <form
+                        {# @TODO Change to POST once backend is implemented #}
+                        method="GET"
+                        action="/assets/json/form-success.json"
+                        data-plugin="ajaxForm {% if recaptcha_source %}recaptcha{% endif %}"
+
+                        {# Captcha type and keys are defined in env.local #}
+                        data-recaptcha-type="{{ recaptcha_source }}"
+                        {% if recaptcha_source == 'google' %}
+                            data-recaptcha2-key="{{ google_captcha2_site_key }}"
+                            data-recaptcha3-key="{{ google_captcha3_site_key }}"
+                        {% elseif recaptcha_source == 'yandex' %}
+                            data-recaptcha-yandex-key="{{ yandex_smart_captcha_client_key }}"
+                        {% elseif recaptcha_source == 'cloudflare' or recaptcha_source == 'turnstile' %}
+                            data-recaptcha-cloudflare-key="{{ turnstile_site_key }}"
+                        {% endif %}
+                    >
+
+                        {# Placeholder for generic error message, eg. connection issues #}
+                        <div class="error-message js-form-error-message is-hidden" role="alert" aria-live="assertive"></div>
+
+                        {# Form controls #}
+                        <div class="js-form-content">
+                            {# Required input #}
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-first_name-' ~ loop.index,
+                                        name: 'first_name',
+                                        label: 'First name',
+                                        required: true,
+                                        maxlength: 50,
+                                        'data-msg-required': 'Custom error message for first name when it\'s empty',
+                                    }
+                                } only %}
+                            </div>
+
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-last_name-' ~ loop.index,
+                                        name: 'last_name',
+                                        label: 'Last name',
+                                        required: true,
+                                        maxlength: 50,
+                                    }
+                                } only %}
+                            </div>
+
+                            {# Email input #}
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-email-' ~ loop.index,
+                                        name: 'email',
+                                        label: 'E-mail',
+                                        required: true,
+                                        type: 'email',
+                                        maxlength: 50,
+                                    }
+                                } only %}
+                            </div>
+
+                            {# Phone number input #}
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-phone-' ~ loop.index,
+                                        name: 'phone',
+                                        label: 'Phone',
+                                        required: true,
+                                        type: 'tel',
+                                        error: 'Error message from server',
+                                        maxlength: 20,
+                                    }
+                                } only %}
+                            </div>
+
+                            {# URL input #}
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-url-' ~ loop.index,
+                                        name: 'url',
+                                        label: 'URL',
+                                        required: true,
+                                        type: 'url',
+                                        maxlength: 150,
+                                    }
+                                } only %}
+                            </div>
+
+                            {# ZIP code input #}
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-zip-' ~ loop.index,
+                                        name: 'zip',
+                                        label: 'ZIP code',
+                                        required: true,
+                                        type: 'text',
+                                        maxlength: 10,
+                                    }
+                                } only %}
+                            </div>
+
+                            <div class="form-group">
+                                {% include 'partials/form/select.twig' with {
+                                    input: {
+                                        id: 'example-form-select-' ~ loop.index,
+                                        name: 'topic',
+                                        label: 'Select a topic',
+                                        required: true,
+                                        options: [
+                                            { id: '', title: '' },
+                                            { id: 'topic', title: 'Topic' },
+                                            { id: 'topic-1', title: 'Topic-1' },
+                                            { id: 'topic-2', title: 'Topic-2' },
+                                            { id: 'topic-3', title: 'Topic-3' },
+                                        ]
+                                    }
+                                } %}
+                            </div>
+
+                            {# Text area input #}
+                            <div class="form-group">
+                                {% include 'partials/form/textarea.twig' with {
+                                    input: {
+                                        id: 'example-form-message-' ~ loop.index,
+                                        name: 'message',
+                                        required: true,
+                                        label: 'Message',
+                                    }
+                                } only %}
+                            </div>
+
+                            {# Input with minlength and custom error message #}
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-username-' ~ loop.index,
+                                        name: 'username',
+                                        label: 'Username',
+                                        required: true,
+                                        minlength: 5
+                                    }
+                                } only %}
+                            </div>
+
+                            {# Range input #}
+                            <div class="form-group">
+                                {% include 'partials/form/range.twig' with {
+                                    input: {
+                                        min: 0,
+                                        max: 100,
+                                        step: 5,
+                                        label: 'Price',
+                                        labelFrom: 'From',
+                                        labelTo: 'To',
+                                    },
+                                    value: {
+                                        from: 0,
+                                        to: 100
+                                    },
+                                } only %}
+                            </div>
+
+                            {# Password inputs #}
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-password-1-' ~ loop.index,
+                                        name: 'password',
+                                        label: 'Password',
+                                        required: true,
+                                        type: 'password',
+                                        maxlength: 15,
+                                    }
+                                } only %}
+                            </div>
+                            <div class="form-group">
+                                {% include 'partials/form/text.twig' with {
+                                    input: {
+                                        id: 'example-form-password-2-' ~ loop.index,
+                                        name: 'password',
+                                        label: 'Confirm password',
+                                        required: true,
+                                        type: 'password',
+                                        maxlength: 15,
+                                        'data-rule-equalto': '#example-form-password-1-' ~ loop.index
+                                    }
+                                } only %}
+                            </div>
+
+                            <div class="form-group">
+                                {% include 'partials/form/radio.twig' with {
+                                    input: {
+                                        label: 'Lorem',
+                                        name: 'example-form-radios',
+                                        value: 'lorem',
+                                    },
+                                    checked: true,
+                                } %}
+                                {% include 'partials/form/radio.twig' with {
+                                    input: {
+                                        label: 'Ipsum',
+                                        name: 'example-form-radios',
+                                        value: 'ipsum',
+                                    },
+                                    checked: false,
+                                } %}
+                            </div>
+
+                            {# Checkbox input #}
+                            <div class="form-group-large">
+                                {% include 'partials/form/checkbox.twig' with {
+                                    input: {
+                                        id: 'example-form-agreement-' ~ loop.index,
+                                        name: 'agreement',
+                                        required: true,
+                                        label: 'I agree <a href="#" target="_blank">to terms and conditions</a>',
+                                    }
+                                } %}
+                            </div>
+
+                            <div class="form-footer">
+                                {{ button({
+                                    element: 'button',
+                                    type: 'submit',
+                                    class: 'btn--primary',
+                                    text: 'Submit',
+                                }) }}
+                            </div>
+                        </div>
+
+                        <div class="is-hidden js-form-success">
+                            <h2 class="leading-trim">Success message title</h2>
+                            <p class="leading-trim">Sucess message text</p>
+                        </div>
+                    </form>
+                </div>
+
+                <h2 class="leading-trim">
+                    Using tabs component to show / hide content
+                </h2>
+
+                <div class="example-preview">
+
+                    {# Checkbox with tabs #}
+                    <div
+                        data-plugin="tabs"
+                        data-tabs-input-selector='#example-form-toggle-{{ loop.index }}'
+                        data-tabs-toggle-inputs="true"
+                    >
+                        {% include 'partials/form/checkbox.twig' with {
+                            input: {
+                                id: 'example-form-toggle-' ~ loop.index,
+                                name: 'toggle',
+                                required: true,
+                                label: 'I agree <a href="#" target="_blank">to terms and conditions</a>',
+                            }
+                        } %}
+
+                        <div class="tabs-contents">
+                            <div class="tabs-contents__content" data-tabs-content-id="unchecked" role="tabpanel" aria-hidden="false"></div>
+                            <div class="tabs-contents__content" data-tabs-content-id="checked" role="tabpanel" aria-hidden="true">
+                                <div>
+                                    <p class="leading-trim">
+                                        Content checkbox is checked
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h2 class="leading-trim">
+                    Using standard buttons with radio / checkboxes
+                </h2>
+
+                <div class="example-preview">
+
+                    <div class="group">
+                        {% for label in ['Checkbox 1', 'Checkbox 2', 'Checkbox 3'] %}
+                            {% set id = 'example-checkbox-' ~ random(999999) %}
+                            <input
+                                type="checkbox"
+                                name="{{ id }}"
+                                class="sr-only"
+                                id="{{ id }}"
+                            >
+
+                            {{ button({
+                                for: id,
+                                element: 'label',
+                                class: 'btn--primary',
+                                text: label
+                            }) }}
+                        {% endfor %}
+                    </div>
+
+                </div>
+                <div class="example-preview">
+
+                    <div class="group">
+                        {% set id = 'example-radio-' ~ random(999999) %}
+                        {% for label in ['Radio 1', 'Radio 2', 'Radio 3'] %}
+                            <input
+                                type="radio"
+                                name="{{ id }}"
+                                value="{{ loop.index }}"
+                                class="sr-only"
+                                id="{{ id }}-{{ loop.index }}"
+                                {% if loop.first %}checked{% endif %}
+                            >
+
+                            {{ button({
+                                for: id ~ '-' ~ loop.index,
+                                element: 'label',
+                                class: 'btn--primary',
+                                text: label
+                            }) }}
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-form.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-form.js") }}"></script>
+{% endblock %}

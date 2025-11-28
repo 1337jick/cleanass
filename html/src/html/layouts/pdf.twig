@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="{{ app.request.locale }}" class="has-hover no-js no-scroll-smooth">
+<head>
+    <meta charset="utf-8">
+
+    {# Mark JS as active, generally we don't need JS in PDFs #}
+    {#
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+    </script>
+    #}
+
+    {# Stylesheets #}
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="ui-light ui-background">
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    {# Javascripts #}
+    {# <script src="{{ asset("/assets/javascripts/shared.js") }}"></script> #}
+
+    {% block javascripts %}
+        {# <script src="{{ asset("/assets/javascripts/blank.js") }}"></script> #}
+    {% endblock %}
+</body>
+</html>

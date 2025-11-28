@@ -1,0 +1,15 @@
+/**
+ * Modifier class for cookie consent dialog with two buttons (accept and decline)
+ */
+
+.cookie-consent--full {
+    // Project related styles. Change if needed.
+    .cookie-consent__description {
+        padding-bottom: adaptive-value(
+            (
+                xs: 10px,
+                md: 20px,
+            )
+        );
+    }
+}

@@ -1,0 +1,437 @@
+{% from 'macros/button.twig' import button %}
+{% from 'macros/image.twig' import lazyPicture %}
+{% from 'macros/modal.twig' import modal, endModal %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Modal popup dialog example',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/modal/api': 'Docs / Components and plugins / Modal / Component',
+    },
+    dependencies: [
+        'html/macros/modal.twig',
+        'stylesheets/components/_import-modal.scss',
+        'javascripts/components/modal.js',
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        {# We duplicate links on top and bottom of the page #}
+        {# To do that we use "set" #}
+        {% set modalLinks %}
+            <p class="h2">
+                <code>class="modal--center"</code>
+            </p>
+
+
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-modal/code-center.twig') }}
+                <div class="example-preview">
+                    {{ button({
+                        class: 'btn--primary',
+                        text: 'Open centered modal',
+                        href: '#example-modal-center',
+                    }) }}
+                </div>
+            </div>
+
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-modal/code-center-preloader.twig', {
+                    highlight: [[6, 8]],
+                }) }}
+                <div class="example-preview">
+                    {{ button({
+                        class: 'btn--primary',
+                        text: 'Open modal with image preloader',
+                        href: '#example-modal-preload',
+                    }) }}
+                </div>
+            </div>
+
+
+            <p class="h2 mt-example">
+                <code>class="modal--full"</code>
+            </p>
+
+
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-modal/code-full.twig', {
+                    highlight: [[6, 7]],
+                }) }}
+                <div class="example-preview">
+                    <div class="group">
+                        {{ button({
+                            class: 'btn--primary',
+                            text: 'Full screen modal',
+                            href: '#example-modal-full',
+                        }) }}
+                        {{ button({
+                            class: 'btn--primary',
+                            text: 'Full screen modal with a lot of text',
+                            href: '#example-modal-large',
+                        }) }}
+                    </div>
+                </div>
+            </div>
+
+
+            <p class="h2 mt-example">
+                <code>class="modal--side"</code>
+            </p>
+
+
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-modal/code-side.twig', {
+                    highlight: [[6, 7]],
+                }) }}
+                <div class="example-preview">
+                    {{ button({
+                        class: 'btn--primary',
+                        text: 'Right side modal',
+                        href: '#example-modal-side',
+                    }) }}
+                </div>
+            </div>
+
+
+            <p class="h2 mt-example">
+                <code>class="modal--side modal--side--left"</code>
+            </p>
+
+
+            <div class="example-code-preview">
+                {{ includeCodeFile('examples/partials/example-modal/code-side-left.twig', {
+                    highlight: [[6, 7]],
+                }) }}
+                <div class="example-preview">
+                    {{ button({
+                        class: 'btn--primary',
+                        text: 'Left side modal',
+                        href: '#example-modal-side-left',
+                    }) }}
+                </div>
+            </div>
+        {% endset %}
+
+        <div id="page-top">
+            {{ modalLinks }}
+        </div>
+
+        <div class="example-modal-page-spacer"></div>
+
+        <div id="page-bottom">
+            {{ modalLinks }}
+        </div>
+    </div>
+{% endblock %}
+
+
+{# Modal content inside the modal block #}
+{% block modal %}
+    {# Visible modal on page load #}
+    {{ modal({
+        id: 'example-modal-visible',
+        label: 'Visible modal on page load',
+        class: 'modal--center',
+        visible: true
+    }) }}
+
+        <div class="container-h-example container-v-example">
+            <p>
+                Modal which is visible on page load
+            </p>
+
+            <div class="form-group">
+                {% include 'partials/form/text.twig' with {
+                    input: {
+                        name: 'first_name',
+                        label: 'Test for input focus',
+                        required: true,
+                        maxlength: 50,
+                    },
+                    value: '',
+                } only %}
+            </div>
+
+            <p class="mt-example">
+                <a href="#page-top">Link to main page top</a><br >
+                <a href="#page-bottom">Link to main page bottom</a>
+            </p>
+        </div>
+
+    {{ endModal() }}
+
+
+    {# Example modal with small text #}
+    {#{{ modal({
+        id: 'example-modal-small',
+        label: 'Example narrow modal with small text',
+        class: 'modal--narrow modal--center',
+    }) }}
+        <div class="container-h-example container-v-example">
+            Modal content<br><br>
+
+            {{ button({
+                class: 'btn--primary',
+                text: 'Full screen modal with a lot of text',
+                href: '#example-modal-large',
+            }) }}
+        </div>
+    {{ endModal() }}#}
+
+    {# Example of a centered modal #}
+    {{ modal({
+        id: 'example-modal-center',
+        label: 'Example centered modal',
+        class: 'modal--center',
+    }) }}
+        <div class="container-h-example container-v-example">
+            Modal content
+            <p>
+                Et nostrud est excepteur ad id. Qui Lorem qui aliqua ea anim laborum. Qui cillum cupidatat duis duis dolor. Non officia excepteur aliquip esse ullamco.
+                Reprehenderit exercitation sunt voluptate eu. Officia aute fugiat qui aliqua. Magna ea nostrud et minim aliquip. Officia incididunt occaecat aliquip exercitation dolore. Voluptate labore nulla laborum culpa est voluptate labore incididunt officia elit sint deserunt dolor ad.
+            </p>
+
+            <div class="form-group">
+                {% include 'partials/form/text.twig' with {
+                    input: {
+                        name: 'first_name',
+                        label: 'Test for input focus',
+                        required: true,
+                        maxlength: 50,
+                    },
+                    value: '',
+                } only %}
+            </div>
+
+            {{ button({
+                class: 'btn--primary mt-example',
+                text: 'Full screen modal with a lot of text',
+                href: '#example-modal-large',
+            }) }}
+
+            <p class="mt-example">
+                <a href="#page-top">Link to main page top</a><br >
+                <a href="#page-bottom">Link to main page bottom</a>
+            </p>
+        </div>
+    {{ endModal() }}
+
+    {# Example modal with preloader #}
+    {{ modal({
+        id: 'example-modal-preload',
+        label: 'Example modal with preloader',
+        class: 'modal--center',
+        preload: true,
+    }) }}
+
+        <div class="container-h-example container-v-example">
+            <p class="h5" role="heading" aria-level="2">
+                <span class="text-color-text">Lorem</span><br>
+                ipsum
+            </p>
+
+            {% for i in range(0, 10) %}
+                {{ lazyPicture({
+                    'xs': {
+                        'src': asset('/assets/images/media/placeholder.webp?_=' ~ i),
+                        'width': 960,
+                        'height': 600
+                    }
+                }, {
+                    'class': 'img-full my-example'
+                }) }}
+            {% endfor %}
+
+            <p class="mt-example">
+                <a href="#page-top">Link to main page top</a><br >
+                <a href="#page-bottom">Link to main page bottom</a>
+            </p>
+        </div>
+    {{ endModal() }}
+
+
+    {# Example of a fullscreen modal #}
+    {{ modal({
+        id: 'example-modal-full',
+        label: 'Full screen modal',
+        class: 'modal--full',
+    }) }}
+        <div class="container-h-example container-v-example">
+            <p class="h2" role="heading" aria-level="2">
+                <span class="text-color-text">Lorem</span><br>
+                ipsum
+            </p>
+
+            <p>
+                Et nostrud est excepteur ad id. Qui Lorem qui aliqua ea anim laborum. Qui cillum cupidatat duis duis dolor. Non officia excepteur aliquip esse ullamco.
+                Reprehenderit exercitation sunt voluptate eu. Officia aute fugiat qui aliqua. Magna ea nostrud et minim aliquip. Officia incididunt occaecat aliquip exercitation dolore. Voluptate labore nulla laborum culpa est voluptate labore incididunt officia elit sint deserunt dolor ad.
+                Enim proident Lorem excepteur cillum veniam elit et laboris Lorem mollit elit enim ut. Laborum Lorem pariatur nulla ea enim cupidatat in adipisicing eu occaecat ut sunt consectetur aliqua. Elit enim sit eiusmod excepteur laboris sunt quis reprehenderit proident consectetur. Quis pariatur velit ea sint ex. Enim nulla officia in non ullamco esse ut voluptate culpa consectetur sint dolor. Nulla dolore nostrud labore aute eu magna laboris sint.
+            </p>
+
+            <div class="form-group">
+                {% include 'partials/form/text.twig' with {
+                    input: {
+                        name: 'first_name',
+                        label: 'Test for input focus',
+                        required: true,
+                        maxlength: 50,
+                    },
+                    value: '',
+                } only %}
+            </div>
+
+            <p class="mt-example">
+                <a href="#page-top">Link to main page top</a><br >
+                <a href="#page-bottom">Link to main page bottom</a>
+            </p>
+        </div>
+    {{ endModal() }}
+
+
+    {# Example of a fullscreen modal with a lot of text #}
+    {{ modal({
+        id: 'example-modal-large',
+        label: 'Full screen modal with a lot of text',
+        class: 'modal--full',
+    }) }}
+        <div class="container-h-example container-v-example">
+            <p class="h5" role="heading" aria-level="2">
+                <span class="text-color-text">Lorem</span><br>
+                ipsum
+            </p>
+
+            <p>
+                Et nostrud est excepteur ad id. Qui Lorem qui aliqua ea anim laborum. Qui cillum cupidatat duis duis dolor. Non officia excepteur aliquip esse ullamco.
+                Reprehenderit exercitation sunt voluptate eu. Officia aute fugiat qui aliqua. Magna ea nostrud et minim aliquip. Officia incididunt occaecat aliquip exercitation dolore. Voluptate labore nulla laborum culpa est voluptate labore incididunt officia elit sint deserunt dolor ad.
+                Enim proident Lorem excepteur cillum veniam elit et laboris Lorem mollit elit enim ut. Laborum Lorem pariatur nulla ea enim cupidatat in adipisicing eu occaecat ut sunt consectetur aliqua. Elit enim sit eiusmod excepteur laboris sunt quis reprehenderit proident consectetur. Quis pariatur velit ea sint ex. Enim nulla officia in non ullamco esse ut voluptate culpa consectetur sint dolor. Nulla dolore nostrud labore aute eu magna laboris sint.
+                Qui exercitation culpa culpa elit. Culpa cupidatat in minim incididunt sunt esse. Lorem qui consectetur sunt labore.
+                Cillum duis ex pariatur cillum. Sint aliquip aute qui labore. Voluptate fugiat cupidatat non et cupidatat. Do adipisicing pariatur cupidatat aliqua elit aliqua duis eu minim esse Lorem.
+                Adipisicing commodo tempor aliqua ea. Occaecat occaecat officia ipsum et aliqua. Incididunt consequat deserunt irure ad qui officia voluptate commodo proident nulla dolore duis. Aute labore mollit laborum laboris aute minim labore laborum id Lorem mollit in. Ullamco veniam pariatur laborum magna consectetur nostrud officia elit. Velit esse aliqua ex ipsum aute minim culpa qui.
+                Aliqua dolore elit laborum do eiusmod eu occaecat nulla dolore dolor ut ut ex. Quis sunt ut magna cupidatat culpa velit laboris nisi velit sit. Voluptate esse ipsum aute ad mollit commodo occaecat magna ad voluptate proident. In consectetur ipsum duis proident nostrud sunt esse minim. Quis proident laborum est qui irure incididunt enim adipisicing ullamco officia commodo non ipsum amet.
+                Ipsum non et commodo dolor quis ex. Consectetur do mollit reprehenderit incididunt quis velit laboris. Incididunt sint labore consectetur ex officia id est ad et. Nisi id consequat dolor labore id sit aute dolore id enim quis consequat aliquip. Fugiat officia proident enim quis id ut non. Officia amet eiusmod aliqua pariatur aute consequat id aliquip Lorem.
+                Reprehenderit minim commodo veniam ex irure nulla tempor ad. Nulla nostrud amet labore tempor ea ullamco culpa officia do cillum ex ullamco. Cupidatat id duis cupidatat dolor ullamco esse ea labore. Consequat qui esse dolor veniam aliqua non esse adipisicing. Proident id sunt minim anim laborum culpa in. Velit proident labore nulla commodo in ullamco sunt.
+                Voluptate ullamco laborum nulla proident duis in nostrud consequat. Labore tempor qui occaecat adipisicing laboris sunt occaecat mollit. Est velit duis veniam enim excepteur. Nulla ipsum dolore anim Lorem culpa exercitation labore.
+                Voluptate velit magna dolor anim tempor qui exercitation ex consequat ullamco mollit. Velit non consequat nisi ad in cupidatat sunt do Lorem. Nisi dolor dolor et officia consectetur exercitation minim esse deserunt excepteur amet ex cupidatat. Proident esse proident adipisicing ex non laboris.
+                Quis dolore ea nostrud fugiat proident ipsum elit do veniam voluptate. Anim ex ex sunt proident quis. Officia ea dolore consequat esse consequat mollit. Aute do minim voluptate irure nostrud do laboris. Anim occaecat incididunt nisi et elit minim. Consequat nisi voluptate esse culpa amet cupidatat occaecat voluptate laborum ipsum do deserunt.
+                Amet proident pariatur laborum commodo officia ad nostrud exercitation cupidatat cillum voluptate aliqua. Culpa ut voluptate cillum nulla est non. Velit commodo ut laborum mollit laborum do duis Lorem consectetur proident labore ea culpa. Sit pariatur Lorem reprehenderit elit aliqua cillum et consectetur nisi aute fugiat proident in. Dolore adipisicing cupidatat dolore elit eiusmod aliquip. Ipsum laborum esse nulla ut dolore est cillum est Lorem in. Amet ad culpa sint nulla Lorem ullamco exercitation aliqua incididunt sint.
+                Nulla ea magna officia tempor. Minim consectetur nulla magna mollit dolore tempor velit ea sint ullamco eiusmod aliquip. Aute mollit excepteur est et mollit velit eiusmod ea culpa esse. Do ullamco consequat est exercitation. Aliquip do velit deserunt magna minim ipsum adipisicing qui velit ipsum.
+                Aliquip non ea id ea excepteur ad minim anim sunt qui Lorem mollit ad. Ad veniam et enim nulla. Ex eu eu laborum cillum irure reprehenderit non. Dolor ad elit deserunt fugiat.
+                Deserunt voluptate excepteur reprehenderit sit labore dolor dolor aute velit. Voluptate reprehenderit esse aute ex magna in in do magna in ipsum do in. Aliqua anim laborum qui tempor aliquip ipsum sit dolor. Cillum aliqua eiusmod occaecat veniam irure occaecat aute cillum minim quis officia aute. Sit consectetur pariatur nostrud excepteur proident amet Lorem excepteur consequat esse proident sint. Commodo esse proident ea cillum voluptate magna sit minim eu occaecat elit proident. Est sunt ipsum laboris pariatur fugiat voluptate nisi ut ex laboris irure velit excepteur.
+                Et deserunt officia Lorem sit minim deserunt labore laborum commodo minim esse amet. Velit do fugiat non magna exercitation est voluptate est. Duis tempor quis occaecat ex. Adipisicing officia dolore dolor nostrud elit qui laborum veniam quis consequat sint consequat deserunt. Excepteur laborum dolore ipsum ad consectetur aliqua. Nostrud aliquip dolore laboris ex nisi incididunt duis consectetur veniam minim.
+                Amet proident pariatur laborum commodo officia ad nostrud exercitation cupidatat cillum voluptate aliqua. Culpa ut voluptate cillum nulla est non. Velit commodo ut laborum mollit laborum do duis Lorem consectetur proident labore ea culpa. Sit pariatur Lorem reprehenderit elit aliqua cillum et consectetur nisi aute fugiat proident in. Dolore adipisicing cupidatat dolore elit eiusmod aliquip. Ipsum laborum esse nulla ut dolore est cillum est Lorem in. Amet ad culpa sint nulla Lorem ullamco exercitation aliqua incididunt sint.
+                Nulla ea magna officia tempor. Minim consectetur nulla magna mollit dolore tempor velit ea sint ullamco eiusmod aliquip. Aute mollit excepteur est et mollit velit eiusmod ea culpa esse. Do ullamco consequat est exercitation. Aliquip do velit deserunt magna minim ipsum adipisicing qui velit ipsum.
+                Aliquip non ea id ea excepteur ad minim anim sunt qui Lorem mollit ad. Ad veniam et enim nulla. Ex eu eu laborum cillum irure reprehenderit non. Dolor ad elit deserunt fugiat.
+                Deserunt voluptate excepteur reprehenderit sit labore dolor dolor aute velit. Voluptate reprehenderit esse aute ex magna in in do magna in ipsum do in. Aliqua anim laborum qui tempor aliquip ipsum sit dolor. Cillum aliqua eiusmod occaecat veniam irure occaecat aute cillum minim quis officia aute. Sit consectetur pariatur nostrud excepteur proident amet Lorem excepteur consequat esse proident sint. Commodo esse proident ea cillum voluptate magna sit minim eu occaecat elit proident. Est sunt ipsum laboris pariatur fugiat voluptate nisi ut ex laboris irure velit excepteur.
+                Et deserunt officia Lorem sit minim deserunt labore laborum commodo minim esse amet. Velit do fugiat non magna exercitation est voluptate est. Duis tempor quis occaecat ex. Adipisicing officia dolore dolor nostrud elit qui laborum veniam quis consequat sint consequat deserunt. Excepteur laborum dolore ipsum ad consectetur aliqua. Nostrud aliquip dolore laboris ex nisi incididunt duis consectetur veniam minim.
+            </p>
+
+            <div class="form-group">
+                {% include 'partials/form/text.twig' with {
+                    input: {
+                        name: 'first_name',
+                        label: 'Test for input focus',
+                        required: true,
+                        maxlength: 50,
+                    },
+                    value: '',
+                } only %}
+            </div>
+
+            <p class="mt-example">
+                <a href="#page-top">Link to main page top</a><br >
+                <a href="#page-bottom">Link to main page bottom</a>
+            </p>
+        </div>
+    {{ endModal() }}
+
+    {# Example of a side modal #}
+    {{ modal({
+        id: 'example-modal-side',
+        label: 'Right side modal',
+        class: 'modal--side',
+    }) }}
+        <div class="container-h-example container-v-example">
+            <p class="h2" role="heading" aria-level="2">
+                <span class="text-color-text">Lorem</span><br>
+                ipsum
+            </p>
+
+            <p>
+                Et nostrud est excepteur ad id. Qui Lorem qui aliqua ea anim laborum. Qui cillum cupidatat duis duis dolor. Non officia excepteur aliquip esse ullamco.
+                Reprehenderit exercitation sunt voluptate eu. Officia aute fugiat qui aliqua. Magna ea nostrud et minim aliquip. Officia incididunt occaecat aliquip exercitation dolore. Voluptate labore nulla laborum culpa est voluptate labore incididunt officia elit sint deserunt dolor ad.
+                Enim proident Lorem excepteur cillum veniam elit et laboris Lorem mollit elit enim ut. Laborum Lorem pariatur nulla ea enim cupidatat in adipisicing eu occaecat ut sunt consectetur aliqua. Elit enim sit eiusmod excepteur laboris sunt quis reprehenderit proident consectetur. Quis pariatur velit ea sint ex. Enim nulla officia in non ullamco esse ut voluptate culpa consectetur sint dolor. Nulla dolore nostrud labore aute eu magna laboris sint.
+            </p>
+
+            <div class="form-group">
+                {% include 'partials/form/text.twig' with {
+                    input: {
+                        name: 'first_name',
+                        label: 'Test for input focus',
+                        required: true,
+                        maxlength: 50,
+                    },
+                    value: '',
+                } only %}
+            </div>
+
+            <p class="mt-example">
+                <a href="#page-top">Link to main page top</a><br >
+                <a href="#page-bottom">Link to main page bottom</a>
+            </p>
+        </div>
+    {{ endModal() }}
+
+    {# Example of a side modal #}
+    {{ modal({
+        id: 'example-modal-side-left',
+        label: 'Left side modal',
+        class: 'modal--side modal--side--left',
+    }) }}
+        <div class="container-h-example container-v-example">
+            <p class="h2" role="heading" aria-level="2">
+                <span class="text-color-text">Lorem</span><br>
+                ipsum
+            </p>
+
+            <p>
+                Et nostrud est excepteur ad id. Qui Lorem qui aliqua ea anim laborum. Qui cillum cupidatat duis duis dolor. Non officia excepteur aliquip esse ullamco.
+                Reprehenderit exercitation sunt voluptate eu. Officia aute fugiat qui aliqua. Magna ea nostrud et minim aliquip. Officia incididunt occaecat aliquip exercitation dolore. Voluptate labore nulla laborum culpa est voluptate labore incididunt officia elit sint deserunt dolor ad.
+                Enim proident Lorem excepteur cillum veniam elit et laboris Lorem mollit elit enim ut. Laborum Lorem pariatur nulla ea enim cupidatat in adipisicing eu occaecat ut sunt consectetur aliqua. Elit enim sit eiusmod excepteur laboris sunt quis reprehenderit proident consectetur. Quis pariatur velit ea sint ex. Enim nulla officia in non ullamco esse ut voluptate culpa consectetur sint dolor. Nulla dolore nostrud labore aute eu magna laboris sint.
+            </p>
+
+            <div class="form-group">
+                {% include 'partials/form/text.twig' with {
+                    input: {
+                        name: 'first_name',
+                        label: 'Test for input focus',
+                        required: true,
+                        maxlength: 50,
+                    },
+                    value: '',
+                } only %}
+            </div>
+
+            <p class="mt-example">
+                <a href="#page-top">Link to main page top</a><br >
+                <a href="#page-bottom">Link to main page bottom</a>
+            </p>
+        </div>
+    {{ endModal() }}
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-modal.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-form.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    {# Only using form because we have form inputs inside the modals for testing #}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-form.js") }}"></script>
+{% endblock %}

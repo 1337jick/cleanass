@@ -1,0 +1,60 @@
+{% from 'macros/button.twig' import button %}
+
+{# Cookie consent dialog with two buttons (accept and decline) #}
+
+<dialog
+    open
+    aria-label="Cookie consent" aria-describedby="cookie-consent-description"
+    class="cookie-consent cookie-consent--full ui-dark"
+    data-plugin="cookieConsent"
+    id="cookie-consent"
+>
+    <div class="container-h cookie-consent__container ui-background">
+        <p id="cookie-consent-description" class="leading-trim cookie-consent__description">
+            This website uses cookies. Cookies collect information about site visits, help improve website
+            functionality and offer relevant content and ads. See our Cookie Policy for details.
+
+            {{ button({
+                class: 'btn--link btn--underline btn--link-heading',
+                href: '#',
+                label: 'Learn more about cookies',
+                text: 'Learn more',
+            }) }}
+        </p>
+        <div class="group group--nowrap">
+            <div>
+                <div class="group group--nowrap">
+                    {{ button({
+                        class: 'btn--primary js-cookie-consent-accept',
+                        text: 'Accept',
+                        label: 'Accept use of cookies',
+                    }) }}
+                    <span>
+                        I accept all cookies for this website.
+                    </span>
+                </div>
+            </div>
+            <div>
+                <div class="group group--nowrap">
+                    {{ button({
+                        class: 'btn--secondary js-cookie-consent-decline',
+                        text: 'Decline',
+                        label: 'Decline use of cookies',
+                    }) }}
+                    <span>
+                        I am aware that some cookies are required to use the website, but I do not accept cookies that collect information beyond that scope.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+{# Remove cookie consent element immediatelly if there is no server-side #}
+<script>
+    if ((document.cookie.indexOf('cookieConsentStatus=1') !== -1 || document.cookie.indexOf('cookieConsentStatus=0') !== -1) && document.querySelector('#cookie-consent')) {
+        document.querySelector('#cookie-consent').classList.add('is-hidden')
+    } else {
+        document.documentElement.classList.add('with-cookie-consent');
+    }
+</script>

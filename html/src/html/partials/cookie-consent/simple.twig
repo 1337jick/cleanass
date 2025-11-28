@@ -1,0 +1,39 @@
+{% from 'macros/button.twig' import button %}
+
+{# Cookie consent dialog with one button (accept) #}
+
+<dialog
+    open
+    aria-label="Cookie consent" aria-describedby="cookie-consent-description"
+    class="cookie-consent cookie-consent--simple ui-dark"
+    data-plugin="cookieConsent"
+    id="cookie-consent"
+>
+    <div class="container-h cookie-consent__container ui-background">
+        <p id="cookie-consent-description" class="cookie-consent__description leading-trim">
+            This website uses
+
+            {{ button({
+                class: 'btn--link btn--underline btn--link-heading',
+                href: '#',
+                label: 'Learn more about cookies',
+                text: 'cookies',
+            }) }}
+        </p>
+
+        {{ button({
+            class: 'btn--sm btn--primary js-cookie-consent-accept',
+            text: 'Accept',
+            label: 'Accept use of cookies',
+        }) }}
+    </div>
+</dialog>
+
+{# Remove cookie consent element immediatelly if there is no server-side #}
+<script>
+    if ((document.cookie.indexOf('cookieConsentStatus=1') !== -1 || document.cookie.indexOf('cookieConsentStatus=0') !== -1) && document.querySelector('#cookie-consent')) {
+        document.querySelector('#cookie-consent').classList.add('is-hidden')
+    } else {
+        document.documentElement.classList.add('with-cookie-consent');
+    }
+</script>

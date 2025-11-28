@@ -1,0 +1,25 @@
+<div
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "text"},
+        "changeHide": {"name": "fadeOut", "duration": "fast"}
+    }'
+    data-content-animation-plugins="controller events counter height"
+>
+    <div class="content-animation">
+        {% for item in items %}
+            <div
+                {# ID of the item #}
+                data-content-animation-item="{{ loop.index0 }}"
+
+                {# Classname, only first item visible #}
+                class="{{ loop.first ? '' : 'is-hidden' }}"
+                aria-hidden="{{ loop.first ? 'false' : 'true' }}"
+            >
+                <p>{{ item.text }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include 'examples/partials/example-content-animation/navigation.twig' with { items: items } %}
+</div>

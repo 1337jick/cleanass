@@ -1,0 +1,522 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Mobile scrollable',
+    themed: false,
+    dependencies: [
+        'stylesheets/components/_mobile-scrollable.scss',
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        {# Warning that example can be seen only on mobile #}
+        <p class="my-example is-hidden--sm-down example-error leading-trim">
+            Example can be seen only on mobile phones<br >
+            On tablet and desktop elements are unstyled.
+        </p>
+
+        <h2 class="leading-trim">
+            Scrollable list for mobile
+        </h2>
+
+        <p class="my-example leading-trim">
+            On mobile list is scrollable.<br >
+            On tablet and desktop there are NO styles or functionality applied.
+        </p>
+
+        <h2 class="h2 my-example leading-trim">
+            Inside the <code>container-h-example</code>
+        </h2>
+
+        {{ includeCodeFile('examples/partials/example-mobile-scrollable/code-container.twig') }}
+
+        <div class="my-example">
+
+            {# 1. For list add "mobile-scrollable" classname #}
+            <ul class="mobile-scrollable example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Ea sit aliqua aliquip ea ipsum culpa culpa anim aliqua ipsum magna qui laboris Lorem.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Occaecat Lorem minim anim sint magna ullamco esse laboris irure.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Aliquip nostrud ut in dolor do velit laboris fugiat exercitation nisi eiusmod dolor nisi cillum.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Eu esse magna voluptate do exercitation eu ipsum.</p>
+                </li>
+            </ul>
+
+        </div>
+
+        <hr >
+
+        <div class="my-example">
+
+            <h2 class="h3 my-example leading-trim">
+                Scrollable list for mobile with centered items
+            </h2>
+
+            <p class="my-example leading-trim">
+                Using <code>mobile-scrollable--center</code> modifier classname
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-mobile-scrollable/code-center.twig') }}
+
+            {# 1. For list add "mobile-scrollable" and "mobile-scrollable--center" classname #}
+            <ul class="mobile-scrollable mobile-scrollable--center example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Amet do cupidatat nulla eiusmod enim Lorem enim esse ut labore elit minim fugiat.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Nulla consectetur ullamco magna culpa eu veniam cillum occaecat.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Nostrud adipisicing ad reprehenderit occaecat culpa laborum aute eiusmod et ad incididunt occaecat officia.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Irure ullamco duis ullamco sunt consequat eu incididunt sit ullamco cillum officia.</p>
+                </li>
+            </ul>
+
+        </div>
+
+        <hr >
+
+        <div class="my-example">
+
+            <h2 class="h3 my-example leading-trim">
+                Scrollable list with custom side gap
+            </h2>
+
+            <p class="my-example leading-trim">
+                Using <code>--scrollable-side-gap: 30px;</code> CSS
+            </p>
+            <p class="my-example leading-trim">
+                Side gap adds padding between viewport and items.<br >
+                NOTE: <code>--scrollable-side-gap</code> must be set in CSS, don't set using inline styles.
+            </p>
+
+            {# 1. For list add "mobile-scrollable" classname #}
+            {# 2. Add `--scrollable-side-gap: ...;` property in CSS #}
+            <ul class="mobile-scrollable example-mobile-scrollable" style="--scrollable-side-gap: 20px;">
+                {# 3. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Aute dolor eu Lorem magna adipisicing excepteur.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Quis dolore magna elit duis.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Aliqua nostrud fugiat exercitation cillum.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Qui sint aliqua sint adipisicing in in laboris aliqua qui culpa.</p>
+                </li>
+            </ul>
+
+        </div>
+
+        <hr >
+
+        <div class="my-example">
+
+            <h2 class="h3 my-example leading-trim">
+                Scrollable list with auto width items
+            </h2>
+
+            <p class="my-example leading-trim">
+                Using <code>mobile-scrollable--auto</code> modifier classname
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-mobile-scrollable/code-auto.twig') }}
+
+            {# 1. For list add "mobile-scrollable" and "mobile-scrollable--auto" classname #}
+            <ul class="mobile-scrollable mobile-scrollable--auto example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item"><a href="#">Laborum commodo</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Nisi occaecat</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Culpa aute</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Eiusmod</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Laborum sunt</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Consectetur</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Aliquip sint</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Minim nostrud</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Qui ex anim</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Eiusmod duis</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Veniam sint</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Fugiat velit</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Lorem in</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Consequat</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Do pariatur</a></li>
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="pb-example">
+        <div class="container-h-example">
+            <hr >
+
+            <h2 class="h2 my-example leading-trim">
+                Not inside the <code>container-h-example</code>
+            </h2>
+            <p class="my-example leading-trim">
+                Example where <code>mobile-scrollable</code> is not inside the element with <code>container-h-example</code> classname
+            </p>
+        </div>
+
+        <div class="my-example">
+
+            {# 1. For list add "mobile-scrollable" classname #}
+            <ul class="mobile-scrollable example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Elit in voluptate fugiat tempor cupidatat pariatur.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Labore aliqua deserunt ullamco eiusmod est minim est labore ea excepteur nisi eu.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Quis voluptate ex sunt dolor officia veniam ut ut.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Ex irure et sunt amet dolor.</p>
+                </li>
+            </ul>
+
+        </div>
+        <div class="my-example">
+
+            {# 1. For list add "mobile-scrollable" and "mobile-scrollable--center" classname #}
+            <ul class="mobile-scrollable mobile-scrollable--center example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Using mobile-scrollable--center modifier classname</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Ut dolor veniam consectetur consequat sit aute labore commodo voluptate dolor.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Ut voluptate veniam mollit veniam sit fugiat.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Fugiat eu ad pariatur duis elit ullamco voluptate.</p>
+                </li>
+            </ul>
+
+        </div>
+        <div class="my-example">
+
+            {# 1. For list add "mobile-scrollable" classname #}
+            {# 2. Add `--scrollable-side-gap: ...;` property in CSS #}
+            <ul class="mobile-scrollable example-mobile-scrollable" style="--scrollable-side-gap: 20px;">
+                {# 3. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Using --scrollable-side-gap CSS</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Reprehenderit aute qui laboris qui eiusmod adipisicing deserunt veniam officia voluptate.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Tempor culpa fugiat ut eiusmod pariatur mollit elit adipisicing laboris anim minim duis sunt id.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Fugiat minim Lorem qui reprehenderit qui ea proident dolor anim velit dolor amet esse nisi.</p>
+                </li>
+            </ul>
+
+        </div>
+        <div class="my-example">
+
+            {# 1. For list add "mobile-scrollable" and "mobile-scrollable--auto" classname #}
+            <ul class="mobile-scrollable mobile-scrollable--auto example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item"><a href="#">Using mobile-scrollable--auto modifier classname</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Nisi occaecat</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Culpa aute</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Eiusmod</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Laborum sunt</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Consectetur</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Aliquip sint</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Minim nostrud</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Qui ex anim</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Eiusmod duis</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Veniam sint</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Fugiat velit</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Lorem in</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Consequat</a></li>
+                <li class="mobile-scrollable__item"><a href="#">Do pariatur</a></li>
+            </ul>
+
+        </div>
+    </div>
+
+    {# mobileScrollable plugin example #}
+    <div class="pb-example">
+        <div class="container-h-example">
+            <hr >
+
+            <h2 class="h1 my-example leading-trim">
+                JS plugin
+            </h2>
+
+            {{ dependencies([
+                'stylesheets/components/_mobile-scrollable.scss',
+                'javascripts/components/mobile-scrollable.js',
+            ], getSourcePath()) }}
+
+            <p class="my-example leading-trim">
+                <code>mobileScrollable</code> plugin allows to add Next / Previous buttons
+                and counter
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-mobile-scrollable/code-next-prev.twig', {
+                highlight: [[1,2], [7, 10], [13, 16], [19, 22]],
+            }) }}
+        </div>
+
+        <div
+            class="my-example"
+            data-plugin="mobileScrollable"
+        >
+
+            {# 1. For list add "mobile-scrollable" classname #}
+            <ul class="mobile-scrollable example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Elit in voluptate fugiat tempor cupidatat pariatur.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Labore aliqua deserunt ullamco eiusmod est minim est labore ea excepteur nisi eu.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Quis voluptate ex sunt dolor officia veniam ut ut.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Ex irure et sunt amet dolor.</p>
+                </li>
+            </ul>
+
+            <div class="group group--middle mt-example px-example">
+                {# Previous item button #}
+                {{ button({
+                    class: 'btn--primary js-mobile-scrollable-prev',
+                    text: 'Previous item',
+                }) }}
+
+                {# Counter #}
+                <p class="leading-trim">
+                    <span class="js-mobile-scrollable-counter">1</span>
+                    <span>/ 4</span>
+                </p>
+
+                {# Next item button #}
+                {{ button({
+                    class: 'btn--primary js-mobile-scrollable-next',
+                    text: 'Next item',
+                }) }}
+            </div>
+
+        </div>
+    </div>
+
+    {# mobileScrollable links example #}
+    <div class="pb-example">
+        <div class="container-h-example">
+            <hr >
+
+            {{ dependencies([
+                'stylesheets/components/_mobile-scrollable.scss',
+                'javascripts/components/mobile-scrollable.js',
+            ], getSourcePath()) }}
+
+            <p class="my-example leading-trim">
+                <code>mobileScrollable</code> plugin allows to add thumbnail links
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-mobile-scrollable/code-links.twig', {
+                highlight: [[7, 17]],
+            }) }}
+        </div>
+
+        <div
+            class="my-example"
+            data-plugin="mobileScrollable"
+        >
+
+            {# 1. For list add "mobile-scrollable" classname #}
+            <ul class="mobile-scrollable example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Elit in voluptate fugiat tempor cupidatat pariatur.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Labore aliqua deserunt ullamco eiusmod est minim est labore ea excepteur nisi eu.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Quis voluptate ex sunt dolor officia veniam ut ut.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Ex irure et sunt amet dolor.</p>
+                </li>
+            </ul>
+
+            <div class="group group--small group--middle mt-example px-example">
+                {{ button({
+                    class: 'btn--primary btn--square js-mobile-scrollable-link',
+                    text: '1',
+                }) }}
+                {{ button({
+                    class: 'btn--primary btn--square js-mobile-scrollable-link',
+                    text: '2',
+                }) }}
+                {{ button({
+                    class: 'btn--primary btn--square js-mobile-scrollable-link',
+                    text: '3',
+                }) }}
+                {{ button({
+                    class: 'btn--primary btn--square js-mobile-scrollable-link',
+                    text: '4',
+                }) }}
+            </div>
+
+        </div>
+    </div>
+
+    {# mobileScrollable + contentAnimation plugin example #}
+    <div class="pb-example">
+        <div class="container-h-example">
+            <hr >
+
+            {{ dependencies([
+                'stylesheets/components/_mobile-scrollable.scss',
+                'javascripts/components/mobile-scrollable.js',
+                'stylesheets/components/_content-animation.scss',
+                'javascripts/components/content-animation/index.js',
+            ], getSourcePath()) }}
+
+            <p class="my-example leading-trim">
+                <code>mobileScrollable</code> + <code>contentAnimation</code> JS plugin<br>
+                When mobile scrollable content changes automatically update content animation
+            </p>
+
+            {{ includeCodeFile('examples/partials/example-mobile-scrollable/code-content-animation.twig', {
+                highlight: [[2,2], [8, 19]],
+            }) }}
+        </div>
+
+        <div
+            class="my-example js-mobile-scrollable-controller"
+            data-plugin="mobileScrollable"
+        >
+
+            {# 1. For list add "mobile-scrollable" classname #}
+            <ul class="mobile-scrollable example-mobile-scrollable">
+                {# 2. Each of the items must have "mobile-scrollable__item" classname #}
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Elit in voluptate fugiat tempor cupidatat pariatur.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Labore aliqua deserunt ullamco eiusmod est minim est labore ea excepteur nisi eu.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Quis voluptate ex sunt dolor officia veniam ut ut.</p>
+                </li>
+                <li class="mobile-scrollable__item px-example py-example">
+                    <p>Ex irure et sunt amet dolor.</p>
+                </li>
+            </ul>
+
+            <div class="group group--middle mt-example px-example">
+                {# Previous item button #}
+                {{ button({
+                    class: 'btn--primary js-mobile-scrollable-prev',
+                    text: 'Previous item',
+                }) }}
+
+                {# Counter #}
+                <p class="leading-trim">
+                    <span class="js-mobile-scrollable-counter">1</span>
+                    <span>/ 4</span>
+                </p>
+
+                {# Next item button #}
+                {{ button({
+                    class: 'btn--primary js-mobile-scrollable-next',
+                    text: 'Next item',
+                }) }}
+            </div>
+
+            <div
+                class="px-example py-example"
+                data-plugin="contentAnimation"
+                data-content-animation-controller-selector=":root .js-mobile-scrollable-controller"
+                data-content-animation-animations='{
+                    "changeShow": {"name": "fadeIn"},
+                    "changeHide": {"name": "fadeOut"}
+                }'
+            >
+                <div class="content-animation">
+                    <div
+                        data-content-animation-item="0"
+                        class="ui-background is-hidden"
+                        aria-hidden="false"
+                    >
+                        <p>
+                            Occaecat do pariatur officia mollit ullamco labore aliquip cillum laboris sunt.
+                        </p>
+                    </div>
+                    <div
+                        data-content-animation-item="1"
+                        class="ui-background"
+                        aria-hidden="true"
+                    >
+                        <p>
+                            Nulla elit adipisicing deserunt anim ex voluptate aliqua laborum sint dolor elit commodo ipsum.
+                        </p>
+                    </div>
+                    <div
+                        data-content-animation-item="2"
+                        class="ui-background"
+                        aria-hidden="true"
+                    >
+                        <p>
+                            Culpa excepteur laboris aliquip labore non aliquip enim fugiat incididunt nisi cupidatat.
+                        </p>
+                    </div>
+                    <div
+                        data-content-animation-item="3"
+                        class="ui-background"
+                        aria-hidden="true"
+                    >
+                        <p>
+                            Ipsum aliqua amet nulla irure dolore nostrud cupidatat do cupidatat.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-content-animation.css") }}">
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-mobile-scrollable.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-mobile-scrollable.js") }}"></script>
+{% endblock %}

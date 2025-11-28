@@ -1,0 +1,28 @@
+<svg width="810" height="505" viewBox="0 0 810 505" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="example-plan-nav">
+<g id="Group 6">
+<path id="item-1" d="M168 45H47V238.5H197.5V167.5H168V45Z" fill="#D9D9D9"/>
+<path id="item-2" d="M282.5 45H168V167.5H282.5V45Z" fill="#D9D9D9"/>
+<path id="item-3" d="M401 45H282.5V167.5H314V188.5H401V45Z" fill="#D9D9D9"/>
+<path id="item-4" d="M512.5 45H401V188.5H477.5V168.5H512.5V45Z" fill="#D9D9D9"/>
+<path id="item-5" d="M636 45H512.5V168.5H636V45Z" fill="#D9D9D9"/>
+<path id="item-6" d="M763 45H636V168.5H592.5V259.5H763V45Z" fill="#D9D9D9"/>
+<path id="item-7" d="M468.5 324.5V461H592.5V324.5H468.5Z" fill="#D9D9D9"/>
+<path id="item-8" d="M385.5 461H468.5V324.5H385.5V461Z" fill="#D9D9D9"/>
+<path id="item-9" d="M352 460.5V324.5H198V332.5H173V460.5H352Z" fill="#D9D9D9"/>
+</g>
+<g id="Group 5">
+<path id="Vector 9" d="M168 45H47V238.5H197.5V167.5H168V45Z" stroke="black" stroke-width="10"/>
+<path id="Vector 10" d="M282.5 45H168V167.5H282.5V45Z" stroke="black" stroke-width="10"/>
+<path id="Vector 11" d="M401 45H282.5V167.5H314V188.5H401V45Z" stroke="black" stroke-width="10"/>
+<path id="Vector 12" d="M512.5 45H401V188.5H477.5V168.5H512.5V45Z" stroke="black" stroke-width="10"/>
+<path id="Vector 13" d="M636 45H512.5V168.5H636V45Z" stroke="black" stroke-width="10"/>
+<path id="Vector 14" d="M763 45H636V168.5H592.5V259.5H763V45Z" stroke="black" stroke-width="10"/>
+<path id="Vector 15" d="M763 259.5H592.5V461H763V259.5Z" stroke="black" stroke-width="10"/>
+<path id="Vector 16" d="M468.5 324.5V461H592.5V324.5H468.5Z" stroke="black" stroke-width="10"/>
+<path id="Vector 17" d="M385.5 461H468.5V324.5H385.5V461Z" stroke="black" stroke-width="10"/>
+<path id="Vector 18" d="M352 460.5V324.5H197.5V332.5H173V460.5H352Z" stroke="black" stroke-width="10"/>
+<path id="Vector 19" d="M197.5 238.5H47V460.5H173V333H197.5V238.5Z" stroke="black" stroke-width="10"/>
+</g>
+</g>
+</svg>

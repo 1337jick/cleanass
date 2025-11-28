@@ -1,0 +1,26 @@
+{# Global site tag (gtag.js) - Google Analytics #}
+{% if googleAnalyticsId|default(false) %}
+    {% set cookieConsentStatus = cookieConsentStatus|default(false) %}
+    {% set cookieConsentReceived = cookieConsentReceived|default(false) %}
+    {% set cookieConsentNeededForAnalytics = cookieConsentNeededForAnalytics is not defined ? true : cookieConsentNeededForAnalytics %}
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+
+        {% if cookieConsentNeededForAnalytics %}
+            {# Cookie consent is required for analytics #}
+            gtag('consent', 'default', {
+                'ad_user_data': '{{ cookieConsentReceived and cookieConsentStatus ? 'granted' : 'denied' }}',
+                'ad_personalization': '{{ cookieConsentReceived and cookieConsentStatus ? 'granted' : 'denied' }}',
+                'ad_storage': '{{ cookieConsentReceived and cookieConsentStatus ? 'granted' : 'denied' }}',
+                'analytics_storage': '{{ cookieConsentReceived and cookieConsentStatus ? 'granted' : 'denied' }}',
+                'wait_for_update': 500,
+            });
+        {% endif %}
+
+        gtag('js', new Date());
+        gtag('config', '{{ googleAnalyticsId }}');
+    </script>
+    <script src="https://www.googletagmanager.com/gtag/js?id={{ googleAnalyticsId }}" async></script>
+{% endif %}

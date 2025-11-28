@@ -1,0 +1,40 @@
+/**
+ * SVG icon
+ *
+ * @example
+ *     <svg class="icon"></svg>
+ */
+
+.icon {
+    @extend %transition;
+    transition-property: color, transform, opacity;
+    display: inline-block;
+    vertical-align: middle;
+
+    @if $with-scaled {
+        width: calc(var(--icon-width) * var(--scale-px));
+        height: calc(var(--icon-height) * var(--scale-px));
+    } @else {
+        width: var(--icon-width);
+        height: var(--icon-height);
+    }
+
+    // Icon should be fixed size, make sure it's not squeezed when in grid
+    // or a button
+    flex-shrink: 0;
+}
+
+/*
+ * In IE / Edge javascript event target could be SVG sprite element instead of a SVG which uses
+ * it. Almost none of JS libraries handle it properly, fix by disabling events on an icon
+ */
+
+a .icon,
+button .icon,
+.btn .icon {
+    pointer-events: none;
+
+    // Links already have transition for color, two transitions would
+    // create unwanted delay
+    transition: none;
+}

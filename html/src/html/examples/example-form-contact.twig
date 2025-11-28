@@ -1,0 +1,38 @@
+{% from 'macros/button.twig' import button %}
+{% from 'examples/macros/code.twig' import includeCodeFile %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+
+{# In actual page should extend "layouts/form.twig" #}
+{% extends 'examples/layouts/example-form.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Contact form example',
+    themed: false,
+    docs: {
+        'https://website-starter-docs.ab.videinfra.net/docs/components/forms/form': 'Docs / Components and plugins / Forms / Form',
+    },
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+
+        <div class="example-code-preview">
+            {{ includeCodeFile('examples/partials/example-form-contact/code.twig', {
+                collapsed: true,
+            }) }}
+            <div class="example-preview">
+                {% include 'examples/partials/example-form-contact/preview.twig' %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-form.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-form.js") }}"></script>
+{% endblock %}

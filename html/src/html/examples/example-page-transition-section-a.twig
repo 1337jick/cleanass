@@ -1,0 +1,53 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'examples/macros/dependencies.twig' import dependencies %}
+
+{% extends 'examples/layouts/example.twig' %}
+
+
+{% set examplePageConfig = {
+    title: 'Page transition Section example',
+    themed: false,
+    config: [
+        'javascripts/config/ajax-page-loader.js',
+    ],
+    dependencies: [
+        'stylesheets/components/_ajax-page-loader.scss',
+        'javascripts/components/ajax-page-loader/ajax-page-loader.js',
+    ],
+    links: [
+    ],
+} %}
+
+{% block examplePageContent %}
+    <div class="container-h-example container-v-example">
+        <p>
+            In this example there is an automatic transition when user scrolls to the bottom of the page.
+        </p>
+        <div style="height: 100svh;"></div>
+        <p>
+            In this example there is an automatic transition when user scrolls to the bottom of the page.
+        </p>
+    </div>
+
+    <div
+        class="ui-dark ui-background example-page-transition-section example-page-transition-section--previous js-section-previous"
+        data-plugin="transitionSection"
+        data-transition-section-url="/examples/example-page-transition-section-b"
+        data-transition-section-transition="section-next"
+    >
+        <div class="example-page-transition-section__image">
+        </div>
+        <h2 class="example-page-transition-section__title h1 leading-trim">
+            Section on page A
+        </h2>
+    </div>
+{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/examples/example-page-transition.css") }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script fetchpriority="low" src="{{ asset("/assets/javascripts/example/example-page-transition.js") }}"></script>
+{% endblock %}

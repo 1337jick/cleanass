@@ -1,0 +1,34 @@
+{% raw %}
+<div class="group">
+    {# Button 1 #}
+    <input
+        id="radio-button-1"
+        type="radio"
+        name="radio-button"
+        class="sr-only"
+    >
+
+    {{ button({
+        for: 'radio-button-1',
+        element: 'label',
+        class: 'btn--primary',
+        text: 'Radio 1',
+    }) }}
+
+    {# Button 2 #}
+    <input
+        id="radio-button-2"
+        type="radio"
+        name="radio-button"
+        class="sr-only"
+        selected
+    >
+
+    {{ button({
+        for: 'radio-button-2',
+        element: 'label',
+        class: 'btn--primary',
+        text: 'Radio 2',
+    }) }}
+</div>
+{% endraw %}

@@ -1,0 +1,19 @@
+{% raw %}
+<div
+    data-plugin="ajaxlist"
+    data-ajaxlist-endpoint="/assets/json/ajaxlist-example.json"
+    data-ajaxlist-endpoint-method="GET"
+>
+    ...
+
+    <h2 class="js-ajax-list-counter">
+        {# Server-side #}
+        Items: 4 / 100
+
+        {# Client-side #}
+        <script type="text/template">
+            Items: <%- offset %> / <%- total %>
+        </script>
+    </h2>
+</div>
+{% endraw %}

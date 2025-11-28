@@ -1,0 +1,83 @@
+{% set plans = [{
+    config: {
+        markers: {
+            class: 'plan-marker--apartment',
+        },
+        popovers: {
+            template: 'item-popover',
+            placement: 'left',
+        },
+    },
+    items: [
+        {
+            data: {
+                ref: '1',
+                title: 'A',
+                href: '#link-to-page-1',
+            },
+            markers: [
+                {
+                },
+            ],
+            tooltips: [
+                {
+                    title: 'Marker relative to `anchor`',
+                },
+                {
+                    anchor: 'anchor',
+                    title: 'This element is an `anchor`',
+                    visible: true,
+                    placement: 'right',
+                },
+            ],
+        },
+        {
+            data: {
+                ref: '2',
+                title: 'B',
+                href: '#link-to-page-2',
+            },
+            tooltips: [
+                {
+                    title: 'This element is a `hoverable`',
+                    visible: true,
+                    placement: 'right',
+                },
+            ],
+            popovers: [
+                {
+                },
+            ],
+        }
+    ]
+}] %}
+<div
+    class="plan"
+    data-plugin="plan"
+    data-plan-debug="true"
+    data-plan-plans="{{ plans|json_encode|escape('html_attr') }}"
+    style="--plan-ratio: 810/505;"
+>
+    <div class="plan__layer">
+        <div data-anchor="1" style="position: absolute; left: 20%; top: 20%; width: 80px; height: 80px; border: 2px dashed #aaaaaa; border-radius: 5px;"></div>
+        <a data-hoverable="2" style="position: absolute; left: 60%; top: 70%; width: 80px; height: 80px; background: #aaaaaa; border-radius: 5px;"></a>
+    </div>
+
+    {# Popover #}
+    <script type="text/template" data-template-name="item-popover" data-template-variable="item">
+        <div class="tooltip tooltip--popover <%- item.class %> <%- item.stateClass %>" role="tooltip">
+            <div class="tooltip__animation">
+                <span class="tooltip__triangle"></span>
+                <div class="tooltip__content">
+                    <h2 class="leading-trim">Popover #<%- item.title %></h2>
+                </div>
+            </div>
+        </div>
+    </script>
+
+    {# Output invisible links for SEO #}
+    {% include 'partials/plan/seo-links.twig' with {
+        plans: plans,
+        prefix: 'Item #',
+    } %}
+</div>

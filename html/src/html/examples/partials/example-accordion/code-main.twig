@@ -1,0 +1,50 @@
+{% raw %}
+<article
+    class="accordion"
+    data-plugin="accordion"
+>
+
+    {# Expanded item #}
+    <header class="accordion__heading">
+        <h3><a
+            role="button"
+            aria-controls="accordion-content-1" id="accordion-heading-1" href="#accordion-content-1"
+            aria-expanded="true"
+            class="is-active"
+        >
+            Accordion heading #1
+        </a></h3>
+    </header>
+    <div
+        role="region"
+        aria-labelledby="accordion-heading-1" id="accordion-content-1"
+        aria-hidden="false"
+        class="accordion__content is-active"
+    >
+        <div>
+            Accordion content #1
+        </div>
+    </div>
+
+    {# Collapsed item #}
+    <header class="accordion__heading">
+        <h3><a
+            role="button"
+            aria-controls="accordion-content-2" id="accordion-heading-2" href="#accordion-content-2"
+            aria-expanded="false"
+        >
+            Accordion heading #2
+        </a></h3>
+    </header>
+    <div
+        role="region"
+        aria-labelledby="accordion-heading-2" id="accordion-content-2"
+        aria-hidden="true"
+        class="accordion__content"
+    >
+        <div>
+            Accordion content #2
+        </div>
+    </div>
+</article>
+{% endraw %}

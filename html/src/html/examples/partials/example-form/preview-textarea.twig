@@ -1,0 +1,9 @@
+<div class="form-group">
+    {% include 'partials/form/textarea.twig' with {
+        input: {
+            name: 'message',
+            label: 'Message',
+            required: true,
+        }
+    } only %}
+</div>

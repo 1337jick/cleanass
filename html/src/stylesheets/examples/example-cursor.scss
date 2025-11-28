@@ -1,0 +1,43 @@
+/*
+ * Example cursor styles
+ */
+
+@import 'imports';
+@import 'components/background';
+@import 'components/carousel';
+@import 'components/sticky';
+@import 'components/sticky-slider';
+@import 'components/cursor/base';
+@import 'components/cursor/arrow';
+
+.example-cursor-box {
+    width: 100%;
+    height: 300px;
+}
+
+.example-cursor-full-screen {
+    position: relative;
+    height: 100svh;
+}
+
+.example-cursor-sticky-wrapper {
+    height: 200svh;
+}
+
+.example-cursor-sticky-slider {
+    position: relative;
+    border: 2px dashed color-use(primary);
+}
+
+.example-cursor-spot {
+    position: absolute;
+    left: 30%;
+    top: 30%;
+    width: 100px;
+    height: 100px;
+    border: 2px dashed color-use(primary);
+}
+
+.example-cursor-spot--2 {
+    left: 60%;
+}

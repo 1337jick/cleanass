@@ -1,0 +1,13 @@
+{% raw %}
+<form
+    {# @TODO Change to POST once backend is implemented #}
+    method="GET"
+    action="/assets/json/form-success.json"
+    data-plugin="ajaxForm recaptcha"
+
+    {# Captcha keys are defined in env.local #}
+    data-recaptcha-cloudflare-key="{{ turnstile_site_key }}"
+>
+    ...
+</form>
+{% endraw %}

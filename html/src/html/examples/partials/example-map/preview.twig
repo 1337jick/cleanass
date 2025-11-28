@@ -1,0 +1,48 @@
+{% set latitude = 40.761293 %}
+{% set longitude = -73.982294 %}
+
+<div
+    class="map"
+    data-plugin="googleMap"
+    data-google-map-zoom="15"
+    data-google-map-locations='{{ exampleMapLocations|json_encode|raw }}'
+>
+
+    {# Actual Google Map is rendered inside this element #}
+    <div class="js-map map__content"></div>
+
+    {# Zoom in / out buttons #}
+    <div class="map__nav group">
+        {{ button({
+            class: 'btn--primary btn--square js-map-zoom-out',
+            label: 'Zoom-out',
+            icon: {id: 'example-zoom-out', width: 24, height: 24},
+        }) }}
+        {{ button({
+            class: 'btn--primary btn--square js-map-zoom-in',
+            label: 'Zoom-in',
+            icon: {id: 'example-zoom-in', width: 24, height: 24},
+        }) }}
+    </div>
+
+    <div class="map__route">
+        {# Yandex #}
+        {#
+        {{ button({
+            class: 'btn--link',
+            label: 'Create route',
+            target: 'blank',
+            href: 'https://yandex.ru/maps/213/moscow/?ll=' ~ longitude ~ '%2C' ~ latitude ~ '&mode=routes&rtext=~' ~ latitude ~ '%2C' ~ longitude ~ '&rtt=auto&ruri=~&z=15',
+        }) }}
+        #}
+
+        {# Google #}
+        {{ button({
+            class: 'btn--link',
+            label: 'Create route',
+            target: 'blank',
+            href: 'https://www.google.com/maps?saddr=My+Location&daddr=' ~ latitude ~ ',' ~ longitude,
+        }) }}
+
+    </div>
+</div>

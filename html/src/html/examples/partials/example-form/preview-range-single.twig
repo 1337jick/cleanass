@@ -1,0 +1,13 @@
+<div class="form-group">
+    {% include 'partials/form/range.twig' with {
+        input: {
+            single: true,
+            min: 0,
+            max: 100,
+            step: 1,
+            label: 'Number of apples',
+            name: 'apples',
+        },
+        value: 20,
+    } only %}
+</div>

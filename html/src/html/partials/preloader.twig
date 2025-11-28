@@ -1,0 +1,65 @@
+{#
+Preloader
+
+@example Hidden preloader
+    {% include '.../preloader.twig' %}
+
+@example Visible preloader, use is preloader should be visible on page load
+    {% include '.../preloader.twig' with {'visible': true} %}
+
+@example Preloader with settings
+    {% include '.../preloader.twig' with {'visible': true, 'preloader': {'data-preloader-min-delay': 2000}} %}
+#}
+
+{% from 'macros/image.twig' import image %}
+{% from 'macros/html-attributes.twig' import htmlAttributes %}
+
+{% set preloader = {
+    class: '',
+    theme: 'ui-dark',
+    visible: false,
+    pageTransition: true,
+    'data-plugin': 'preloader',
+}|merge(preloader|default({})) %}
+
+{# HTML Attributes #}
+{% set preloaderAttrs = preloader|omit(['class', 'theme', 'visible', 'pageTransition']) %}
+
+<div
+    class="
+        preloader
+        {{ preloader.class }}
+        {% if not preloader.visible %}is-hidden{% endif %}
+        {{ preloader.pageTransition ? 'js-preloader-transition' : 'js-preloader' }}
+        is-hidden--print
+        is-hidden--no-js
+    "
+    {% if not preloader.visible %}
+        aria-hidden="true"
+    {% endif %}
+
+    {# Prevent search engines from including modal content in snippets #}
+    data-nosnippet
+
+    {{ htmlAttributes(preloaderAttrs) }}
+>
+    <div class="preloader__content {{ preloader.theme }} ui-background">
+
+        {# Preloader content #}
+        {{ image(asset('/assets/images/common/logo-white.svg'), {
+            'alt': title|default(''),
+        }) }}
+
+        {# This element is used to force Largest Contenful Paint onto this element #}
+        {% if preloader.visible %}
+            <p class="preloader__content__cover h1">
+                &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+            </p>
+        {% endif %}
+
+    </div>
+</div>

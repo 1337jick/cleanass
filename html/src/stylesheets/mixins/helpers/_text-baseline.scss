@@ -1,0 +1,7 @@
+@mixin text-baseline() {
+    padding-top: calc(round(up, var(--baseline-size, 1cap), 1rem) - var(--baseline-size, 1cap));
+}
+
+@mixin text-baseline-unset() {
+    padding-top: 0;
+}

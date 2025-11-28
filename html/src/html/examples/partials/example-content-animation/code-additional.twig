@@ -1,0 +1,27 @@
+{% raw %}
+{# Additional #}
+<div
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "title"},
+        "changeHide": {"name": "fadeOut", "duration": "fast"}
+    }'
+    data-content-animation-plugins="controller height"
+    data-content-animation-controller-selector=":root .js-example-content-animation-controller"
+>
+    ...
+</div>
+
+{# Main #}
+<div
+    data-plugin="contentAnimation"
+    data-content-animation-animations='{
+        "changeShow": {"name": "text"},
+        "changeHide": {"name": "fadeOut", "duration": "fast"}
+    }'
+    data-content-animation-plugins="controller events height counter"
+    class="js-example-content-animation-controller"
+>
+    ...
+</div>
+{% endraw %}

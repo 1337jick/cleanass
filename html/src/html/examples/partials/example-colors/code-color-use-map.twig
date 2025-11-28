@@ -1,0 +1,9 @@
+{% raw %}
+div {
+    border-color: color-use(button primary text);
+    border-color: color-use((button primary text));
+    border-color: color-use((button, primary, text));
+    border-color: color-use(('button', 'primary', 'text'));
+    border-color: color-use((button primary text), 0.25);
+}
+{% endraw %}

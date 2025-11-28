@@ -1,0 +1,60 @@
+/**
+ * Loader overlay if LoaderTransition is being used or modal preloading is used
+ * To perform animation during preloading use --progress CSS variable, which changes from 0 to 1
+ * @see html/src/javascripts/common/ajax-page-loader/transition.js
+ */
+
+.preloader {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100%;
+    z-index: $z-index-preloader;
+
+    &__content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+
+        // Centered content, if needed
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        // LCP element
+        &__cover {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            pointer-events: none;
+        }
+    }
+}
+
+.no-js .preloader {
+    display: none !important;
+}
+
+/**
+ * Preloader inside the modal
+ */
+
+.modal .preloader {
+    // Absolute position
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    // Below close button
+    z-index: $z-index-under-header;
+
+    // Content always inview
+    &__content {
+        position: sticky;
+        max-height: 100svh;
+    }
+}

@@ -1,0 +1,48 @@
+{% raw %}
+<div data-plugin="tabs">
+    {# Tablist aria label points to first tab #}
+    {# Headings / links require aria-controls, id or data-tabs-heading-id attributes #}
+    <div role="tablist" aria-labelledby="tab-1">
+        {{ button({
+            class: 'btn--primary is-active',
+            text: 'Tab 1',
+            role: 'tab',
+            'aria-controls': 'tab-1',
+            'aria-selected': true
+        }) }}
+        {{ button({
+            class: 'btn--primary',
+            text: 'Tab 2',
+            role: 'tab',
+            'aria-controls': 'tab-2',
+            'aria-selected': false
+        }) }}
+    </div>
+
+    <div class="tabs-contents">
+        {# First item is visible #}
+        <div
+            class="tabs-contents__content"
+            id="tab-1" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="false"
+        >
+
+            ...
+
+        </div>
+
+        {# All other items are hidden #}
+        <div
+            class="tabs-contents__content"
+            id="tab-2" {# Content requires id or data-tabs-content-id attribute #}
+            role="tabpanel"
+            aria-hidden="true"
+        >
+
+            ...
+
+        </div>
+    </div>
+</div>
+{% endraw %}

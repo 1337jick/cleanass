@@ -1,0 +1,197 @@
+/// Check whether map keys are breakpoint names
+///
+/// @param {map} $map - Map
+/// @returns {boolean} True if map keys are breakpooints, otherwise false
+/// @access private
+/// @example
+///     is-map-keys-breakpoints((xs: 10, xxxl: 20))
+///     // true
+/// @example
+///     is-map-keys-breakpoints((hello: world))
+///     // false
+@function is-map-keys-breakpoints($map) {
+    @if type-of($map) == 'map' {
+        @each $breakpoint, $value in $map {
+            @if not is-valid-media-breakpoint($breakpoint) {
+                @return false;
+            }
+        }
+
+        @return true;
+    } @else {
+        @return false;
+    }
+}
+
+/// In each $list pair of ($breakpoint: $value) replaces all values with 'inherit'
+/// except for one in $index position
+///
+/// 'inherit' value when used with 'margins' or 'paddings' mixin will not produce any output
+///
+/// @param {map} $list - Map of values for breakpoints
+/// @param {number} $index - Value index which to pick
+/// @param {string} $default [inherit] - Default value
+/// @returns {map}
+/// @example
+///     $spacer: (xs: 10px 11px 12px 13px, md: 20px 0);
+///     $spacer-top-only:    breakpoint-pick-css-nth($spacer, 1);
+///     // => (xs: 10px inherit inherit inherit, md: 20px inherit inherit inherit)
+///     @include margins($spacer-top-only);
+///
+/// @example
+///     $spacer: (xs: 10px 11px 12px 13px, md: 20px 0);
+///     $spacer-bottom-only: breakpoint-pick-css-nth($spacer, 3);
+///     // => (xs: inherit inherit 12px inherit, md: inherit inherit 20px inherit)
+///     @include paddings($spacer-bottom-only);
+@function breakpoint-pick-css-nth($list, $index, $default: inherit) {
+    @if is-map-keys-breakpoints($list) {
+        @if $default != null {
+            @each $breakpoint, $value in $list {
+                $value: set-nth($default $default $default $default, $index, css-nth($value, $index));
+                $list: map-merge(
+                    $list,
+                    (
+                        $breakpoint: $value,
+                    )
+                );
+            }
+        } @else {
+            @each $breakpoint, $value in $list {
+                $list: map-merge(
+                    $list,
+                    (
+                        $breakpoint: css-nth($value, $index),
+                    )
+                );
+            }
+        }
+    } @else {
+        @if $default != null {
+            $list: set-nth($default $default $default $default, $index, css-nth($list, $index));
+        } @else {
+            $list: css-nth($list, $index);
+        }
+    }
+
+    @return $list;
+}
+
+/// In each $list pair of ($breakpoint: $value) replaces all values with 'inherit'
+/// except for top (first) and bottom (third) properties
+///
+/// @param {map} $list - Map of values for breakpoints
+/// @param {string} $default [inherit] - Default value
+/// @returns {map}
+/// @example
+///     $spacer: (xs: 10px 11px 12px 13px, md: 20px 0);
+///     $spacer-top-bottom: breakpoint-pick-top-bottom($spacer); // => (xs: 10px inherit 12px inherit, md: 20px inherit 20px inherit)
+///     @include margins($spacer-top-bottom);
+@function breakpoint-pick-top-bottom($list, $default: inherit) {
+    @if is-map-keys-breakpoints($list) {
+        @return breakpoint-map-merge(breakpoint-pick-css-nth($list, 1, $default), breakpoint-pick-css-nth($list, 3, $default));
+    } @else {
+        $value: set-nth($default $default $default $default, 1, css-nth($list, 1));
+        $value: set-nth($value, 3, css-nth($list, 3));
+
+        @return $value;
+    }
+}
+
+/// In each $list pair of $breakpoint: $value replaces all values with 'inherit'
+/// except for right (second) and left (fourth) properties
+///
+/// @param {map} $list - Map of values for breakpoints
+/// @param {string} $default [inherit] - Default value
+/// @returns {map}
+/// @example
+///     $spacer: (xs: 10px 11px 12px 13px, md: 20px 0);
+///     $spacer-left-right: breakpoint-pick-top-bottom($spacer); // => (xs: inherit 11px inherit 13px, md: inherit 0 inherit 0)
+///     @include margins($spacer-left-right);
+@function breakpoint-pick-left-right($list, $default: inherit) {
+    @if is-map-keys-breakpoints($list) {
+        @return breakpoint-map-merge(breakpoint-pick-css-nth($list, 2, $default), breakpoint-pick-css-nth($list, 4, $default));
+    } @else {
+        $value: set-nth($default $default $default $default, 2, css-nth($list, 2));
+        $value: set-nth($value, 4, css-nth($list, 4));
+
+        @return $value;
+    }
+}
+
+/// Returns a map with each 'inherit' value removed
+///
+/// @param {map} $list - Map of values for breakpoints
+/// @returns {map}
+/// @example
+///     breakpoint-pick-remove-inherit((xs: 10, md: inherit, xxl: 20))
+///     // (xs: 10, xxl: 20)
+@function breakpoint-pick-remove-inherit($list) {
+    $output: ();
+
+    @if is-map-keys-breakpoints($list) {
+        @each $breakpoint, $value in $list {
+            @if $value != 'inherit' {
+                $output: map-merge(
+                    $output,
+                    (
+                        $breakpoint: $value,
+                    )
+                );
+            }
+        }
+    } @else {
+        // Not logical
+    }
+
+    @return $output;
+}
+
+/// In each $list pair of ($breakpoint: $value) merges all values skipping 'inherit' values
+///
+/// @param {map} $map-a - First map
+/// @param {map} $map-b - Second map
+/// @param {string} $placeholder - Placeholder value
+/// @returns {map} Merged map
+/// @example
+///     $map-a: (xs: 10px inherit 20px inherit,    md: 30px inherit);
+///     $map-b: (xs: 40px inherit inherit inherit, md: inherit 50px);
+///
+///     $list-result: breakpoint-map-merge($map-a, $map-b);
+///     // (xs: 40px inherit 20px inherit,          md: 30px 50px);
+@function breakpoint-map-merge($map-a, $map-b, $placeholder: inherit) {
+    $list-result: $map-a;
+
+    @each $breakpoint, $value-b in $map-b {
+        @if map-has-key($map-a, $breakpoint) {
+            $value-a: map-get($map-a, $breakpoint);
+            $value-result: $placeholder $placeholder $placeholder $placeholder;
+
+            @for $index from 1 through 4 {
+                $item: css-nth($value-b, $index);
+
+                @if $item == $placeholder {
+                    $item: css-nth($value-a, $index);
+                }
+                @if $item != $placeholder {
+                    $value-result: set-nth($value-result, $index, $item);
+                }
+            }
+
+            $list-result: map-merge(
+                $list-result,
+                (
+                    $breakpoint: $value-result,
+                )
+            );
+        } @else {
+            $list-result: map-merge(
+                $list-result,
+                (
+                    $breakpoint: $value-b,
+                )
+            );
+        }
+    }
+
+    @return $list-result;
+}

@@ -1,0 +1,51 @@
+/*
+ * Overwrite settings
+ *     - Disable UI scaling, PDF are not rendered correctly otherwise
+ *     - Don't output print styles, they affect PDF output
+ */
+
+$with-scaled: false;
+$with-print: false;
+
+/*
+ * Global + example PDF styles
+ */
+
+@import 'normalize-scss/sass/normalize/import-now';
+
+@import 'imports';
+
+@import 'mixins/components/grid';
+
+@import 'base/fonts';
+@import 'base/spacing';
+@import 'base/base';
+@import 'base/color';
+@import 'base/helpers';
+@import 'base/links';
+@import 'base/pdf';
+
+@import 'components/icons';
+@import 'components/import-text';
+
+@import 'components/themes';
+@import 'components/container';
+@import 'components/grid';
+@import 'components/utilities';
+@import 'components/hidden';
+@import 'components/group';
+@import 'components/section';
+
+.example-pdf {
+    // Layout
+    display: flex;
+    align-items: stretch;
+
+    &__side {
+        border-right: 1px solid color-use(line);
+        @include grid-column-fixed(25%);
+    }
+    &__content {
+        @include grid-column-fixed(75%);
+    }
+}

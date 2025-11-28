@@ -1,0 +1,34 @@
+{% set id = 'checkbox-button-' ~ random(999999) %}
+
+<div class="group">
+    {# Button 1 #}
+    <input
+        id="{{ id }}-1"
+        type="checkbox"
+        name="checkbox-button[]"
+        class="sr-only"
+    >
+
+    {{ button({
+        for: id ~ '-1',
+        element: 'label',
+        class: 'btn--primary',
+        text: 'Checkbox 1',
+    }) }}
+
+    {# Button 2 #}
+    <input
+        id="{{ id }}-2"
+        type="checkbox"
+        name="checkbox-button[]"
+        class="sr-only"
+        checked
+    >
+
+    {{ button({
+        for: id ~ '-2',
+        element: 'label',
+        class: 'btn--primary',
+        text: 'Checkbox 2',
+    }) }}
+</div>

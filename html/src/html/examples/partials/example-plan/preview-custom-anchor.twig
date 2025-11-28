@@ -1,0 +1,76 @@
+{% set plans = [
+    {
+        svg: '/assets/images/media/example-images/example-plan-small.svg',
+
+        config: {
+            markers: {
+                class: 'plan-marker--apartment',
+            },
+            popovers: {
+                template: 'apartment-popover',
+                anchor: 'corner',
+                placement: 'top-end',
+                arrow: false,
+            },
+        },
+
+        items: [
+            {
+                data: {
+                    ref: '1',
+                    title: '101',
+                    href: '#link-to-page-101',
+                    area: 96.5,
+                    price: 250000,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+            {
+                data: {
+                    ref: '2',
+                    title: '102',
+                    href: '#link-to-page-102',
+                    area: 70,
+                    price: 212000,
+                },
+                markers: [
+                    {},
+                ],
+                popovers: [
+                    {},
+                ],
+            },
+        ],
+    }
+] %}
+
+<div
+    class="plan"
+    data-plugin="plan"
+    data-plan-plans="{{ plans|json_encode|escape('html_attr') }}"
+    style="--plan-ratio: 260/218; width: 300px;"
+>
+    {# Popover #}
+    <script type="text/template" data-template-name="apartment-popover" data-template-variable="item">
+        <div class="tooltip tooltip--popover <%- item.class %> tooltip--popover-corner ui-dark" role="tooltip">
+            <div class="tooltip__animation">
+                <span class="tooltip__triangle"></span>
+                <div class="tooltip__content">
+                    <h2 class="leading-trim">№ <%- item.title %></h2>
+                    <p class="leading-trim">Area: <%- numberFormat(item.area, 1) %> m<sup>2</sup></p>
+                    <p class="leading-trim">Price: <%- numberFormat(item.price, 0) %> $</p>
+                </div>
+            </div>
+        </div>
+    </script>
+
+    <div
+        data-anchor="corner"
+        style="position: absolute; left: 0; bottom: 0; width: 5px; height: 5px; background: #25c2a0;"
+    ></div>
+</div>
