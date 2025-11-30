@@ -1,0 +1,44 @@
+{# SEO / Meta title and description #}
+{% set title = 'Example title' %}
+{% set description = 'Example description' %}
+
+{# Current page path, used for canonical. Remove this line if Symfony is used #}
+{% set currentPagePath = '/' %}
+
+{# Breadcrumbs #}
+{% set breadcrumbs = [
+    { title: 'Homepage', url: '/' },
+] %}
+
+
+{% set data = {
+    title: 'Вся правда о какашках-призраках',
+    category: 'Кака',
+    date: 'Ноя 28, 2025',
+    image: {
+        md: '/assets/images/media/blog/ghostpoop@md.webp',
+        xxl: '/assets/images/media/blog/ghostpoop@xxl.webp',
+        xxxl: '/assets/images/media/blog/ghostpoop@xxxl.webp',
+        width: 1400,
+        heiht: 1310
+    },
+
+} %}
+
+
+{% extends 'layouts/base.twig' %}
+
+{% block meta %}
+{% endblock %}
+
+{% block body %}
+
+    
+  
+{% endblock %}
+
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/landing.css") }}"/>
+{% endblock %}

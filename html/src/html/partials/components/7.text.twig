@@ -1,0 +1,16 @@
+{% from 'macros/image.twig' import lazyPicture %}
+
+{% set h1 = h1|default(false) %}
+{% set caption = caption|default('') %}
+<section
+    class="section section--no-overflow ui-background ui-dark text mx-auto px-1 pt-4"
+    data-scroll-section
+>
+
+
+        <p class="text-p1 leading-trim text-center">
+            {{text|raw}}
+        </p>
+
+    
+</section>

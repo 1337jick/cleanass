@@ -6,17 +6,35 @@
 
 // Font specific metrics, use https://seek-oss.github.io/capsize/
 // Windows reports different metrics than on Mac, Linux, Android or iOS
-$text-font-metrics-helvetica: (
+$text-font-metrics-futura: (
     win: (
-        capHeight: 700,
-        ascent: 864,
-        descent: 191,
+        capHeight: 754,
+        ascent: 820,
+        descent: 270,
         unitsPerEm: 1000,
     ),
     other: (
-        capHeight: 700,
-        ascent: 864,
-        descent: 191,
+        capHeight: 754,
+        ascent: 820,
+        descent: 270,
+        unitsPerEm: 1000,
+    ),
+
+    // Font metric values are specified for capital letters `cap` or lowercase letters `ex`
+    // This is needed for `text-baseline` class to work properly
+    text-box-edge: cap,
+);
+$text-font-metrics-inter: (
+    win: (
+        capHeight: 1490,
+        ascent: 1984,
+        descent: 494,
+        unitsPerEm: 1000,
+    ),
+    other: (
+        capHeight: 1490,
+        ascent: 1984,
+        descent: 494,
         unitsPerEm: 1000,
     ),
 
@@ -36,16 +54,16 @@ $text-font-metrics-helvetica: (
 $text-styles: (
     // Default text styles, applied to body
     default: (
-        font-family: ("Helvetica Neue", Helvetica, Arial, sans-serif),
-        font-weight: $regular,
-        leading-trim: $text-font-metrics-helvetica
+        font-family: ("FuturaNow", Helvetica, Arial, sans-serif),
+        font-weight: $bold,
+        leading-trim: $text-font-metrics-inter
     ),
 
     // Heading styles, applied to headings
     heading: (
-        font-family: ("Helvetica Neue", Helvetica, Arial, sans-serif),
-        font-weight: $bold,
-        leading-trim: $text-font-metrics-helvetica
+        font-family: ("FuturaNow", Helvetica, Arial, sans-serif),
+        font-weight: $black,
+        leading-trim: $text-font-metrics-futura
     ),
 
     // Code styles, used in examples, not actual website content
@@ -60,21 +78,21 @@ $text-styles: (
  * which we then can use in $text-sizes
  */
 
-$text-h1:           ( style: heading, font-size: 3.6rem,  line-height: 3.6rem,  letter-spacing: 0em );
-$text-h2:           ( style: heading, font-size: 2.4rem,  line-height: 2.4rem,  letter-spacing: 0em );
-$text-h3:           ( style: heading, font-size: 1.8rem,  line-height: 2.0rem,  letter-spacing: 0em );
-$text-h4:           ( style: heading, font-size: 1.6rem,  line-height: 1.8rem,  letter-spacing: 0em );
-$text-h5:           ( style: heading, font-size: 1.6rem,  line-height: 1.8rem,  letter-spacing: 0em );
+$text-h1:           ( style: heading, font-size: calc(min(15vw, 1600px * 0.15) / 1 * 1),  line-height: 1,  letter-spacing: 0.02em,text-transform: uppercase );
+$text-h2:           ( style: heading, font-size: calc(min(15vw, 1600px * 0.15) / 1 * 0.5),  line-height: 1.1,  letter-spacing: 0.02em, text-transform: uppercase );
+$text-h3:           ( style: heading, font-size: 4.8rem,  line-height: 1.1,  letter-spacing: 0.02em, text-transform: uppercase );
+$text-h4:           ( style: heading, font-size: 2.4rem,  line-height: 1.1,  letter-spacing: 0.02em,  text-transform: uppercase );
+$text-h5:           ( style: heading, font-size: 1.625rem,  line-height: 1.3,  letter-spacing: 0.02em,  text-transform: uppercase );
 
-$text-p1:           ( style: default, font-size: 2.1rem,  line-height: 3.0rem,  letter-spacing: 0em );
-$text-p2:           ( style: default, font-size: 1.6rem,  line-height: 2.2rem,  letter-spacing: 0em );
-$text-p3:           ( style: default, font-size: 1.4rem,  line-height: 1.8rem,  letter-spacing: 0em );
-$text-p4:           ( style: default, font-size: 1.2rem,  line-height: 1.6rem,  letter-spacing: 0em );
-$text-p5:           ( style: default, font-size: 1.0rem,  line-height: 1.4rem,  letter-spacing: 0em );
+$text-p1:           ( style: default, font-size: 1.8rem,  line-height: 2.8rem,  letter-spacing: 0em,  text-transform: none );
+$text-p2:           ( style: default, font-size: 1.6rem,  line-height: 2.2rem,  letter-spacing: 0em,  text-transform: none );
+$text-p3:           ( style: default, font-size: 1.4rem,  line-height: 1.8rem,  letter-spacing: 0em,  text-transform: none );
+$text-p4:           ( style: default, font-size: 1.2rem,  line-height: 1.6rem,  letter-spacing: 0em,  text-transform: none );
+$text-p5:           ( style: default, font-size: 1.0rem,  line-height: 1.4rem,  letter-spacing: 0em,  text-transform: none );
 
-$text-h1-large:     ( style: heading, font-size: 5.2rem,  line-height: 5.2rem,  letter-spacing: 0em );
+$text-h1-large:     ( style: heading, font-size: 5.2rem,  line-height: 5.2rem,  letter-spacing: 0em,  text-transform: uppercase );
 
-$text-h1-mobile:    ( style: heading, font-size: 2.2rem,  line-height: 2.2rem,  letter-spacing: 0em );
+$text-h1-mobile:    ( style: heading, font-size: 2.2rem,  line-height: 2.2rem,  letter-spacing: 0em,  text-transform: uppercase );
 
 /**
  * Text sizes
@@ -103,6 +121,9 @@ $text-sizes: (
         'small':   $text-p5,
         'lead':    $text-p2,
 
+        'p1':    $text-p1,
+        'p2': $text-p2,
+
         // Headings
         'h1':      $text-h1-mobile,
         'h2':      $text-h3,
@@ -117,8 +138,11 @@ $text-sizes: (
     // Because of `scaled` we set `md` values from 1200 design (if it exists) or 1440 design
     md: (
         'default': $text-p2,
+        
         'small':   $text-p4,
         'lead':    $text-p1,
+        'p1':  $text-p1,
+        'p2': $text-p2,
 
         // Headings
         'h1':      $text-h1,

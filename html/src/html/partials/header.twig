@@ -1,11 +1,13 @@
 {% from 'macros/html-attributes.twig' import htmlAttributes %}
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
 
 {# Header attribute defaults, can be overwritten for each page #}
 {% set headerAttrs = {
-    'class': 'ui-light',
+    'class': 'ui-dark',
     'animated': false,
     'sticky': true,
-    'fixed': false,
+    'fixed': true,
     'themed': true,
     'isLandingPage': false,
 }|merge(headerAttrs|default({})) %}
@@ -49,20 +51,48 @@
 
 
 <header
-    class="header is-hidden--print {{ headerAttrs.class }}"
+    class="header ui-dark is-hidden--print {{ headerAttrs.class }}"
     {{ htmlAttributes(headerHTMLAttrs) }}
 >
     <div class="header__background"></div>
-    <div class="header__content container-h">
+    <div class="header__content px-1">
+
+        <div class="header__left">
+
+            {{ button({
+                class: 'btn--link',
+                href: '/about',
+                text: 'О нас',
+            }) }}
+            {{ button({
+                class: 'btn--link ml-1',
+                href: '/blog',
+                text: 'Блог',
+            }) }}
+
+        </div>
+
+
         {# Logo #}
         {% if headerAttrs.isLandingPage %}
-            <a class="leading-trim" href="#top" aria-label="{{ app.request.locale == 'en' ? 'Scroll to top of the page' : 'Прокрутите страницу до начала' }}">
-                LOGO
+            <a class="header__center leading-trim" href="#top" aria-label="{{ app.request.locale == 'en' ? 'Scroll to top of the page' : 'Прокрутите страницу до начала' }}">
+                {{ icon('logo', {
+                    width: 120,
+                    height: 15,
+                    class: 'header__logo',
+                }) }}
+
             </a>
         {% else %}
-            <a class="leading-trim" href="/" aria-label="{{ app.request.locale == 'en' ? 'Homepage' : 'домашняя страница' }}">
-                LOGO
+            <a class="header__center leading-trim" href="/" aria-label="{{ app.request.locale == 'en' ? 'Homepage' : 'домашняя страница' }}">
+                {{ icon('logo', {
+                    width: 120,
+                    height: 15,
+                    class: 'header__logo',
+                }) }}
             </a>
         {% endif %}
+  
+        
     </div>
 </header>

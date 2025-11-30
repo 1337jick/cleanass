@@ -1,0 +1,61 @@
+{% from 'macros/icon.twig' import icon %}
+{% from 'macros/button.twig' import button %}
+{% from 'macros/image.twig' import lazyPicture %}
+
+{% set landing = landing|default(false) %}
+
+<section
+    class="section section--no-overflow ui-background ui-dark blog {{landing ? 'blog--landing' : ''}}"
+    data-scroll-section
+>
+    <div class="px-1 pt-2">
+
+        {% if landing %}
+            <div class="row row--between-xs row--bottom-xs">
+                <h3 class="h3 leading-trim">{{blog.title}}</h4>
+
+                <div class="btn-container btn--more">
+                    {{ button({
+                        class: 'btn--link',
+                        text: 'Больше статей',
+                        href: '/blog'
+                    }) }}
+
+                    {{ button({
+                        class: 'btn--secondary btn--square btn--sm ml-0.2',
+                        icon: {
+                            id: 'chevron-right',
+                            width: 5,
+                            height: 8,
+                        },
+                        element: 'span'
+                    }) }}
+
+                </div>
+            </div>
+        {% endif %}
+
+
+        <div class="blog__list pt-1">
+            {% for item in blog.items %}
+                {% if not landing %}
+                    {% if loop.first %}
+                        {# featured #}
+                        {% include 'partials/cards/2.featured.twig' with {
+                            card: item,
+                        } %}
+                    {% else %}
+                        {% include 'partials/cards/1.card.twig' with {
+                            card: item
+                        } %}
+                    {% endif %}
+
+                {% else %}
+                    {% include 'partials/cards/1.card.twig' with {
+                        card: item
+                    } %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>

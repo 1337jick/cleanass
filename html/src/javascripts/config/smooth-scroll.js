@@ -5,7 +5,7 @@
 export const ENABLED = process.env.useSmoothScroll;
 
 // Lerp, smoothness of scroll
-export const SCROLL_LERP = 0.1;
+export const SCROLL_LERP = 0.3;
 
 // Gravity well options
 // Minimal "lerp" multiplier (1 - gravity well has not effect on lerp)

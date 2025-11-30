@@ -171,17 +171,7 @@ class StickyHeader extends ResponsiveComponent {
     collapse() {
         if (!this.collapsed) {
             this.collapsed = true;
-            this.themeClassNames = reduce(
-                this.themeElements,
-                (classNames, $element, key) => {
-                    classNames[key] = getThemeClassNames($element);
 
-                    $element.removeClass(classNames[key]);
-
-                    return classNames;
-                },
-                {},
-            );
 
             this.$container.addClass(this.options.collapsedClassName).removeClass(this.options.expandedClassName);
         }
@@ -198,9 +188,9 @@ class StickyHeader extends ResponsiveComponent {
 
             this.$container.removeClass(this.options.collapsedClassName).addClass(this.options.expandedClassName);
 
-            each(this.themeElements, ($element, key) => {
-                $element.addClass(this.themeClassNames[key]);
-            });
+            // each(this.themeElements, ($element, key) => {
+            //     $element.addClass(this.themeClassNames[key]);
+            // });
         }
     }
 }

@@ -73,9 +73,9 @@
  *     <div class="row row--end-xs"></div>
  */
 
-// .row {
-//     @include grid-alignment ($grid-columns);
-// }
+.row {
+    @include grid-alignment ($grid-columns);
+}
 
 /**
  * Grid column size and gutter size SASS maps and CSS variables

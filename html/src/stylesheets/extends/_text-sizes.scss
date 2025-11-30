@@ -15,11 +15,14 @@
     @if $name == 'line-height' and map-has-key($properties, 'font-size') {
         // If line-height and font-size both use rem units then convert to "em"
         $fontSize: map-get($properties, 'font-size');
-        $unitFontSize: unit($fontSize);
-        $unitLineHeight: unit($value);
 
-        @if $unitLineHeight == 'rem' and $unitFontSize == 'rem' {
-            @return $value / $fontSize * 1em;
+        @if type-of($fontSize) == 'number' and type-of($value) == 'number' {
+            $unitFontSize: unit($fontSize);
+            $unitLineHeight: unit($value);
+
+            @if $unitLineHeight == 'rem' and $unitFontSize == 'rem' {
+                @return $value / $fontSize * 1em;
+            }
         }
     } @else if $name == 'font-family' {
         // We need to output font-family as comma separated list instead of space separated

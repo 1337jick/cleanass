@@ -33,6 +33,7 @@ module.exports = {
     resize: Object.assign({},
         require('./config-images-sizes/example.js'),
         require('./config-images-sizes/landing.js'),
+        require('./config-images-sizes/blog.js'),
         require('./config-images-sizes/browser-message.js'),
         // require('./config-images-sizes/....js')
     ),

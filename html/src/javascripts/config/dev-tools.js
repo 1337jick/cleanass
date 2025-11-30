@@ -13,7 +13,7 @@ export const INTRO_IMAGE_ENABLED = true;
  * If it's not then image quality will be insufficient
  * ----------------------------------------------------------------------------
  */
-export const IMAGE_SIZES_ENABLED = true;
+export const IMAGE_SIZES_ENABLED = false;
 
 // Show overlay over each image with its natural and original size
 export const IMAGE_SIZES_OVERLAY_ENABLED = false;

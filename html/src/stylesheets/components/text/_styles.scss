@@ -53,6 +53,16 @@
     @extend %text--size-lead;
 }
 
+/**
+ * Lead text size
+ */
+.text-p1 {
+    @extend %text--size-p1;
+}
+.text-p2 {
+    @extend %text--size-p2;
+}
+
 // Text Colors
 // ----------------------------------------------------------------------------
 
@@ -113,6 +123,9 @@
  */
 .text-center {
     text-align: center;
+}
+.text-uppercase {
+    text-transform: uppercase;
 }
 
 // Uncomment if tablet/desktop specific styles are needed

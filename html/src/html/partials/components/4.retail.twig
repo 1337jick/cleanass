@@ -1,0 +1,23 @@
+{% from 'macros/icon.twig' import icon %}
+
+{% set color = retail.color|default('white') %}
+<section
+    class="section section--no-overflow ui-background ui-dark retail retail--{{color}}"
+    data-scroll-section
+>
+    <div class="container-h pt-2">
+        <p class="text-center text-uppercase leading-trim text-p1">{{retail.title}}</p>
+        <div class="group group--center pt-1">
+            {% for item in retail.items %}
+                <a href="{{item.link}}" class="retail__item col col--md-3">
+            
+                    {{ icon(item.icon, {
+                        width: 300,
+                        height: 150,
+                    }) }}
+            
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>

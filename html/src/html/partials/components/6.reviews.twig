@@ -1,0 +1,52 @@
+{% from 'macros/icon.twig' import icon %}
+
+<section
+    class="section section--no-overflow ui-background ui-dark reviews"
+    data-scroll-section
+>
+    <div class="container-h pt-2">
+        <h3 class="h3 leading-trim">{{reviews.title}}</h4>
+        <div class="reviews__items pt-1">
+            {% for item in reviews.items %}
+                <div class="reviews__item col col--md-4">
+
+                    <div class="reviews__stars row">
+                        {{ icon('star', {
+                            width: 15,
+                            height: 15,
+                        }) }}
+                        {{ icon('star', {
+                            width: 15,
+                            height: 15,
+                        }) }}
+                        {{ icon('star', {
+                            width: 15,
+                            height: 15,
+                        }) }}
+                        {{ icon('star', {
+                            width: 15,
+                            height: 15,
+                        }) }}
+                        {{ icon('star', {
+                            width: 15,
+                            height: 15,
+                        }) }}
+                    </div>  
+
+                    <p class=" text-color-small leading-trim">
+                        {{ item.name }}
+                    </p>
+
+                    <div class="reviews__text">
+                        <p class="h4 leading-trim text-center">
+                            “{{ item.text }}”
+                        </p>
+                    </div>
+
+            
+            
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

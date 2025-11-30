@@ -1,0 +1,98 @@
+{# SEO / Meta title and description #}
+{% set title = 'Example title' %}
+{% set description = 'Example description' %}
+
+{# Current page path, used for canonical. Remove this line if Symfony is used #}
+{% set currentPagePath = '/' %}
+
+{# Breadcrumbs #}
+{% set breadcrumbs = [
+    { title: 'Homepage', url: '/' },
+] %}
+
+
+{% set blog = {
+    title: 'Блог',
+    items: [
+        {
+            title: 'Вся правда о какашках-призраках',
+            href: '/blog/ghostpoop',
+            category: 'Кака',
+            date: 'Ноя 28, 2025',
+            image: {
+                md: '/assets/images/media/blog/ghostpoop@md.webp',
+                xxl: '/assets/images/media/blog/ghostpoop@xxl.webp',
+                xxxl: '/assets/images/media/blog/ghostpoop@xxxl.webp',
+                width: 1400,
+                heiht: 1310
+            },
+            
+        },
+        {
+            title: 'Обсираетесь от волнения? Вот как успокоить желудок',
+            category: 'Здоровье',
+            date: 'Ноя 13, 2025',
+            image: {
+                md: '/assets/images/media/blog/anxiety_dog@md.webp',
+                xxl: '/assets/images/media/blog/anxiety_dog@xxl.webp',
+                xxxl: '/assets/images/media/blog/anxiety_dog@xxxl.webp',
+                width: 1400,
+                heiht: 933
+            },
+            
+        },
+        {
+            title: 'Отказали ноги на унитазе? Вы совершили 2 ошибки',
+            category: 'Здоровье',
+            date: 'Ноя 09, 2025',
+            image: {
+                md: '/assets/images/media/blog/asleepontoilet@md.webp',
+                xxl: '/assets/images/media/blog/asleepontoilet@xxl.webp',
+                xxxl: '/assets/images/media/blog/asleepontoilet@xxxl.webp',
+                width: 1400,
+                heiht: 1004
+            },
+            
+        },
+        {
+            title: 'Отказали ноги на унитазе? Вы совершили 2 ошибки',
+            category: 'Здоровье',
+            date: 'Ноя 09, 2025',
+            image: {
+                md: '/assets/images/media/blog/asleepontoilet@md.webp',
+                xxl: '/assets/images/media/blog/asleepontoilet@xxl.webp',
+                xxxl: '/assets/images/media/blog/asleepontoilet@xxxl.webp',
+                width: 1400,
+                heiht: 1004
+            },
+            
+        },
+    ]
+
+} %}
+
+
+{% extends 'layouts/base.twig' %}
+
+{% block meta %}
+{% endblock %}
+
+{% block body %}
+
+    {% include 'partials/components/3.caption.twig' with {
+        h1: true,
+        caption: 'Блог'
+    } %}
+
+    {% include 'partials/components/5.blog.twig' with {
+        landing: false,
+        blog: blog
+    } %}
+  
+{% endblock %}
+
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/landing.css") }}"/>
+{% endblock %}

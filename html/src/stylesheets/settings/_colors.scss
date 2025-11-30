@@ -10,13 +10,12 @@
  */
 
 $color-design-system: (
-    turquoise:           #25c2a0,
+    blue:                #43C7FF,
     pink:                #a65db4,
     white:               #ffffff,
-    black:               #18191a,
-    black-light:         #555555,
-    gray:                #666666,
-    gray-light:          #aaaaaa,
+    black:               #000000,
+    gray:                #272727,
+    gray-dark:            #0d0d0d,
 
     error:               #d9534f,
 );
@@ -48,10 +47,10 @@ $color-themes: (
     light: (
         background:    color-use(white),
         line:          color-use(black, 0.2),
-        small:         color-use(gray-light),
-        text:          color-use(gray),
+        small:         color-use(gray),
+        text:          color-use(black),
         heading:       color-use(black),
-        primary:       color-use(turquoise),
+        primary:       color-use(blue),
         secondary:     color-use(pink),
 
         // Button colors, used in components/button/_style-....scss
@@ -59,85 +58,68 @@ $color-themes: (
         // for example: `color-use(white)` or `color-use(small)`
         button: (
             // Primary button colors
-            // .btn--primary
             primary: (
-                text:                    color-use(background),
+                text:                    color-use(heading),
                 background:              color-use(primary),
 
-                hover-text:              color-use(primary),
-                hover-background:        color-use(background),
+                hover-text:              color-use(heading),
+                hover-background:        color-use(primary-hover),
 
-                active-text:             color-use(background),
-                active-background:       color-use(heading),
+                // active-text:             color-use(background),
+                // active-background:       color-use(heading),
 
-                disabled-text:           color-use(background),
-                disabled-background:     color-use(primary, 0.4),
-
-                active-hover-text:       color-use(heading),
-                active-hover-background: color-use(background),
+                // active-hover-text:       color-use(heading),
+                // active-hover-background: color-use(background),
             ),
+
+
 
             // Secondary button colors, in this example it doesn't have "active" styles
-            // .btn--secondary
             secondary: (
-                text:                    color-use(background),
-                background:              color-use(secondary),
+                text:                    color-use(text),
+                background:              color-use(gray),
 
-                hover-text:              color-use(secondary),
-                hover-background:        color-use(background),
-
-                disabled-text:           color-use(background),
-                disabled-background:     color-use(secondary, 0.4),
+                hover-text:              color-use(text),
+                hover-background:        color-use(gray-dark),
             ),
 
-            // Outline button colors
-            // .btn--outline
-            outline: (
-                text:                    color-use(heading),
-                background:              transparent,
-                border:                  color-use(heading, 0.15),
+     
 
-                hover-text:              color-use(heading),
-                hover-background:        transparent,
-                hover-border:            color-use(heading),
 
-                disabled-text:           color-use(heading, 0.4),
-                disabled-background:     transparent,
-                disabled-border:         color-use(heading, 0.1),
-            ),
-
-            // Link + link with underline
+            // By design from dark theme
             link: (
-                text:                    color-use(primary),
+                text:                    color-use(text),
 
-                hover-text:              color-use(heading),
-                hover-border:            color-use(heading),
+                hover-text:              color-use(text, 0.5),
             ),
-            link-heading: (
+
+            link--heading: (
                 text:                    color-use(heading),
-                border:                  color-use(heading, 0.15),
+                border:                  color-use(line-alt),
 
                 hover-text:              color-use(heading),
-                hover-border:            color-use(heading),
+                hover-border:            color-use(text),
             ),
+
+
         ),
 
-        // Link colors, used in extends/_links.scss
+        // Link colors, used in settings/_links.scss
         link: (
-            // Default link colors, applied to all links
-            // To use: @extend %text--style-default;
             default: (
-                normal:                  color-use(primary),
+                normal:                  color-use(heading),
+                hover:                   color-use(text),
+                active:                  color-use(text),
+            ),
+            text: (
+                normal:                  color-use(text),
                 hover:                   color-use(heading),
                 active:                  color-use(heading),
             ),
-
-            // Link which has same color as text by default
-            // To use: @extend %text--style-default;
-            text: (
+            text-static: (
                 normal:                  color-use(text),
-                hover:                   color-use(primary),
-                active:                  color-use(primary),
+                hover:                   color-use(text),
+                active:                  color-use(text),
             ),
         ),
     ),
@@ -146,10 +128,10 @@ $color-themes: (
     dark: (
         background:    color-use(black),
         line:          color-use(white, 0.2),
-        small:         color-use(gray),
-        text:          color-use(gray),
+        small:         color-use(white, 0.7),
+        text:          color-use(white),
         heading:       color-use(white),
-        primary:       color-use(turquoise),
+        primary:       color-use(blue),
         secondary:     color-use(pink),
 
         // Button colors, used in components/button/_style-....scss
@@ -203,7 +185,7 @@ $color-themes: (
         small:        #666666,
         text:         #000000,
         heading:      #000000,
-        primary:      color-use(turquoise),
+        primary:      color-use(blue),
         secondary:    #000000,
     )
 );

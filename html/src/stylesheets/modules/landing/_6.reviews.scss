@@ -1,0 +1,24 @@
+.reviews {
+
+    &__stars {
+        color: color-use(blue);
+        margin-bottom: 10px;        
+    }
+
+    &__items {
+        display: flex;
+        gap: 30px;
+    }
+    &__item {
+        border-radius: 10px;
+        background: color-use(gray);
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__text {
+        margin-top: 20px;
+    }
+}

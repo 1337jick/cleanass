@@ -1,0 +1,11 @@
+.intro {
+    $block: &;
+
+    &__title {
+        position: relative;
+        z-index: 1;
+    }
+    // &__image {
+    //     margin-top: calc(var(--spacing) * -2);
+    // }
+}

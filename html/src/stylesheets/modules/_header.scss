@@ -28,6 +28,15 @@
         padding-top: scaled(20px);
         padding-bottom: scaled(20px);
     }
+
+    &__center {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+
 }
 
 /*
@@ -62,9 +71,6 @@
 .header--sticky.header--collapsed {
     .header__background {
         background: color-use(background);
-
-        // Line using box-shadow
-        box-shadow: 0 0 0 1px color-use(line);
 
         // Move into viewport
         transform: translateY(0%);

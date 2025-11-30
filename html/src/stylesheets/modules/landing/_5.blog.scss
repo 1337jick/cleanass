@@ -1,0 +1,86 @@
+.blog {
+    $block: &;
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        // flex-wrap: nowrap;
+        gap: 80px;
+    }
+    &__item {
+        width: 29%;
+        flex-grow: 1;
+
+
+
+        &-date {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-top: 20px;
+            
+            .icon {
+                margin-top: 2px;
+            }
+        }
+
+        &-title {
+            margin-top: 20px;
+        }
+
+        &-image {
+            aspect-ratio: 395/222;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+
+            img {
+                object-position: top;
+            }
+        }
+
+        &-category {
+            display: block;
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: color-use(blue);
+            padding: 2px 10px 0 10px;
+            border-radius: 1.6rem;
+            color: color-use(black);
+            text-transform: uppercase;
+            z-index: 1;
+        }
+
+        &--featured {
+            display: flex;
+            width: 100vw;
+            border-radius: 10px;
+            overflow: hidden;
+
+            #{$block}__item-image {
+                width: 60%;
+                
+            }
+            #{$block}__item-content {
+                background-color: color-use(gray);
+                width: 40%;
+                padding: 30px;
+
+
+            }
+            #{$block}__item-category {
+                position: relative;
+                top: 0;
+                left: 0;
+                display: inline-block;
+                
+
+
+            }
+        }
+    }
+
+
+
+}

@@ -1,0 +1,41 @@
+.retail {
+    $block: &;
+
+
+    &__image {
+        height: 430px;
+        border-radius: 13%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    &__item {
+        border-radius: 10px;
+        background: color-use(gray);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        svg {
+            max-width: 200px;
+        }
+    }
+
+
+    &--blue {
+        p,
+        #{$block}__item {
+            color: color-use(blue);
+        }
+        #{$block}__item {
+            background-color: color-use(gray-dark);
+        }
+
+        #{$block}__item {
+            &:hover {
+                color: color-use(blue);
+            }
+        }
+    }
+}

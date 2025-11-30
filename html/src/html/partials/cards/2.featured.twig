@@ -1,0 +1,32 @@
+{% set card = card|default({}) %}
+
+<a href="{{card.href}}" class="blog__item blog__item--featured p-relative">
+
+    <div class="p-relative blog__item-image">
+        {{ lazyPicture(card.image, {
+            width: card.image.width,
+            height: card.image,
+            class: 'img-cover'
+        }) }}
+    </div>
+
+    <div class="blog__item-content p-relative">
+        <span class="blog__item-category text-p2 leading-trim ">
+            {{card.category}}
+        </span>
+        <div class="blog__item-title mt-1">
+            <h2 class="h3 leading-trim text-uppercase">{{ card.title|raw }}</h2>
+        </div>
+
+        <div class="blog__item-date text-color-small">
+            {{ icon('calendar', {
+                width: 15,
+                height: 15,
+            }) }}
+
+            <p class="text-p1 text-color-small leading-trim">
+                {{card.date}}
+            </p>
+        </div>
+    </div>
+</a>

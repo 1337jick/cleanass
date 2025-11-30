@@ -11,25 +11,147 @@
 ] %}
 
 
+{% set features = [
+    {
+        title: 'Чистит, а не мажет',
+        image: {
+            md: '/assets/images/media/landing/feature-1@md.webp',
+            xxl: '/assets/images/media/landing/feature-1@xxl.webp',
+            xxxl: '/assets/images/media/landing/feature-1@xxxl.webp',
+            width: 1000,
+            heiht: 658
+        }
+    },
+    {
+        title: 'Большие листы<br>для большого дела',
+        image: {
+            md: '/assets/images/media/landing/feature-2@md.webp',
+            xxl: '/assets/images/media/landing/feature-2@xxl.webp',
+            xxxl: '/assets/images/media/landing/feature-2@xxxl.webp',
+            width: 1000,
+            heiht: 562
+        }
+    },
+] %}
+
+{% set retail = {
+    title: 'Ищите нас здесь',
+    items: [
+        {
+            icon: 'ozon',
+            link: 'https://www.ozon.ru/?__rr=1&abt_att=1',
+        },
+        {
+            icon: 'mm',
+            link: 'https://www.yandex.ru/?__rr=1&abt_att=1',
+        },
+    ]
+
+} %}
+
+{% set reviews = {
+    title: 'Реально дерьмовые отзывы',
+    items: [
+        {
+            name: 'Артемий',
+            text: 'Это как Tic Tac для моей задницы'
+        },
+        {
+            name: 'Герасим',
+            text: 'Теперь внизу не чешется'
+        },
+        {
+            name: 'Прохор',
+            text: 'Трусы идеально белые. Как я жил раньше'
+        },
+    ]
+
+} %}
+{% set blog = {
+    title: 'Блог',
+    items: [
+        {
+            title: 'Вся правда о какашках-призраках',
+            category: 'Кака',
+            date: 'Ноя 28, 2025',
+            image: {
+                md: '/assets/images/media/blog/ghostpoop@md.webp',
+                xxl: '/assets/images/media/blog/ghostpoop@xxl.webp',
+                xxxl: '/assets/images/media/blog/ghostpoop@xxxl.webp',
+                width: 1400,
+                heiht: 1310
+            },
+            
+        },
+        {
+            title: 'Обсираетесь от волнения? Вот как успокоить желудок',
+            category: 'Здоровье',
+            date: 'Ноя 13, 2025',
+            image: {
+                md: '/assets/images/media/blog/anxiety_dog@md.webp',
+                xxl: '/assets/images/media/blog/anxiety_dog@xxl.webp',
+                xxxl: '/assets/images/media/blog/anxiety_dog@xxxl.webp',
+                width: 1400,
+                heiht: 933
+            },
+            
+        },
+        {
+            title: 'Отказали ноги на унитазе? Вы совершили 2 ошибки',
+            category: 'Здоровье',
+            date: 'Ноя 09, 2025',
+            image: {
+                md: '/assets/images/media/blog/asleepontoilet@md.webp',
+                xxl: '/assets/images/media/blog/asleepontoilet@xxl.webp',
+                xxxl: '/assets/images/media/blog/asleepontoilet@xxxl.webp',
+                width: 1400,
+                heiht: 1004
+            },
+            
+        },
+    ]
+
+} %}
+
+
 {% extends 'layouts/base.twig' %}
 
 {% block meta %}
-    {# @TODO Remove meta, it's used to redirect user to page list #}
-    <meta http-equiv="refresh" content="0;URL='/examples/page-list'">
 {% endblock %}
 
 {% block body %}
-    <section
-        class="section section--no-overflow ui-background"
-        data-scroll-section
-    >
-        <div class="container-h container-v">
-            <h1 class="h2 leading-trim">
-                @TODO Replace html/src/html/index.twig with landing page
-            </h1>
-            <p class="my-1">
-                <a href="/examples/page-list">Go to Page List</a>
-            </p>
-        </div>
-    </section>
+        {% include 'partials/components/1.intro.twig' with {
+        title: 'Мы <br> лучше.',
+    } %}
+    {# {% include 'partials/components/3.caption.twig' with {
+        caption: 'Клинэсс всегда поможет уйти чистым, какой бы грязной ни была работа'
+    } %}
+     #}
+    {% include 'partials/components/2.features.twig' with {
+        features: features
+    } %}
+
+
+    {% include 'partials/components/3.caption.twig' with {
+        caption: 'Присоединяйтесь к тысячам задниц, которые мы вытираем каждый день'
+    } %}
+    {% include 'partials/components/4.retail.twig' with {
+        retail: retail
+    } %}
+
+    {% include 'partials/components/6.reviews.twig' with {
+        reviews: reviews
+    } %}
+
+    {% include 'partials/components/5.blog.twig' with {
+        landing: true,
+        blog: blog
+    } %}
+  
+{% endblock %}
+
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset("/assets/stylesheets/landing.css") }}"/>
 {% endblock %}

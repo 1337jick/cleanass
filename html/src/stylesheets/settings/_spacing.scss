@@ -22,7 +22,8 @@ $spacing-css-variable: (
 
 $spacing-classname-list: (
     '0': 0px,
-
+    '0.2': calc(var(--spacing) * 0.2),
+    '0.5': calc(var(--spacing) * 0.5),
     '1': var(--spacing),
     '2': calc(var(--spacing) * 2),
     '3': calc(var(--spacing) * 3),

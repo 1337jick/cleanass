@@ -1,17 +1,17 @@
-@import 'mixins/lib/list-remove-nth';
-@import 'mixins/lib/omit';
+@import "mixins/lib/list-remove-nth";
+@import "mixins/lib/omit";
 
 /**
  * Button normal state style mixin
  * Sets styles to button normal state
  *
- * @example
+ * @demo
  *     @include button-normal () {
  *         color: red;
  *     }
  */
 
-@mixin button-normal($parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-normal ($parent-selector: '', $container-selector: '.btn-container') {
     // We overwrite disabled state too because if classname is used, then :hover will take precedent
     #{ $parent-selector } &,
     #{ $parent-selector } &.is-disabled,
@@ -21,108 +21,113 @@
     }
 }
 
+
 /**
  * Button hover state style mixin
  * Sets styles to button hover states
  *
- * @example
+ * @demo
  *     @include button-hover () {
  *         color: red;
  *     }
  */
 
-@mixin button-hover($parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-hover ($parent-selector: '', $container-selector: '.btn-container') {
     .has-hover #{ $parent-selector } &:hover,
-    .has-hover #{ $parent-selector } #{ $container-selector }:hover & {
+    .has-hover #{ $parent-selector } #{ $container-selector }:hover & { // if hover events are supported
         @content;
     }
 }
+
 
 /**
  * Button mouse down state style mixin
  * Sets styles to down state
  *
- * @example
+ * @demo
  *     @include button-down () {
  *         color: red;
  *     }
  */
 
-@mixin button-down($parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-down ($parent-selector: '', $container-selector: '.btn-container') {
     .has-hover #{ $parent-selector } &:active:hover,
-    .has-hover #{ $parent-selector } #{ $container-selector }:active:hover & {
+    .has-hover #{ $parent-selector } #{ $container-selector }:active:hover & {  // if hover events are supported
         @content;
     }
 }
+
 
 /**
  * Button active state style mixin
  * Sets styles to active state
  *
- * @example
+ * @demo
  *     @include button-active () {
  *         color: red;
  *     }
  */
 
-@mixin button-active($parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-active ($parent-selector: '', $container-selector: '.btn-container') {
     input:checked + &:is(label),
-    label input:checked + &,
     #{ $parent-selector } &.is-active,
     #{ $parent-selector } #{ $container-selector }.is-active & {
         @content;
     }
 }
 
+
 /**
  * Button active + hover state style mixin
  * Sets styles to button hover states when it's active
  *
- * @example
+ * @demo
  *     @include button-active-hover () {
  *         color: red;
  *     }
  */
 
-@mixin button-active-hover($parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-active-hover ($parent-selector: '', $container-selector: '.btn-container') {
     .has-hover input:checked + &:is(label):hover,
-    .has-hover label input:checked + &:hover,
     .has-hover #{ $parent-selector } &.is-active:hover,
     .has-hover #{ $parent-selector } #{ $container-selector }.is-active:hover &,
-    .has-hover #{ $parent-selector } #{ $container-selector }:hover &.is-active {
+    .has-hover #{ $parent-selector } #{ $container-selector }:hover &.is-active { // if hover events are supported
+        // ACTIVE=HOVER
         @content;
     }
 }
+
 
 /**
  * Button active + mouse down state style mixin
  * Sets styles to down state when it's active
  *
- * @example
+ * @demo
  *     @include button-active-down () {
  *         color: red;
  *     }
  */
 
-@mixin button-active-down($parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-active-down ($parent-selector: '', $container-selector: '.btn-container') {
     .has-hover input:checked + &:is(label):active:hover,
-    .has-hover label input:checked + &:active:hover,
     .has-hover #{ $parent-selector } &.is-active:active:hover,
-    .has-hover #{ $parent-selector } #{ $container-selector }.is-active:active:hover & {
+    .has-hover #{ $parent-selector } #{ $container-selector }.is-active:active:hover & {  // if hover events are supported
+        // ACTIVE=DOWN
         @content;
     }
 }
 
+
 /**
  * Button disabled state style mixin
  *
- * @example
+ * @demo
  *     @include button-disabled () {
  *         color: red;
  *     }
  */
 
-@mixin button-disabled($parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-disabled ($parent-selector: '', $container-selector: '.btn-container') {
     #{ $parent-selector } &.is-disabled,
     #{ $parent-selector } &:disabled,
     #{ $parent-selector } #{ $container-selector }.is-disabled {
@@ -130,17 +135,18 @@
     }
 }
 
+
 /**
  * Button focus-visible state style mixin
  * Sets styles to button when focus should be made evident on the element
  *
- * @example
+ * @demo
  *     @include button-focus-visible () {
  *         color: red;
  *     }
  */
 
-@mixin button-focus-visible($parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-focus-visible ($parent-selector: '', $container-selector: '.btn-container') {
     #{ $parent-selector } input:focus-visible + &:is(label),
     #{ $parent-selector } label input:focus-visible + &,
     #{ $parent-selector } &:focus-visible,
@@ -148,6 +154,7 @@
         @content;
     }
 }
+
 
 /**
  * Button style mixin
@@ -175,7 +182,7 @@
  * Multiple states can be combined, for example to specify hover styles
  * only when button is active use 'active+hover'
  *
- * @example
+ * @demo
  *     .btn--primary {
  *         $styles: (
  *             'default': (
@@ -200,27 +207,27 @@
  *     }
  */
 
-@mixin button-colors($definitions, $parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-colors ($definitions, $parent-selector: '', $container-selector: '.btn-container') {
     @each $states, $styles in $definitions {
-        @include button-state($states, $parent-selector, $container-selector) {
-            @include _button-color-variant($styles);
+        @include button-state ($states, $parent-selector, $container-selector) {
+            @include button-color-variant($styles);
         }
     }
 
     // Icon animation
-    @include _button-icon-animation($definitions);
+    @include button-icon-animation($definitions);
 }
 
 /**
  * Generate button styles from colors settings ($color-themes -> ...theme... -> button -> $name)
  *
- * @example
+ * @demo
  *     .btn--primary {
  *         @include button-colors-from-settings(primary);
  *     }
  */
 
-@mixin button-colors-from-settings($name) {
+@mixin button-colors-from-settings ($name) {
     $colors: ();
 
     @each $theme, $_theme-colors in $color-themes {
@@ -268,7 +275,7 @@
         // Disabled
         'disabled-hover-text': 'disabled+hover' color,
         'disabled-hover-background': 'disabled+hover' background,
-        'disabled-hover-border': 'disabled+hover' border
+        'disabled-hover-border': 'disabled+hover' border,
     );
 
     @each $prop, $color in $colors {
@@ -278,13 +285,14 @@
         }
     }
 
-    @include button-colors($styles);
+    @include button-colors ($styles);
 }
 
-@mixin button-state($states, $parent-selector: '', $container-selector: '.btn-container') {
+
+@mixin button-state ($states, $parent-selector: '', $container-selector: '.btn-container') {
     // If keys are not in quotes, then $states is a list
     // Convert a list into a string and then back into a list
-    $states: str-split(unquote($states), ' ');
+    $states: str-split(unquote($states), " ");
 
     @each $state in $states {
         // .is-active classname will interfere with .btn-container
@@ -298,7 +306,7 @@
         // Split combined states
         $sub-states: str-split($state, '+');
 
-        @include _button-state-item($sub-states, $parent-selector, $container-selector) {
+        @include button-state-item ($sub-states, $parent-selector, $container-selector) {
             @content;
         }
     }
@@ -308,13 +316,13 @@
  * Itterate through all states recursively, create selector
  * chain
  *
- * @example
+ * @demo
  *   @include button-state(active hover) {
  *       color: red;
  *   }
  */
 
-@mixin _button-state-item($states, $parent-selector: '', $container-selector: '.btn-container') {
+@mixin button-state-item ($states, $parent-selector: '', $container-selector: '.btn-container') {
     @if length($states) == 0 {
         @content;
     } @else {
@@ -323,51 +331,51 @@
 
         @if $state == 'default' {
             @include button-normal($parent-selector, $container-selector) {
-                @include _button-state-item($states, $parent-selector, $container-selector) {
+                @include button-state-item($states, $parent-selector, $container-selector) {
                     @content;
-                }
+                };
             }
         } @else if $state == 'disabled' {
             @include button-disabled($parent-selector, $container-selector) {
-                @include _button-state-item($states, $parent-selector, $container-selector) {
+                @include button-state-item($states, $parent-selector, $container-selector) {
                     @content;
-                }
+                };
             }
         } @else if $state == 'active' {
             @include button-active($parent-selector, $container-selector) {
-                @include _button-state-item($states, $parent-selector, $container-selector) {
+                @include button-state-item($states, $parent-selector, $container-selector) {
                     @content;
-                }
+                };
             }
         } @else if $state == 'hover' {
             @include button-hover($parent-selector, $container-selector) {
-                @include _button-state-item($states, $parent-selector, $container-selector) {
+                @include button-state-item($states, $parent-selector, $container-selector) {
                     @content;
-                }
+                };
             }
         } @else if $state == 'down' {
             @include button-down($parent-selector, $container-selector) {
-                @include _button-state-item($states, $parent-selector, $container-selector) {
+                @include button-state-item($states, $parent-selector, $container-selector) {
                     @content;
-                }
+                };
             }
         } @else if $state == 'active-hover' {
             @include button-active-hover($parent-selector, $container-selector) {
-                @include _button-state-item($states, $parent-selector, $container-selector) {
+                @include button-state-item($states, $parent-selector, $container-selector) {
                     @content;
-                }
+                };
             }
         } @else if $state == 'active-down' {
             @include button-active-down($parent-selector, $container-selector) {
-                @include _button-state-item($states, $parent-selector, $container-selector) {
+                @include button-state-item($states, $parent-selector, $container-selector) {
                     @content;
-                }
+                };
             }
         } @else if $state == 'focus-visible' {
             @include button-focus-visible($parent-selector, $container-selector) {
-                @include _button-state-item($states, $parent-selector, $container-selector) {
+                @include button-state-item($states, $parent-selector, $container-selector) {
                     @content;
-                }
+                };
             }
         } @else {
             @error 'Invalid button state #{ $state }';
@@ -375,13 +383,13 @@
     }
 }
 
-@mixin _button-color-variant($colors) {
-    $color: map-get($colors, color);
-    $icon: map-get($colors, icon);
-    $background: map-get($colors, background);
+@mixin button-color-variant ($colors) {
+    $color:            map-get($colors, color);
+    $icon:             map-get($colors, icon);
+    $background:       map-get($colors, background);
     $hover-background: map-get($colors, hover-background);
-    $border: map-get($colors, border);
-    $hover-border: map-get($colors, hover-border);
+    $border:           map-get($colors, border);
+    $hover-border:     map-get($colors, hover-border);
 
     @if color-is($color) and $color != transparent {
         color: $color;
@@ -407,26 +415,10 @@
 
     @if color-is($border) {
         #{ --border }: $border;
-
-        > svg rect {
-            stroke: $border;
-        }
-
-        &:after {
-            border-color: $border;
-        }
     }
 
     @if color-is($hover-border) {
         #{ --hover-border }: $hover-border;
-
-        > svg rect + rect {
-            stroke: $hover-border;
-        }
-
-        &:before {
-            border-color: $hover-border;
-        }
     }
 
     // All other properties
@@ -437,7 +429,7 @@
     }
 }
 
-@mixin _button-icon-animation($definitions) {
+@mixin button-icon-animation ($definitions) {
     $has-icon-color: false;
 
     @each $states, $colors in $definitions {

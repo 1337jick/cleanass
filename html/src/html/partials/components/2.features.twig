@@ -1,0 +1,28 @@
+{% from 'macros/image.twig' import lazyPicture %}
+
+<section
+    class="section section--no-overflow ui-background ui-dark intro"
+    data-scroll-section
+>
+    <div class="container-h pt-2 group group--nowrap">
+        {% for item in features %}
+            <div class="col col--md-6">
+                
+                <div class="p-relative feature__image ">
+                    {{ lazyPicture(item.image, {
+                        width: item.image.width,
+                        height: item.image,
+                        class: 'img-cover'
+                    }) }}
+                </div>
+
+
+
+                <div class="mt-1">
+                    <h2 class="feature__title leading-trim h3 text-center">{{ item.title|raw }}</h2>
+                </div>
+                
+            </div>
+        {% endfor %}
+    </div>
+</section>
